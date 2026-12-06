@@ -9,7 +9,9 @@ scientific publishing. Discussed with the maintainer on 6 December 2026.
 
 ## State (6 December 2026)
 
-Planned, nothing built. A demo page with all eight papers, each with a
+The Handbuch page »Ein Paper lesen« is built (`reference/papers`, in its
+own section before »Personen«), with three drawings of the passes
+(`bilder/durchgaenge.py`); no activity yet. A demo page with all eight papers, each with a
 small live implementation (Claude artifact, private to the maintainer),
 shows what students would build; its code is a starting point for the
 teasers and widgets. Portraits for the morphing paper are being generated
@@ -196,13 +198,12 @@ Heckbert and image quilting.
 
 ## Steps
 
-1. The Handbuch page »Ein Paper lesen«.
-2. Heckbert as the first activity, on this branch, for the maintainer to
+1. Heckbert as the first activity, on this branch, for the maintainer to
    see the form on the development site.
-3. Perlin as the second; only then the section into the catalog (a
+2. Perlin as the second; only then the section into the catalog (a
    section with one card looks unfinished; until then the pages are
    reachable by their address only).
-4. The rest in order; Beier–Neely once the portraits are complete.
+3. The rest in order; Beier–Neely once the portraits are complete.
 
 ## Open
 

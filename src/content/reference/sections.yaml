@@ -285,6 +285,16 @@
   entries:
     - kartografie
 
+- key: reference-papers
+  label: Paper lesen
+  icon: /images/memo.png
+  description: |
+    Wissenschaftliche Aufsätze lesen: wo sie erscheinen und wer sie prüft,
+    wie sie aufgebaut sind, drei Durchgänge vom Überfliegen bis zum
+    Nachbauen, Englisch und Formeln, finden und zitieren.
+  entries:
+    - papers
+
 - key: reference-people
   label: Personen
   icon: /images/technologist.png
