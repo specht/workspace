@@ -270,9 +270,11 @@ maintainer downloaded it):
   Perlin. 17 tasks, 8 code tasks (`bilder/make_tasks.py`), 30 examples, all
   as expected. A text-only person box for Reynolds (no free photo on
   Commons), every sentence with a source. The teaser (`bilder/teaser.html`,
-  rendered by `bilder/teaser.cjs` from e2e/) shows one flock up close
-  turning a curve, led by a moving goal (Reynolds' »migratory urge«) as a
-  fourth, weakest wish: the maintainer asked for one flock rather than four.
+  rendered by `bilder/teaser.cjs` from e2e/) shows two flocks up close
+  that merge into one, which then turns upwards, led by a goal (Reynolds'
+  »migratory urge«) as a fourth, weakest wish: first a meeting point, then a
+  point ahead that turns. The maintainer asked for one flow up close rather
+  than four separate flocks, with a merge, closer framing.
 
 ## The arc of every activity
 

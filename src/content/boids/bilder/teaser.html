@@ -6,30 +6,32 @@
 <canvas id="sky" width="1600" height="900"></canvas>
 <script src="../stufen/boids.js"></script>
 <script>
-// Das Titelbild von »Ein Schwarm aus drei Regeln«: ein einziger Schwarm aus 90
-// Boids nach den Regeln von stufen/boids.js, aus der Nähe. Er folgt einem
-// Ziel, Reynolds' »migratory urge«, als vierter und schwächster Wunsch: erst
-// nach rechts, dann dreht es nach oben, und der Schwarm fliegt eine Kurve. Die
-// Spuren zeigen die letzten 170 Schritte, die ganze Kurve.
+// Das Titelbild von »Ein Schwarm aus drei Regeln«: zwei Schwärme nach den Regeln
+// von stufen/boids.js fliegen aufeinander zu und werden einer, der dann eine
+// Kurve nach oben zieht. Sie folgen einem Ziel weit voraus, Reynolds'
+// »migratory urge«, als viertem und schwächstem Wunsch. Die Spuren zeigen den
+// ganzen Weg.
 let s = 1987;
 const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
-let flock = Array.from({ length: 90 }, () => {
-    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 7;
-    return { pos: [1000 + Math.cos(a) * d, 1000 + Math.sin(a) * d], vel: [0.45, (r() - 0.5) * 0.1] };
+// zwei Schwärme, weit auseinander, die Boids starten bei 1000, 1000, weit weg
+// vom Rand, an dem step sie umklappt
+const group = (cx, cy, n, vy) => Array.from({ length: n }, () => {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 6;
+    return { pos: [cx + Math.cos(a) * d, cy + Math.sin(a) * d], vel: [0.5, vy] };
 });
+let flock = [...group(1000, 962, 48, 0.32), ...group(1010, 1038, 44, -0.32)];
 const trails = flock.map(() => []);
-const STEPS = 420, TURN = 170, TRAIL = 170;
+const STEPS = 270, TRAIL = 270;
 for (let t = 0; t < STEPS; t++) {
-    // das Ziel liegt weit voraus: erst geradeaus nach rechts, in den letzten
-    // TURN Schritten dreht es nach oben (die Boids starten bei 1000, 1000,
-    // weit weg vom Rand, an dem step sie umklappt)
+    // erst ein Treffpunkt zwischen beiden, dann ein Ziel weit voraus, das nach
+    // oben dreht
     const c = flock.reduce((m, b) => add(m, scale(b.pos, 1 / flock.length)), [0, 0]);
-    const angle = t < STEPS - TURN ? 0 : -1.25 * (t - (STEPS - TURN)) / TURN;
-    const goal = add(c, [Math.cos(angle) * 200, Math.sin(angle) * 200]);
+    const angle = t < 170 ? 0 : -1.1 * (t - 170) / (STEPS - 170);
+    const goal = t < 90 ? [c[0] + 40, c[1]] : add(c, [Math.cos(angle) * 200, Math.sin(angle) * 200]);
     flock = flock.map((boid) => {
         const near = neighbors(boid, flock, 9);
         const wishes = [separation(boid, near), alignment(boid, near), cohesion(boid, near), sub(goal, boid.pos)];
-        const strength = [1, 1, 0.5, 0.35];
+        const strength = [1, 1, 0.5, 0.3];
         const requests = wishes.map((w, k) => scale(truncate(w, 1), 0.04 * strength[k]));
         return step(boid, combine(requests, 0.05), 0.6, 1e9, 1e9);
     });
@@ -39,7 +41,7 @@ for (let t = 0; t < STEPS; t++) {
 const all = trails.flat();
 const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
 const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-const S = Math.min(1600 * 0.86 / (maxX - minX), 900 * 0.82 / (maxY - minY));
+const S = Math.min(1600 * 0.92 / (maxX - minX), 900 * 0.86 / (maxY - minY));
 const ox = 800 - (minX + maxX) / 2 * S, oy = 450 - (minY + maxY) / 2 * S;
 const g = document.getElementById('sky').getContext('2d');
 g.fillStyle = '#10141f';
@@ -48,14 +50,14 @@ g.lineCap = 'round';
 trails.forEach((tr, i) => {
     for (let k = 1; k < tr.length; k++) {
         g.lineWidth = 1 + 2 * k / tr.length;
-        g.strokeStyle = `rgba(${i % 9 === 0 ? '242,193,78' : '140,170,230'},${(k / tr.length) ** 1.5 * 0.8})`;
+        g.strokeStyle = `rgba(${i % 9 === 0 ? '242,193,78' : '140,170,230'},${0.15 + (k / tr.length) ** 1.3 * 0.7})`;
         g.beginPath();
         g.moveTo(ox + tr[k - 1][0] * S, oy + tr[k - 1][1] * S);
         g.lineTo(ox + tr[k][0] * S, oy + tr[k][1] * S);
         g.stroke();
     }
 });
-const size = Math.max(10, S * 1.1);
+const size = Math.max(12, S * 1.2);
 flock.forEach((b, i) => {
     const a = Math.atan2(b.vel[1], b.vel[0]), x = ox + b.pos[0] * S, y = oy + b.pos[1] * S, c = Math.cos(a), si = Math.sin(a);
     g.fillStyle = i % 9 === 0 ? '#f2c14e' : '#eef3fc';
