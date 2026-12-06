@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""The card of »Ein Foto in 16 Farben«: a portrait, the left half as it is,
-the right half in 16 colours (Heckbert's median cut, dithered with his three
-weights and every value kept between 0 and 255), the palette as a strip.
+"""The card of »Ein Foto in 16 Farben«: the street of the activity
+(»Colorful neon street signs in Kabukichō, Shinjuku, Tokyo«, Basile Morin,
+Wikimedia Commons, CC BY-SA 4.0), the left half as it is, the right half in
+16 colours (Heckbert's median cut, dithered with his three weights and every
+value kept between 0 and 255). No strip of the palette: in a night photo
+half of it are dark tones that look alike on a card.
 
     src/content/color-quantization/bilder/teaser.py [COLOURS]
 
 writes teaser.webp into the activity's folder. The algorithms follow
 stufen/quantize.js rule for rule (the box with the most colours is split,
 at floor(n / 2) after a stable sort along the longest side; the average is
-rounded), so that the card shows what students build.
+rounded), so that the card shows what students build. The card is an
+adaptation of the photo and stays under CC BY-SA 4.0.
 """
 
 import os
@@ -70,10 +74,9 @@ def dither(image, palette):
     return out.astype(np.uint8)
 
 
-portrait = Image.open(os.path.join(REPO, 'src/static/journal-club/portraits/portrait-09.jpg')).convert('RGB')
-# 16:9 close around the face, so that the grey background does not take half
-# of the palette, then the size of the card
-crop = portrait.crop((177, 330, 1077, 330 + round(900 * 9 / 16))).resize((W, H), Image.LANCZOS)
+photo = Image.open(os.path.join(HERE, 'kabukicho-2019.jpg')).convert('RGB')
+# 16:9 out of the 3:2 photo, a little more of the signs than of the street
+crop = photo.crop((0, 60, 2000, 60 + 1125)).resize((W, H), Image.LANCZOS)
 pixels = np.asarray(crop)
 # the palette from the whole picture, computed on a quarter of the pixels (every second row and column)
 palette = median_cut(pixels[::2, ::2].reshape(-1, 3).astype(np.int64), K)
@@ -85,12 +88,4 @@ card = crop.copy()
 card.paste(quantized.crop((W // 2, 0, W, H)), (W // 2, 0))
 d = ImageDraw.Draw(card)
 d.line([(W // 2, 0), (W // 2, H)], fill=(255, 255, 255), width=4)
-# the palette: K squares along the bottom of the right half
-size, gap = 36, 6
-order = sorted(range(len(palette)), key=lambda i: palette[i].sum())
-x0 = W // 2 + (W // 2 - (len(order) * (size + gap) - gap)) // 2
-for n, i in enumerate(order):
-    x = x0 + n * (size + gap)
-    d.rectangle([x - 2, H - 62, x + size + 1, H - 62 + size + 3], fill=(255, 255, 255))
-    d.rectangle([x, H - 60, x + size - 1, H - 60 + size - 1], fill=tuple(int(v) for v in palette[i]))
 card.save(os.path.join(os.path.dirname(HERE), 'teaser.webp'), quality=90)

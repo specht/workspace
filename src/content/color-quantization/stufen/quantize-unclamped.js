@@ -44,7 +44,7 @@ function popularity(pixels, k) {
 function longestSide(colors) {
     let best = 0, bestRange = -1;
     for (let c = 0; c < 3; c++) {
-        // eine Schleife statt Math.max(...): die Liste hat bis zu 320 000 Farben
+        // eine Schleife statt Math.max(...): die Liste hat bis zu 666 000 Farben
         let min = 255, max = 0;
         for (const color of colors) {
             min = Math.min(min, color[c]);

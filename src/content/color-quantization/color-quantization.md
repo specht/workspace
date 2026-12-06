@@ -1,6 +1,6 @@
 <div class='meta'>
 image: teaser.webp
-image_alt: "Ein Mädchen mit roten Haaren und Sommersprossen, Nahaufnahme des Gesichts. Die linke Hälfte ist das Foto, die rechte dasselbe Gesicht aus 16 Farben, die als feine Punkte nebeneinander stehen; unten rechts die 16 Farben als kleine Quadrate, Grau-, Braun- und Hauttöne."
+image_alt: "Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen."
 kind: projekt
 language: JavaScript
 duration: 4 Doppelstunden
@@ -19,17 +19,19 @@ reference: [papers, farbraeume, workspace]
 # Ein Foto in 16 Farben
 
 <p class='abstract'>
-1982 konnten die meisten Bildschirme nur 256 Farben zugleich zeigen, ein Foto hat Zehntausende. Welche nimmt man? Ein Student fand eine Antwort, und dieselbe Frage stellt sich bis heute bei jedem GIF. Du liest sein Paper im Original und baust nach, was darin steht: den Abstand zweier Farben, die häufigsten Farben, den Median Cut und das Dithering, bis zehn Gesichter mit 16 Farben fast wie das Foto aussehen.
+1982 konnten die meisten Bildschirme nur 256 Farben zugleich zeigen, ein Foto hat Zehntausende. Welche nimmt man? Ein Student fand eine Antwort, und dieselbe Frage stellt sich bis heute bei jedem GIF. Du liest sein Paper im Original und baust nach, was darin steht: den Abstand zweier Farben, die häufigsten Farben, den Median Cut und das Dithering, bis eine Straße voller Leuchtschilder und ein Polarlicht mit 16 Farben fast wie das Foto aussehen.
 </p>
 
-<img class='full' src='teaser.webp' alt='Ein Mädchen mit roten Haaren und Sommersprossen, Nahaufnahme des Gesichts. Die linke Hälfte ist das Foto, die rechte dasselbe Gesicht aus 16 Farben, die als feine Punkte nebeneinander stehen; unten rechts die 16 Farben als kleine Quadrate.'>
+<img class='full' src='teaser.webp' alt='Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen.'>
+
+<p class='small text-body-secondary'>Foto: Basile Morin, 2019, CC BY-SA 4.0, zugeschnitten, rechts mit 16 Farben (<a href='https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D,_Shinjuku,_Tokyo.jpg'>Wikimedia Commons</a>)</p>
 
 ## Der Fund
 
-Die rechte Hälfte des Gesichts oben hat genau 16 Farben, die Quadrate unten
-rechts. Trotzdem siehst du die Sommersprossen, die Augenbrauen, den Schatten
-unter der Nase. Wie wählt man diese 16 Farben aus Zehntausenden, und wie
-werden aus 16 Farben die vielen Töne der Haut?
+Die rechte Hälfte des Bildes oben hat genau 16 Farben. Trotzdem leuchten die
+Schilder rot, gelb und weiß, und du kannst ihre Schrift lesen. Wie wählt man
+diese 16 Farben aus Zehntausenden, und wie werden aus 16 Farben die vielen
+Töne der Nacht?
 
 Diese Frage war 1982 keine Spielerei. Ein **Frame Buffer**, der Bildspeicher der Grafikkarte,
 speicherte für jedes Pixel eine Nummer von 0 bis 255, und eine
@@ -47,7 +49,7 @@ _task(vorhersage)
 Die dritte Antwort ist die Idee des Papers, das du gleich liest. Gleichmäßig
 verteilte Farben verschwenden viele Plätze der Palette an Farben, die im Foto
 gar nicht vorkommen. Die häufigsten Farben klingen gut, aber in einem Foto
-mit viel Hintergrund sind das lauter fast gleiche Grautöne. Ob das stimmt,
+bei Nacht sind das lauter fast gleiche dunkle Töne. Ob das stimmt,
 probierst du selbst aus.
 <!-- /after -->
 
@@ -87,12 +89,15 @@ und die Datei, in die du schreibst:
 mkdir -p ~/colors
 cd ~/colors
 wget ${web_root}/color-quantization/index.html ${web_root}/color-quantization/viewer.js \
-     ${web_root}/color-quantization/quantize.js ${web_root}/color-quantization/photo.png
+     ${web_root}/color-quantization/quantize.js ${web_root}/color-quantization/street.png \
+     ${web_root}/color-quantization/aurora.png
 ```
 
-Das Foto zeigt zehn Gesichter. Die Menschen darauf gibt es nicht: Die Bilder
-hat ein Programm erzeugt. In `quantize.js` stehen zehn leere Funktionen;
-`index.html` ruft sie auf und zeigt neben dem Foto, was sie daraus machen.
+Die beiden Fotos stammen von Wikimedia Commons: eine Straße im Viertel
+Kabukichō in Tokio (Basile Morin, 2019, CC BY-SA 4.0) und ein Polarlicht über
+dem Strand von Norderney (Stephan Sprinz, 2024, CC BY 4.0). In `quantize.js`
+stehen zehn leere Funktionen; `index.html` ruft sie auf und zeigt neben dem
+Foto, was sie daraus machen.
 Eine Farbe ist dabei ein Array aus drei Zahlen von 0 bis 255, Rot, Grün und
 Blau, und ein Bild eine Liste von Farben, Zeile für Zeile:
 
@@ -131,8 +136,9 @@ _task(neu-zeichnen)
 
 Die feste Palette aus acht Farben, die Ecken des Farbwürfels (Schwarz, Weiß,
 Rot, Grün, Blau, Gelb, Magenta, Cyan), zeigt, warum man die Palette nach dem
-Foto wählen muss: Fast alle Gesichter werden Gelb oder Rot, und das Grau des
-Hintergrunds wird Weiß. Heckbert nennt das »uniform quantization« und zeigt
+Foto wählen muss: Die Schilder leuchten noch, aber Häuser, Straße und
+Menschen versinken im Schwarz, und das Polarlicht wird zu wenigen grellen
+Flächen. Heckbert nennt das »uniform quantization« und zeigt
 es in seinem dritten Bild.
 
 ## Phase 1 und 2: eine Palette aus dem Foto
@@ -153,9 +159,9 @@ _task(was-fehlt)
 <!-- after: was-fehlt -->
 Genau das schreibt Heckbert: Der Popularity Algorithm arbeite bei vielen
 Bildern gut, versage aber bei Bildern mit vielen verschiedenen Farben, weil
-er Farben in dünn besetzten Gegenden des Farbraums übergeht. Hier ist der
-Hintergrund die dicht besetzte Gegend: Er bekommt mehrere fast gleiche
-Grautöne, und die T-Shirts gehen leer aus.
+er Farben in dünn besetzten Gegenden des Farbraums übergeht. Hier ist die
+Nacht die dicht besetzte Gegend: Sie bekommt viele fast gleiche dunkle Töne,
+und die Schilder gehen leer aus.
 <!-- /after -->
 
 ### Median Cut
@@ -171,20 +177,20 @@ _task(richtung)
 
 <div class='gallery columns-3'>
 <figure>
-<img class='drawing' src='median-cut-1.svg' alt='600 Farben aus dem Foto als farbige Punkte, Rot nach rechts, Blau nach oben. Sie bilden einen schrägen Streifen von Schwarz unten links über Braun zu hellen Hauttönen oben rechts, darüber eine Wolke grauer Punkte, abseits ein paar dunkelblaue. Eine Box umfasst alle; ihr Mittelwert ist ein mittleres Braun.'>
+<img class='drawing' src='median-cut-1.svg' alt='600 Farben aus der Straße als farbige Punkte, Rot nach rechts, Grün nach oben. Die meisten liegen dicht gedrängt unten links: Schwarz und dunkle Töne. Von dort zieht ein Streifen schräg nach oben rechts zu Gelb und Weiß, und unten rechts liegen verstreut rote Punkte. Eine Box umfasst alle; ihr Mittelwert ist ein dunkles Braun.'>
 <figcaption>Alle Farben in einer Box: Ihr Mittelwert wäre die einzige Farbe.</figcaption>
 </figure>
 <figure>
-<img class='drawing' src='median-cut-2.svg' alt='Dieselben Punkte, jetzt in zwei Boxen: eine links unten mit den dunklen Farben, eine rechts oben mit den hellen, getrennt in der Richtung Rot. Jede hat ihren Mittelwert, ein dunkles und ein helles Braun.'>
-<figcaption>In Rot liegen die Punkte am weitesten auseinander: Dort teilt der erste Schnitt, am Median.</figcaption>
+<img class='drawing' src='median-cut-2.svg' alt='Dieselben Punkte in zwei Boxen, getrennt in der Richtung Rot: eine kleine unten links mit den vielen dunklen Farben, eine große mit allem Hellen und Bunten. Ihre Mittelwerte sind fast Schwarz und ein mittleres Braun.'>
+<figcaption>In Rot liegen die Punkte am weitesten auseinander: Dort teilt der erste Schnitt, am Median. Die Hälfte der Pixel ist fast schwarz.</figcaption>
 </figure>
 <figure>
-<img class='drawing' src='median-cut-3.svg' alt='Dieselben Punkte in vier Boxen mit vier Mittelwerten: fast Schwarz, ein Grau, ein mittleres Braun und ein heller Hautton. Die dunkelblauen Punkte liegen in der großen Box mit den dunklen Farben.'>
-<figcaption>Jede Hälfte wird wieder geteilt. Die wenigen blauen Punkte gehen in einer großen Box auf.</figcaption>
+<img class='drawing' src='median-cut-3.svg' alt='Dieselben Punkte in vier Boxen: zwei winzige unten links für Schwarz und sehr dunkle Töne, eine flache unten rechts für die roten und dunkelbraunen Farben, eine große oben rechts für Gelb, Weiß und alles Helle. Die Mittelwerte sind Schwarz, ein dunkles Grau, ein dunkles Rotbraun und ein helles Beige.'>
+<figcaption>Jede Hälfte wird wieder geteilt. Die dunklen Töne bekommen kleine Boxen, alle hellen Schilder teilen sich eine große.</figcaption>
 </figure>
 </div>
 
-Die Zeichnung zeigt nur zwei der drei Zahlen, Rot und Blau, damit sich die
+Die Zeichnung zeigt nur zwei der drei Zahlen, Rot und Grün, damit sich die
 Boxen nicht überdecken; dein Programm teilt in allen drei. Du baust den
 Median Cut in vier Funktionen: die Richtung, das Teilen, die Farbe einer
 Box und das Ganze.
@@ -197,19 +203,20 @@ _task(mittelwert)
 
 _task(median-cut)
 
-_task(warum-hemden)
+_task(streifen)
 
-<!-- after: warum-hemden -->
-Erst bei 128 Farben bekommen die meisten T-Shirts ihre Farbe zurück, bei 256
-alle. Median Cut ist gerecht zu den Pixeln, nicht zu den Farben: Eine kleine
-bunte Fläche bekommt nur dann eine eigene Farbe, wenn sie genug Pixel hat,
-um eine Box zu füllen.
+<!-- after: streifen -->
+Selbst mit 256 Farben bleiben im Polarlicht einige Streifen. Jede Farbe der
+Palette deckt eine ganze Gegend des Farbraums ab, und wo der Himmel ganz
+langsam von Violett zu Grün übergeht, springen alle Pixel an derselben Stelle
+zur nächsten Farbe. Mehr Farben machen die Streifen schmaler, aber sie
+verschwinden nicht.
 <!-- /after -->
 
 ## Phase 4 mit Dithering
 
-Mit 16 Farben sieht man auf Wangen und Stirn Stufen: Flächen einer Farbe,
-dann ein Sprung zur nächsten. Heckbert empfiehlt dagegen ein Verfahren von
+Die Streifen im Polarlicht entstehen, weil jedes Pixel für sich die nächste
+Farbe nimmt. Heckbert empfiehlt dagegen ein Verfahren von
 Robert Floyd und Louis Steinberg (1975): Der Fehler, den jedes Pixel macht,
 weil seine Farbe nicht genau in der Palette steht, wird auf die Nachbarn
 verteilt, die noch kommen. Ist ein Pixel zu dunkel geraten, werden die
@@ -221,8 +228,8 @@ geht welcher Teil des Fehlers?
 
 _task(dither)
 
-Schalte auf der Seite »Dithering« ein, bei 16 Farben mit Median Cut. Die
-Stufen auf der Haut verschwinden, und an ihrer Stelle stehen feine Punkte.
+Schalte auf der Seite »Dithering« ein, beim Polarlicht mit Median Cut und 16
+Farben. Die Streifen verschwinden, und an ihrer Stelle stehen feine Punkte.
 
 ## Wo das Paper schweigt
 
@@ -277,5 +284,5 @@ sieht als Blau und wie ein Abstand aussieht, der sich nach dem Auge richtet,
 steht das auf der Handbuch-Seite [Farbräume](/reference/farbraeume#cielab):
 Probier dein `distance` doch einmal in Lab statt in RGB. Und wenn dir
 das Dithering gefallen hat: Mit einer Palette von vier Grüntönen und
-Heckberts Gewichten sehen deine Gesichter aus wie Fotos einer alten
+Heckberts Gewichten sieht die Straße aus wie ein Foto aus einer alten
 Spielkonsole mit Kamera.

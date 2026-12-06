@@ -20,7 +20,7 @@ tasks:
       - when: { picked: 0 }
         say: Gleichmäßig verteilt heißt auch, dass viele Farben im Foto gar nicht vorkommen und verschwendet sind.
       - when: { picked: 1 }
-        say: Die häufigsten Farben liegen oft dicht beieinander, etwa viele Grautöne des Hintergrunds; seltene Farben gehen verloren.
+        say: Die häufigsten Farben liegen oft dicht beieinander, etwa viele dunkle Töne einer Nacht; seltene Farben gehen verloren.
 
   - id: phasen
     title: In wie vielen Phasen?
@@ -187,18 +187,20 @@ tasks:
   - id: was-fehlt
     title: Was fehlt?
     prompt: |
-      Wähl auf der Seite »Popularity Algorithm« und 16 Farben. Was ist im Bild
-      verloren gegangen?
+      Wähl auf der Seite die Straße, »Popularity Algorithm« und 16 Farben.
+      Was ist im Bild verloren gegangen?
     check:
       type: choice
       options:
-        - Die Farben der T-Shirts
-        - Das Grau des Hintergrunds
-        - Die Hauttöne
+        - Die Farben der Leuchtschilder
+        - Das Schwarz der Nacht
+        - Die Menschen auf der Straße
       correct: 0
     feedback:
       - when: { picked: 1 }
-        say: Der Hintergrund ist das, was am häufigsten vorkommt; er bekommt sogar mehrere Farben.
+        say: Die dunklen Töne kommen am häufigsten vor; sie bekommen fast alle Farben der Palette.
+      - when: { picked: 2 }
+        say: Die Menschen sind dunkel, und dunkle Töne gibt es in der Palette genug.
 
   - id: richtung
     title: In welche Richtung teilen?
@@ -226,7 +228,7 @@ tasks:
         höchstens? Der Unterschied ist die Länge der Box in dieser
         Richtung.
       - |
-        Die Liste kann 320 000 Farben lang sein. `Math.max(...werte)` bricht
+        Die Liste kann 666 000 Farben lang sein. `Math.max(...werte)` bricht
         bei so vielen ab; nimm eine Schleife, die sich das Kleinste und das
         Größte bisher merkt.
     check:
@@ -316,19 +318,24 @@ tasks:
         - call: 'medianCut(Array.from({ length: 16 }, (_, i) => [i * 16, 255 - i * 16, (i * 37) % 256]), 8).length'
           expect: 8
 
-  - id: warum-hemden
-    title: Wo sind die T-Shirts?
+  - id: streifen
+    title: Streifen im Himmel
     prompt: |
-      Wähl »Median Cut« und 16 Farben. Die Gesichter sehen viel besser aus
-      als mit dem Popularity Algorithm, aber die T-Shirts fehlen noch immer. Woran
-      liegt das?
+      Mit Median Cut leuchten die Schilder der Straße schon bei 16 Farben.
+      Wähl jetzt das Polarlicht, »Median Cut« und 16 Farben: Der Himmel
+      zerfällt in breite Streifen. Woher kommen sie?
     check:
       type: choice
       options:
-        - Jede Farbe der Palette vertritt ungefähr gleich viele Pixel, und die T-Shirts haben wenige Pixel
-        - Median Cut wählt nur Farben, die zwischen Schwarz und Weiß liegen
-        - Die T-Shirts liegen am unteren Rand, und der zählt beim Teilen nicht mit
+        - Jedes Pixel bekommt die nächste Farbe der Palette, und wo der Himmel langsam die Farbe wechselt, springen alle Pixel an derselben Stelle zur nächsten
+        - Median Cut teilt die Boxen in Streifen, und jeder Streifen wird eine Fläche im Bild
+        - Das Foto hat selbst schon Streifen, die man mit vielen Farben nur nicht sieht
       correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Die Boxen liegen im Farbraum, nicht im Bild; welche Pixel zu einer Box gehören, hängt nur von ihrer Farbe ab.
+      - when: { picked: 2 }
+        say: Schalte auf »Median Cut« mit 256 Farben; die Streifen werden schmaler, je mehr Farben die Palette hat.
 
   - id: dither
     title: Dithering
@@ -384,8 +391,9 @@ tasks:
       - |
         Man könnte auch die Box teilen, die in einer Richtung am
         längsten ist. Im Bild würde das bedeuten, dass auch seltene Farben
-        wie die T-Shirts eine eigene Farbe bekommen, weil eine Box mit
-        wenigen, aber sehr verschiedenen Farben auch geteilt wird.
+        wie die blauen und grünen Schilder eine eigene Farbe bekommen, weil
+        eine Box mit wenigen, aber sehr verschiedenen Farben auch geteilt
+        wird. Dafür bekommt die Nacht weniger dunkle Töne.
       - |
         Man könnte jede Box in jeder Runde teilen, wie bei einer
         Rekursion. Dann geht das nur für Zweierpotenzen auf, und im Bild
@@ -395,9 +403,10 @@ tasks:
     title: Die Schlieren
     file: colors/quantize.js
     prompt: |
-      Wähl »Median Cut«, 4 Farben und Dithering. Von den T-Shirts laufen
-      Schlieren durchs Bild: Die Palette hat kein Blau, also bleibt der
-      Fehler im Blau groß, wandert weiter und wächst. Ändere `dither` so,
+      Wähl »Median Cut«, 4 Farben und Dithering, bei beiden Fotos. Von den
+      Schildern und vom Polarlicht laufen Schlieren durchs Bild: Kommt eine
+      Farbe in der Palette nicht vor, bleibt der Fehler groß, wandert weiter
+      und wächst. Ändere `dither` so,
       dass jeder Wert nach dem Verteilen zwischen 0 und 255 bleibt.
     hint:
       - |
@@ -431,14 +440,15 @@ tasks:
         zeigen konnten. Heckberts Idee ist, die Palette nach dem Foto zu
         wählen, so dass jede Farbe ungefähr gleich viele Pixel vertritt.
         Dabei kommt heraus, dass Fotos mit 256 oder weniger Farben fast wie
-        das Original aussehen. Eine Grenze ist, dass kleine bunte Flächen
-        wie die T-Shirts bei wenigen Farben trotzdem verloren gehen.
+        das Original aussehen. Eine Grenze ist, dass ein langsamer
+        Farbverlauf wie im Polarlicht in Streifen zerfällt, wenn man nicht
+        dithert.
       - |
         Das Problem war, ein Farbfoto mit wenigen Farben zu zeigen. Heckberts
         Idee ist, den Farbraum immer wieder am Median zu teilen und jede
         Box durch ihren Mittelwert zu vertreten. Dabei kommt heraus,
-        dass die Gesichter mit 16 Farben gut erkennbar bleiben, mit
-        Dithering noch besser. Eine Grenze ist, dass Dithering Schlieren
+        dass die Schilder der Straße mit 16 Farben leuchten und das
+        Polarlicht mit Dithering keine Streifen mehr hat. Eine Grenze ist, dass Dithering Schlieren
         macht, wenn die Palette eine Farbe nicht mischen kann.
 
   - id: lehrbuch

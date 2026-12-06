@@ -31,9 +31,17 @@ build; its code is a starting point for the teasers and widgets.
   viewer page that is not changed (`index.html`, `viewer.js`: the original
   beside the result, a choice of palette, the number of colours, dithering,
   the palette as a strip and the time), `quantize.js` with ten empty
-  functions, and `photo.png`, the ten portraits side by side, 800 × 400
-  (`bilder/photo.py`). Its grey background takes most of the picture and
-  the tops in ten colours little: where the Popularity Algorithm fails.
+  functions, and two photos from Wikimedia Commons, 1000 × 666
+  (`bilder/photo.py` from the originals in `bilder/`, 2000 pixels wide):
+  `street.png`, Kabukichō in Tokyo at night (Basile Morin, 2019, CC BY-SA
+  4.0), where the Popularity Algorithm loses every sign, and `aurora.png`,
+  an aurora over Norderney (Stephan Sprinz, 2024, CC BY 4.0), where median
+  cut shows bands that dithering removes. The viewer offers both, with a
+  credit line and link under the original. The maintainer chose them on
+  6 December 2026 (»Street and sky are good, no animals«), after rejecting
+  the morphing portraits (meant for morphing only), hot-air balloons
+  (»small balloons and balloons are boring«) and a generated harbour
+  (real photos first).
 - The functions follow the paper's phases: `distance` (Heckbert's squared
   distance), `nearest`, `redraw` (phases 3 and 4 with eight fixed colours
   first, so that something shows at once), `coarse` and `popularity`
@@ -60,15 +68,19 @@ build; its code is a starting point for the teasers and widgets.
   `dither` accepts both versions, »Die Schlieren« only the clamped one (a
   row of pure red with black and white: unclamped, the third pixel turns
   white).
-- What the photo shows: median cut keeps the faces at 16 colours but loses
-  the tops too (every colour stands for the same number of pixels); they
-  come back mostly at 128, all at 256.
+- What the photos show: eight fixed colours keep the signs and turn the
+  rest black, the aurora into a few garish areas; the Popularity Algorithm
+  gives the night all its colours and loses the signs; median cut keeps the
+  signs at 16 colours, while the aurora breaks into bands that only get
+  narrower up to 256; dithering removes them; unclamped, 4 colours draw
+  long streaks in both.
 - The teaser (`bilder/teaser.py`, numpy, following `stufen/quantize.js`
-  rule for rule): portrait 09 close around the face, the left half as it
-  is, the right in 16 colours, dithered, the palette below. Close, because
-  the grey background would otherwise take half the palette.
-- The median cut drawing (`bilder/median-cut.py`): 600 colours of the photo
-  in red and blue, in 1, 2 and 4 boxes; the points keep their colours,
+  rule for rule): the street in 16:9, the left half as it is, the right in
+  16 colours, dithered. No palette strip: in a night photo half of it are
+  dark tones that look alike (the maintainer noticed on the first teaser).
+- The median cut drawing (`bilder/median-cut.py`): 600 colours of the
+  street in red and green, in 1, 2 and 4 boxes (the dark pixels get small
+  boxes, all bright signs share one); the points keep their colours,
   written as `rgb(…)`, which `render-svg.rb` leaves alone.
 - Terms: Box, not »Schachtel« (the maintainer, 6 December 2026: »use
   english terms where appropriate«), Frame Buffer, Popularity Algorithm;
@@ -99,12 +111,12 @@ All are free to read. ACM has been fully open access since 1 January 2026
 
 | # | Year | Paper | Free copy | New reading skill | Teaser |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 1982 | Paul Heckbert, »Color Image Quantization for Frame Buffer Display«, Computer Graphics 16(3), SIGGRAPH ’82 | ACM, [10.1145/965145.801294](https://doi.org/10.1145/965145.801294) | Anatomy of a paper, the three passes | A photo in 16 colours with its palette as a strip, dithered beside undithered |
+| 1 | 1982 | Paul Heckbert, »Color Image Quantization for Frame Buffer Display«, Computer Graphics 16(3), SIGGRAPH ’82 | ACM, [10.1145/965145.801294](https://doi.org/10.1145/965145.801294) | Anatomy of a paper, the three passes | A night street in Tokyo, half of it in 16 colours, dithered |
 | 2 | 1985 | Ken Perlin, »An Image Synthesizer«, Computer Graphics 19(3), SIGGRAPH ’85 | ACM, [10.1145/325165.325247](https://doi.org/10.1145/325165.325247) | Finding the part you need: the paper is about a whole language for pictures | A landscape from a noise heightmap, clouds and marble as insets |
 | 3 | 1987 | Craig W. Reynolds, »Flocks, Herds, and Schools: A Distributed Behavioral Model«, Computer Graphics 21(4), SIGGRAPH ’87 | ACM, [10.1145/37402.37406](https://doi.org/10.1145/37402.37406); the author’s [HTML with figures](https://www.red3d.com/cwr/papers/1987/boids.html) | An algorithm from prose: the three rules are text, not pseudocode | A real starling murmuration (free licence) beside a frame of the simulation with trails |
 | 4 | 1992 | Thaddeus Beier, Shawn Neely, »Feature-Based Image Metamorphosis«, Computer Graphics 26(2), SIGGRAPH ’92 | ACM, [10.1145/133994.134003](https://doi.org/10.1145/133994.134003) | From formula to code: notation, parameters, the paper’s pseudocode | A strip of the portraits morphing into each other |
 | 5 | 1996 | John C. Hart, »Sphere Tracing: A Geometric Method for the Antialiased Ray Tracing of Implicit Surfaces«, The Visual Computer 12(10) | Springer is not free; the author’s manuscript of July 1994, uploaded by him to [ResearchGate](https://www.researchgate.net/publication/2792108) | Reading notation; a preprint is not the published version | A scene with soft shadows and shapes melting into each other |
-| 6 | 2001 | Alexei A. Efros, William T. Freeman, »Image Quilting for Texture Synthesis and Transfer«, SIGGRAPH 2001 | ACM, [10.1145/383259.383296](https://doi.org/10.1145/383259.383296); the author’s [PDF](https://people.eecs.berkeley.edu/~efros/research/quilting/quilting.pdf) | Reproducing a figure (the portrait in rice, texture transfer) | A portrait made of pebbles or beans |
+| 6 | 2001 | Alexei A. Efros, William T. Freeman, »Image Quilting for Texture Synthesis and Transfer«, SIGGRAPH 2001 | ACM, [10.1145/383259.383296](https://doi.org/10.1145/383259.383296); the author’s [PDF](https://people.eecs.berkeley.edu/~efros/research/quilting/quilting.pdf) | Reproducing a figure (the portrait in rice, texture transfer) | A photo rebuilt from a texture (rice, pebbles), from a free photo |
 | 7 | 2003 | Patrick Pérez, Michel Gangnet, Andrew Blake, »Poisson Image Editing«, ACM Transactions on Graphics 22(3), SIGGRAPH 2003 | ACM, [10.1145/882262.882269](https://doi.org/10.1145/882262.882269) | Hard maths with tips: gradients, a system of equations, iteration | Pasted directly with a visible frame beside seamless |
 | 8 | 2007 | Shai Avidan, Ariel Shamir, »Seam Carving for Content-Aware Image Resizing«, ACM Transactions on Graphics 26(3), SIGGRAPH 2007 | ACM, [10.1145/1276377.1276390](https://doi.org/10.1145/1276377.1276390) | Reading on their own, little guidance | A wide photo and its narrowed version, the seams in red between them |
 
@@ -201,8 +213,9 @@ of about 40 (East African, shaved head), a girl of about 12 (Northern
 European, freckles), a man of about 55 (Southeast Asian). All ten done on
 6 December 2026, in `src/static/journal-club/portraits/portrait-01.jpg` to
 `-10.jpg` (JPEG, quality 92, in the order of the list); eyes at 39 to 43 %
-of the height, chins at 70 to 74 %. They also serve the teasers of
-Heckbert and image quilting.
+of the height, chins at 70 to 74 %. They are for morphing only (the
+maintainer, 6 December 2026); other papers take real photos with a free
+licence.
 
 ### The morph teaser (decided with the maintainer, 6 December 2026)
 

@@ -10,9 +10,10 @@
     .controls { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; align-items: center; margin-bottom: 1em; }
     .controls label { display: flex; gap: 0.5em; align-items: center; }
     .pictures { display: flex; flex-wrap: wrap; gap: 1em; }
-    figure { margin: 0; }
+    figure { margin: 0; flex: 1 1 360px; min-width: 0; }
     figcaption { font-size: 0.9em; color: #4b5563; margin-top: 0.3em; }
-    canvas { display: block; max-width: 100%; image-rendering: pixelated; background: #fff; }
+    figcaption a { color: inherit; }
+    canvas { display: block; width: 100%; height: auto; background: #fff; }
     #palette { display: flex; flex-wrap: wrap; gap: 2px; margin: 1em 0 0.4em; max-width: 800px; }
     #palette span { width: 22px; height: 22px; border: 1px solid #0002; }
     #status { font-size: 0.95em; min-height: 1.4em; }
@@ -23,6 +24,12 @@
 <h1>Ein Foto in 16 Farben</h1>
 
 <div class="controls">
+    <label for="photo">Foto
+        <select id="photo">
+            <option value="street.png">Straße in Tokio</option>
+            <option value="aurora.png">Polarlicht</option>
+        </select>
+    </label>
     <label for="method">Palette
         <select id="method">
             <option value="fixed">acht feste Farben</option>
@@ -35,7 +42,7 @@
 </div>
 
 <div class="pictures">
-    <figure><canvas id="original"></canvas><figcaption>Das Original</figcaption></figure>
+    <figure><canvas id="original"></canvas><figcaption id="credit">Das Original</figcaption></figure>
     <figure><canvas id="result"></canvas><figcaption id="result-caption">Mit der Palette</figcaption></figure>
 </div>
 

@@ -4,23 +4,39 @@
 const FIXED = [[0, 0, 0], [255, 0, 0], [0, 255, 0], [0, 0, 255],
                [255, 255, 0], [255, 0, 255], [0, 255, 255], [255, 255, 255]];
 
-const photo = new Image();
+const CREDITS = {
+    'street.png': ['Basile Morin, »Colorful neon street signs in Kabukichō, Shinjuku, Tokyo« (2019), CC BY-SA 4.0, verkleinert',
+                   'https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D,_Shinjuku,_Tokyo.jpg'],
+    'aurora.png': ['Stephan Sprinz, »Aurora and perseids« (2024), CC BY 4.0, verkleinert',
+                   'https://commons.wikimedia.org/wiki/File:Aurora_and_perseids.jpg'],
+};
+
 let width = 0, height = 0, pixels = [];
 
-photo.onload = () => {
-    width = photo.width;
-    height = photo.height;
-    const original = document.getElementById('original');
-    original.width = width;
-    original.height = height;
-    const g = original.getContext('2d');
-    g.drawImage(photo, 0, 0);
-    const data = g.getImageData(0, 0, width, height).data;
-    pixels = [];
-    for (let i = 0; i < data.length; i += 4) pixels.push([data[i], data[i + 1], data[i + 2]]);
-    update();
-};
-photo.src = 'photo.png';
+function load(file) {
+    const photo = new Image();
+    photo.onload = () => {
+        width = photo.width;
+        height = photo.height;
+        const original = document.getElementById('original');
+        original.width = width;
+        original.height = height;
+        const g = original.getContext('2d');
+        g.drawImage(photo, 0, 0);
+        const data = g.getImageData(0, 0, width, height).data;
+        pixels = [];
+        for (let i = 0; i < data.length; i += 4) pixels.push([data[i], data[i + 1], data[i + 2]]);
+        update();
+    };
+    photo.src = file;
+    const [text, link] = CREDITS[file];
+    const credit = document.getElementById('credit');
+    credit.textContent = 'Das Original: ';
+    const a = document.createElement('a');
+    a.href = link;
+    a.textContent = text;
+    credit.appendChild(a);
+}
 
 function say(text, problem) {
     const status = document.getElementById('status');
@@ -79,3 +95,5 @@ function update() {
 }
 
 for (const id of ['method', 'k', 'dither']) document.getElementById(id).addEventListener('input', update);
+document.getElementById('photo').addEventListener('input', (e) => load(e.target.value));
+load(document.getElementById('photo').value);
