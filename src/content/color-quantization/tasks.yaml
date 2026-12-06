@@ -67,6 +67,63 @@ tasks:
         - call: distance([255, 0, 0], [0, 0, 255])
           expect: 130050
           say: Rot und Blau unterscheiden sich in zwei der drei Zahlen um 255.
+    ruby:
+      prompt: |
+        Schreib in `colors/quantize.rb` die Funktion `distance(a, b)`: den
+        Abstand zweier Farben, so wie Heckbert ihn unter »Measuring
+        Quantization Error« misst.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'distance([0, 0, 0], [3, 4, 0])'
+            expect: '25'
+          - call: 'distance([10, 20, 30], [10, 20, 30])'
+            expect: '0'
+            say: 'Eine Farbe hat zu sich selbst den Abstand 0.'
+          - call: 'distance([1, 2, 3], [4, 6, 15])'
+            expect: '169'
+          - call: 'distance([255, 0, 0], [0, 0, 255])'
+            expect: '130050'
+            say: 'Rot und Blau unterscheiden sich in zwei der drei Zahlen um 255.'
+    python:
+      prompt: |
+        Schreib in `colors/quantize.py` die Funktion `distance(a, b)`: den
+        Abstand zweier Farben, so wie Heckbert ihn unter »Measuring
+        Quantization Error« misst.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'distance([0, 0, 0], [3, 4, 0])'
+            expect: '25'
+          - call: 'distance([10, 20, 30], [10, 20, 30])'
+            expect: '0'
+            say: 'Eine Farbe hat zu sich selbst den Abstand 0.'
+          - call: 'distance([1, 2, 3], [4, 6, 15])'
+            expect: '169'
+          - call: 'distance([255, 0, 0], [0, 0, 255])'
+            expect: '130050'
+            say: 'Rot und Blau unterscheiden sich in zwei der drei Zahlen um 255.'
+    dart:
+      prompt: |
+        Schreib in `colors/quantize.dart` die Funktion `distance(a, b)`: den
+        Abstand zweier Farben, so wie Heckbert ihn unter »Measuring
+        Quantization Error« misst.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'distance([0, 0, 0], [3, 4, 0])'
+            expect: '25'
+          - call: 'distance([10, 20, 30], [10, 20, 30])'
+            expect: '0'
+            say: 'Eine Farbe hat zu sich selbst den Abstand 0.'
+          - call: 'distance([1, 2, 3], [4, 6, 15])'
+            expect: '169'
+          - call: 'distance([255, 0, 0], [0, 0, 255])'
+            expect: '130050'
+            say: 'Rot und Blau unterscheiden sich in zwei der drei Zahlen um 255.'
 
   - id: wurzel
     title: Warum keine Wurzel?
@@ -112,6 +169,84 @@ tasks:
         - call: nearest([128, 0, 0], [[0, 0, 0], [256, 0, 0]])
           expect: '[0, 0, 0]'
           say: Beide liegen 128 entfernt; dann gilt die, die zuerst kommt.
+    ruby:
+      prompt: |
+        Schreib die Funktion `nearest(color, palette)`: die Farbe aus der Liste
+        `palette`, die `color` am nächsten liegt. Das ist Heckberts Phase 3.
+        Liegen zwei gleich nah, nimm die, die in der Liste zuerst kommt.
+      hint:
+        - |
+          Geh die Palette durch und merk dir die beste Farbe bisher. Wann ist
+          eine Farbe besser als die beste bisher?
+        - |
+          Fang mit `best = palette[0]` an. Ersetze `best` nur, wenn der
+          Abstand echt kleiner ist (`<`, nicht `<=`), dann bleibt bei gleichem
+          Abstand die erste.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'nearest([200, 30, 30], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[255, 0, 0]'
+          - call: 'nearest([100, 100, 100], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[0, 0, 0]'
+          - call: 'nearest([180, 180, 180], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[255, 255, 255]'
+          - call: 'nearest([128, 0, 0], [[0, 0, 0], [256, 0, 0]])'
+            expect: '[0, 0, 0]'
+            say: 'Beide liegen 128 entfernt; dann gilt die, die zuerst kommt.'
+    python:
+      prompt: |
+        Schreib die Funktion `nearest(color, palette)`: die Farbe aus der Liste
+        `palette`, die `color` am nächsten liegt. Das ist Heckberts Phase 3.
+        Liegen zwei gleich nah, nimm die, die in der Liste zuerst kommt.
+      hint:
+        - |
+          Geh die Palette durch und merk dir die beste Farbe bisher. Wann ist
+          eine Farbe besser als die beste bisher?
+        - |
+          Fang mit `best = palette[0]` an. Ersetze `best` nur, wenn der
+          Abstand echt kleiner ist (`<`, nicht `<=`), dann bleibt bei gleichem
+          Abstand die erste.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'nearest([200, 30, 30], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[255, 0, 0]'
+          - call: 'nearest([100, 100, 100], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[0, 0, 0]'
+          - call: 'nearest([180, 180, 180], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[255, 255, 255]'
+          - call: 'nearest([128, 0, 0], [[0, 0, 0], [256, 0, 0]])'
+            expect: '[0, 0, 0]'
+            say: 'Beide liegen 128 entfernt; dann gilt die, die zuerst kommt.'
+    dart:
+      prompt: |
+        Schreib die Funktion `nearest(color, palette)`: die Farbe aus der Liste
+        `palette`, die `color` am nächsten liegt. Das ist Heckberts Phase 3.
+        Liegen zwei gleich nah, nimm die, die in der Liste zuerst kommt.
+      hint:
+        - |
+          Geh die Palette durch und merk dir die beste Farbe bisher. Wann ist
+          eine Farbe besser als die beste bisher?
+        - |
+          Fang mit `var best = palette[0];` an. Ersetze `best` nur, wenn der
+          Abstand echt kleiner ist (`<`, nicht `<=`), dann bleibt bei gleichem
+          Abstand die erste.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'nearest([200, 30, 30], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[255, 0, 0]'
+          - call: 'nearest([100, 100, 100], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[0, 0, 0]'
+          - call: 'nearest([180, 180, 180], [[0, 0, 0], [255, 0, 0], [255, 255, 255]])'
+            expect: '[255, 255, 255]'
+          - call: 'nearest([128, 0, 0], [[0, 0, 0], [256, 0, 0]])'
+            expect: '[0, 0, 0]'
+            say: 'Beide liegen 128 entfernt; dann gilt die, die zuerst kommt.'
 
   - id: neu-zeichnen
     title: Das Bild neu zeichnen
@@ -130,6 +265,57 @@ tasks:
         - call: redraw([], [[0, 0, 0]])
           expect: '[]'
           say: Ein Bild ohne Pixel bleibt ein Bild ohne Pixel.
+    ruby:
+      prompt: |
+        Schreib die Funktion `redraw(pixels, palette)`: eine neue Liste, in der
+        jedes Pixel durch die nächste Farbe der Palette ersetzt ist (Phase 4).
+        Führ danach im Ordner `ruby run.rb street.png fixed` aus und öffne `result.png`:
+        dein erstes Bild, mit acht festen Farben.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'redraw([[10, 10, 10], [250, 240, 250]], [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [255, 255, 255]]'
+          - call: 'redraw([[200, 30, 30], [20, 20, 20], [210, 0, 10]], [[0, 0, 0], [255, 0, 0]])'
+            expect: '[[255, 0, 0], [0, 0, 0], [255, 0, 0]]'
+          - call: 'redraw([], [[0, 0, 0]])'
+            expect: '[]'
+            say: 'Ein Bild ohne Pixel bleibt ein Bild ohne Pixel.'
+    python:
+      prompt: |
+        Schreib die Funktion `redraw(pixels, palette)`: eine neue Liste, in der
+        jedes Pixel durch die nächste Farbe der Palette ersetzt ist (Phase 4).
+        Führ danach im Ordner `python3 run.py street.png fixed` aus und öffne `result.png`:
+        dein erstes Bild, mit acht festen Farben.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'redraw([[10, 10, 10], [250, 240, 250]], [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [255, 255, 255]]'
+          - call: 'redraw([[200, 30, 30], [20, 20, 20], [210, 0, 10]], [[0, 0, 0], [255, 0, 0]])'
+            expect: '[[255, 0, 0], [0, 0, 0], [255, 0, 0]]'
+          - call: 'redraw([], [[0, 0, 0]])'
+            expect: '[]'
+            say: 'Ein Bild ohne Pixel bleibt ein Bild ohne Pixel.'
+    dart:
+      prompt: |
+        Schreib die Funktion `redraw(pixels, palette)`: eine neue Liste, in der
+        jedes Pixel durch die nächste Farbe der Palette ersetzt ist (Phase 4).
+        Führ danach im Ordner `dart run run.dart street.png fixed` aus und öffne `result.png`:
+        dein erstes Bild, mit acht festen Farben.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'redraw([[10, 10, 10], [250, 240, 250]], [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [255, 255, 255]]'
+          - call: 'redraw([[200, 30, 30], [20, 20, 20], [210, 0, 10]], [[0, 0, 0], [255, 0, 0]])'
+            expect: '[[255, 0, 0], [0, 0, 0], [255, 0, 0]]'
+          - call: 'redraw([], [[0, 0, 0]])'
+            expect: '[]'
+            say: 'Ein Bild ohne Pixel bleibt ein Bild ohne Pixel.'
 
   - id: grob
     title: 5 Bit je Farbe
@@ -152,6 +338,48 @@ tasks:
         - call: coarse([8, 16, 24])
           expect: '[8, 16, 24]'
           say: Ein Vielfaches von 8 bleibt, wie es ist.
+    ruby:
+      prompt: |
+        In Phase 1 nimmt Heckbert von jeder der drei Zahlen nur 5 der 8 Bit.
+        Schreib die Funktion `coarse(color)`: die Farbe, in der jede Zahl auf
+        ein Vielfaches von 8 abgerundet ist, aus 255 wird 248, aus 7 wird 0.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'coarse([255, 129, 7])'
+            expect: '[248, 128, 0]'
+          - call: 'coarse([8, 16, 24])'
+            expect: '[8, 16, 24]'
+            say: 'Ein Vielfaches von 8 bleibt, wie es ist.'
+    python:
+      prompt: |
+        In Phase 1 nimmt Heckbert von jeder der drei Zahlen nur 5 der 8 Bit.
+        Schreib die Funktion `coarse(color)`: die Farbe, in der jede Zahl auf
+        ein Vielfaches von 8 abgerundet ist, aus 255 wird 248, aus 7 wird 0.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'coarse([255, 129, 7])'
+            expect: '[248, 128, 0]'
+          - call: 'coarse([8, 16, 24])'
+            expect: '[8, 16, 24]'
+            say: 'Ein Vielfaches von 8 bleibt, wie es ist.'
+    dart:
+      prompt: |
+        In Phase 1 nimmt Heckbert von jeder der drei Zahlen nur 5 der 8 Bit.
+        Schreib die Funktion `coarse(color)`: die Farbe, in der jede Zahl auf
+        ein Vielfaches von 8 abgerundet ist, aus 255 wird 248, aus 7 wird 0.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'coarse([255, 129, 7])'
+            expect: '[248, 128, 0]'
+          - call: 'coarse([8, 16, 24])'
+            expect: '[8, 16, 24]'
+            say: 'Ein Vielfaches von 8 bleibt, wie es ist.'
 
   - id: popularitaet
     title: Die häufigsten Farben
@@ -183,12 +411,92 @@ tasks:
           expect: '["0,0,248", "248,0,0"]'
         - call: popularity([[250, 0, 0], [250, 0, 0], [250, 0, 0], [0, 0, 250], [0, 0, 250], [0, 250, 0]], 2).map(String).sort()
           expect: '["0,0,248", "248,0,0"]'
+    ruby:
+      prompt: |
+        Schreib die Funktion `popularity(pixels, k)`: Heckberts
+        Popularity Algorithm. Zähl, wie oft jede grobe Farbe (`coarse`)
+        vorkommt, und gib die `k` häufigsten zurück, als grobe Farben. Die
+        Reihenfolge der Palette ist egal.
+      hint:
+        - |
+          Du brauchst zu jeder groben Farbe eine Zahl: wie oft sie vorkam. In
+          Ruby bildet ein Hash Schlüssel auf Werte ab, und ein Array taugt als
+          Schlüssel: Zwei Arrays mit gleichem Inhalt sind derselbe Schlüssel.
+        - |
+          `counts = Hash.new(0)` beginnt jede Zahl bei 0, `counts[coarse(color)] += 1`
+          zählt. Danach mit `sort_by` nach der Zahl sortieren, absteigend, und
+          mit `first(k)` die ersten nehmen.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'popularity([[250, 1, 1], [251, 2, 3], [0, 0, 250], [0, 0, 251], [0, 0, 252], [100, 100, 100]], 1)'
+            expect: '[[0, 0, 248]]'
+            say: 'Dreimal fast dasselbe Blau, grob gerundet dreimal genau dasselbe.'
+          - call: 'popularity([[250, 1, 1], [251, 2, 3], [0, 0, 250], [0, 0, 251], [0, 0, 252], [100, 100, 100]], 2).sort'
+            expect: '[[0, 0, 248], [248, 0, 0]]'
+          - call: 'popularity([[250, 0, 0], [250, 0, 0], [250, 0, 0], [0, 0, 250], [0, 0, 250], [0, 250, 0]], 2).sort'
+            expect: '[[0, 0, 248], [248, 0, 0]]'
+    python:
+      prompt: |
+        Schreib die Funktion `popularity(pixels, k)`: Heckberts
+        Popularity Algorithm. Zähl, wie oft jede grobe Farbe (`coarse`)
+        vorkommt, und gib die `k` häufigsten zurück, als grobe Farben. Die
+        Reihenfolge der Palette ist egal.
+      hint:
+        - |
+          Du brauchst zu jeder groben Farbe eine Zahl: wie oft sie vorkam. In
+          Python bildet ein Dictionary Schlüssel auf Werte ab. Eine Liste taugt
+          nicht als Schlüssel, ein Tupel schon: `tuple(coarse(color))`.
+        - |
+          Zähl mit `counts[key] = counts.get(key, 0) + 1`. Danach die Schlüssel
+          mit `sorted(counts, key=lambda key: -counts[key])` sortieren, die ersten
+          `k` nehmen und jedes Tupel mit `list(...)` wieder zur Liste machen.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'popularity([[250, 1, 1], [251, 2, 3], [0, 0, 250], [0, 0, 251], [0, 0, 252], [100, 100, 100]], 1)'
+            expect: '[[0, 0, 248]]'
+            say: 'Dreimal fast dasselbe Blau, grob gerundet dreimal genau dasselbe.'
+          - call: 'sorted(popularity([[250, 1, 1], [251, 2, 3], [0, 0, 250], [0, 0, 251], [0, 0, 252], [100, 100, 100]], 2))'
+            expect: '[[0, 0, 248], [248, 0, 0]]'
+          - call: 'sorted(popularity([[250, 0, 0], [250, 0, 0], [250, 0, 0], [0, 0, 250], [0, 0, 250], [0, 250, 0]], 2))'
+            expect: '[[0, 0, 248], [248, 0, 0]]'
+    dart:
+      prompt: |
+        Schreib die Funktion `popularity(pixels, k)`: Heckberts
+        Popularity Algorithm. Zähl, wie oft jede grobe Farbe (`coarse`)
+        vorkommt, und gib die `k` häufigsten zurück, als grobe Farben. Die
+        Reihenfolge der Palette ist egal.
+      hint:
+        - |
+          Du brauchst zu jeder groben Farbe eine Zahl: wie oft sie vorkam. In
+          Dart bildet eine `Map` Schlüssel auf Werte ab. Eine Liste taugt als
+          Schlüssel nicht: Zwei Listen mit gleichem Inhalt sind verschiedene
+          Schlüssel.
+        - |
+          Mach aus jeder groben Farbe einen Text, `coarse(color).join(',')`, und
+          zähl in einer `Map<String, int>`. Danach die Schlüssel nach ihrer Zahl
+          sortieren, mit `take(k)` die ersten nehmen und den Text mit `split(',')`
+          und `map(int.parse)` wieder zur Farbe machen.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'popularity([[250, 1, 1], [251, 2, 3], [0, 0, 250], [0, 0, 251], [0, 0, 252], [100, 100, 100]], 1)'
+            expect: '[[0, 0, 248]]'
+            say: 'Dreimal fast dasselbe Blau, grob gerundet dreimal genau dasselbe.'
+          - call: 'popularity([[250, 1, 1], [251, 2, 3], [0, 0, 250], [0, 0, 251], [0, 0, 252], [100, 100, 100]], 2).map((c) => c.join('','')).toList()..sort()'
+            expect: '[''0,0,248'', ''248,0,0'']'
+          - call: 'popularity([[250, 0, 0], [250, 0, 0], [250, 0, 0], [0, 0, 250], [0, 0, 250], [0, 250, 0]], 2).map((c) => c.join('','')).toList()..sort()'
+            expect: '[''0,0,248'', ''248,0,0'']'
 
   - id: was-fehlt
     title: Was fehlt?
     prompt: |
-      Wähl auf der Seite die Straße, »Popularity Algorithm« und 16 Farben.
-      Was ist im Bild verloren gegangen?
+      Mach aus der Straße ein Bild mit dem Popularity Algorithm und 16
+      Farben. Was ist im Bild verloren gegangen?
     check:
       type: choice
       options:
@@ -241,6 +549,84 @@ tasks:
         - call: 'longestSide(Array.from({ length: 300000 }, (_, i) => [i % 256, 0, 0]))'
           expect: 0
           say: Bei 300 000 Farben bricht `Math.max(...werte)` ab; eine Schleife nicht.
+    ruby:
+      prompt: |
+        Schreib die Funktion `longest_side(colors)`: `0`, `1` oder `2`, je
+        nachdem, ob die Farben der Liste in Rot, Grün oder Blau am weitesten
+        auseinanderliegen (der größte Wert minus der kleinste).
+      hint:
+        - |
+          Für jede der drei Zahlen: Wie groß ist sie mindestens, wie groß
+          höchstens? Der Unterschied ist die Länge der Box in dieser Richtung.
+        - |
+          In Ruby geben `max` und `min` das Größte und Kleinste einer Liste,
+          zum Beispiel `colors.map { |color| color[0] }.max`. Welche der drei
+          Richtungen hat den größten Unterschied?
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'longest_side([[10, 10, 10], [200, 20, 30], [50, 60, 40]])'
+            expect: '0'
+          - call: 'longest_side([[10, 0, 10], [20, 200, 15]])'
+            expect: '1'
+          - call: 'longest_side([[0, 0, 0], [10, 90, 20], [5, 30, 250]])'
+            expect: '2'
+          - call: 'longest_side(Array.new(300000) { |i| [i % 256, 0, 0] })'
+            expect: '0'
+            say: 'Auch bei 300 000 Farben, so viele hat ein Foto.'
+    python:
+      prompt: |
+        Schreib die Funktion `longest_side(colors)`: `0`, `1` oder `2`, je
+        nachdem, ob die Farben der Liste in Rot, Grün oder Blau am weitesten
+        auseinanderliegen (der größte Wert minus der kleinste).
+      hint:
+        - |
+          Für jede der drei Zahlen: Wie groß ist sie mindestens, wie groß
+          höchstens? Der Unterschied ist die Länge der Box in dieser Richtung.
+        - |
+          In Python geben `max` und `min` das Größte und Kleinste, zum Beispiel
+          `max(color[0] for color in colors)`. Welche der drei Richtungen hat
+          den größten Unterschied?
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'longest_side([[10, 10, 10], [200, 20, 30], [50, 60, 40]])'
+            expect: '0'
+          - call: 'longest_side([[10, 0, 10], [20, 200, 15]])'
+            expect: '1'
+          - call: 'longest_side([[0, 0, 0], [10, 90, 20], [5, 30, 250]])'
+            expect: '2'
+          - call: 'longest_side([[i % 256, 0, 0] for i in range(300000)])'
+            expect: '0'
+            say: 'Auch bei 300 000 Farben, so viele hat ein Foto.'
+    dart:
+      prompt: |
+        Schreib die Funktion `longestSide(colors)`: `0`, `1` oder `2`, je
+        nachdem, ob die Farben der Liste in Rot, Grün oder Blau am weitesten
+        auseinanderliegen (der größte Wert minus der kleinste).
+      hint:
+        - |
+          Für jede der drei Zahlen: Wie groß ist sie mindestens, wie groß
+          höchstens? Der Unterschied ist die Länge der Box in dieser Richtung.
+        - |
+          Merk dir in einer Schleife für jede der drei Zahlen das Kleinste und
+          das Größte bisher. Welche der drei Richtungen hat den größten
+          Unterschied?
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'longestSide([[10, 10, 10], [200, 20, 30], [50, 60, 40]])'
+            expect: '0'
+          - call: 'longestSide([[10, 0, 10], [20, 200, 15]])'
+            expect: '1'
+          - call: 'longestSide([[0, 0, 0], [10, 90, 20], [5, 30, 250]])'
+            expect: '2'
+          - call: 'longestSide(List.generate(300000, (i) => [i % 256, 0, 0]))'
+            expect: '0'
+            say: 'Auch bei 300 000 Farben, so viele hat ein Foto.'
 
   - id: teilen
     title: Eine Box teilen
@@ -268,6 +654,81 @@ tasks:
         - call: const c = [[3, 0, 0], [1, 0, 0]]; split(c); c
           expect: '[[3, 0, 0], [1, 0, 0]]'
           say: Sortier eine Kopie; die Liste, die du bekommst, bleibt, wie sie war.
+    ruby:
+      prompt: |
+        Schreib die Funktion `split(colors)`: Sortier eine Kopie der Liste
+        entlang der längsten Seite und teil sie am Median in zwei Hälften. Gib
+        beide Hälften als Liste zurück, `[untere, obere]`. Bei einer
+        ungeraden Zahl bekommt die untere Hälfte eine Farbe weniger.
+      hint:
+        - |
+          `sort_by { |color| color[c] }` gibt eine neue, sortierte Liste und
+          lässt die alte, wie sie war.
+        - |
+          Der Median liegt bei `colors.size / 2`; `sorted[0...half]` und
+          `sorted[half..]` sind die beiden Teile.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'split([[5, 0, 0], [1, 0, 0], [4, 0, 0], [2, 0, 0]])'
+            expect: '[[[1, 0, 0], [2, 0, 0]], [[4, 0, 0], [5, 0, 0]]]'
+          - call: 'split([[0, 9, 0], [0, 1, 0], [0, 5, 0]])'
+            expect: '[[[0, 1, 0]], [[0, 5, 0], [0, 9, 0]]]'
+            say: 'Hier liegen die Farben in Grün am weitesten auseinander, und bei drei Farben bekommt die untere Hälfte eine.'
+          - call: 'c = [[3, 0, 0], [1, 0, 0]]; split(c); c'
+            expect: '[[3, 0, 0], [1, 0, 0]]'
+            say: 'Sortier eine Kopie; die Liste, die du bekommst, bleibt, wie sie war.'
+    python:
+      prompt: |
+        Schreib die Funktion `split(colors)`: Sortier eine Kopie der Liste
+        entlang der längsten Seite und teil sie am Median in zwei Hälften. Gib
+        beide Hälften als Liste zurück, `[untere, obere]`. Bei einer
+        ungeraden Zahl bekommt die untere Hälfte eine Farbe weniger.
+      hint:
+        - |
+          `sorted(colors, key=lambda color: color[c])` gibt eine neue, sortierte
+          Liste und lässt die alte, wie sie war.
+        - |
+          Der Median liegt bei `len(colors) // 2`; `ordered[:half]` und
+          `ordered[half:]` sind die beiden Teile.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'split([[5, 0, 0], [1, 0, 0], [4, 0, 0], [2, 0, 0]])'
+            expect: '[[[1, 0, 0], [2, 0, 0]], [[4, 0, 0], [5, 0, 0]]]'
+          - call: 'split([[0, 9, 0], [0, 1, 0], [0, 5, 0]])'
+            expect: '[[[0, 1, 0]], [[0, 5, 0], [0, 9, 0]]]'
+            say: 'Hier liegen die Farben in Grün am weitesten auseinander, und bei drei Farben bekommt die untere Hälfte eine.'
+          - call: 'c = [[3, 0, 0], [1, 0, 0]]; split(c); c'
+            expect: '[[3, 0, 0], [1, 0, 0]]'
+            say: 'Sortier eine Kopie; die Liste, die du bekommst, bleibt, wie sie war.'
+    dart:
+      prompt: |
+        Schreib die Funktion `split(colors)`: Sortier eine Kopie der Liste
+        entlang der längsten Seite und teil sie am Median in zwei Hälften. Gib
+        beide Hälften als Liste zurück, `[untere, obere]`. Bei einer
+        ungeraden Zahl bekommt die untere Hälfte eine Farbe weniger.
+      hint:
+        - |
+          `[...colors]` ist eine Kopie, `..sort((a, b) => a[c] - b[c])` sortiert
+          sie nach der Zahl mit dem Index `c`.
+        - |
+          Der Median liegt bei `colors.length ~/ 2`; `sublist` gibt dir die
+          beiden Teile.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'split([[5, 0, 0], [1, 0, 0], [4, 0, 0], [2, 0, 0]])'
+            expect: '[[[1, 0, 0], [2, 0, 0]], [[4, 0, 0], [5, 0, 0]]]'
+          - call: 'split([[0, 9, 0], [0, 1, 0], [0, 5, 0]])'
+            expect: '[[[0, 1, 0]], [[0, 5, 0], [0, 9, 0]]]'
+            say: 'Hier liegen die Farben in Grün am weitesten auseinander, und bei drei Farben bekommt die untere Hälfte eine.'
+          - call: 'final c = [[3, 0, 0], [1, 0, 0]]; split(c); c'
+            expect: '[[3, 0, 0], [1, 0, 0]]'
+            say: 'Sortier eine Kopie; die Liste, die du bekommst, bleibt, wie sie war.'
 
   - id: mittelwert
     title: Die Farbe einer Box
@@ -283,6 +744,51 @@ tasks:
         - average([[0, 0, 0], [10, 20, 30]]): '[5, 10, 15]'
         - average([[1, 2, 3], [2, 3, 4], [4, 5, 6]]): '[2, 3, 4]'
         - average([[255, 0, 0]]): '[255, 0, 0]'
+    ruby:
+      prompt: |
+        Schreib die Funktion `average(colors)`: der Mittelwert der Farben, jede
+        der drei Zahlen mit `round` gerundet. So bestimmt Heckbert die
+        Farbe, die eine Box vertritt.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'average([[0, 0, 0], [10, 20, 30]])'
+            expect: '[5, 10, 15]'
+          - call: 'average([[1, 2, 3], [2, 3, 4], [4, 5, 6]])'
+            expect: '[2, 3, 4]'
+          - call: 'average([[255, 0, 0]])'
+            expect: '[255, 0, 0]'
+    python:
+      prompt: |
+        Schreib die Funktion `average(colors)`: der Mittelwert der Farben, jede
+        der drei Zahlen mit `round` gerundet. So bestimmt Heckbert die
+        Farbe, die eine Box vertritt.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'average([[0, 0, 0], [10, 20, 30]])'
+            expect: '[5, 10, 15]'
+          - call: 'average([[1, 2, 3], [2, 3, 4], [4, 5, 6]])'
+            expect: '[2, 3, 4]'
+          - call: 'average([[255, 0, 0]])'
+            expect: '[255, 0, 0]'
+    dart:
+      prompt: |
+        Schreib die Funktion `average(colors)`: der Mittelwert der Farben, jede
+        der drei Zahlen mit `round()` gerundet. So bestimmt Heckbert die
+        Farbe, die eine Box vertritt.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'average([[0, 0, 0], [10, 20, 30]])'
+            expect: '[5, 10, 15]'
+          - call: 'average([[1, 2, 3], [2, 3, 4], [4, 5, 6]])'
+            expect: '[2, 3, 4]'
+          - call: 'average([[255, 0, 0]])'
+            expect: '[255, 0, 0]'
 
   - id: median-cut
     title: Median Cut
@@ -317,13 +823,107 @@ tasks:
           say: Vier Gruppen aus je zwei Pixeln ergeben vier Farben, jede der Mittelwert ihrer Gruppe.
         - call: 'medianCut(Array.from({ length: 16 }, (_, i) => [i * 16, 255 - i * 16, (i * 37) % 256]), 8).length'
           expect: 8
+    ruby:
+      prompt: |
+        Schreib die Funktion `median_cut(pixels, k)`: Fang mit einer Box an, die alle
+        Pixel enthält. Teil so lange eine Box, bis es `k` sind, und gib von
+        jeder den Mittelwert zurück. Welche Box du als nächste teilst, sagt das
+        Paper nicht genau; nimm die mit den meisten Farben. Die Reihenfolge der
+        Palette ist egal.
+      hint:
+        - |
+          Halte eine Liste von Boxen, `boxes = [pixels]`. Solange sie weniger
+          als `k` enthält: die größte suchen, mit `split` teilen, sie durch ihre
+          beiden Hälften ersetzen.
+        - |
+          `boxes[i, 1] = [a, b]` ersetzt die Box mit dem Index `i` durch `a`
+          und `b`. Am Ende `boxes.map { |box| average(box) }`. Hat die größte Box
+          nur noch eine Farbe, gibt es nichts mehr zu teilen.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'median_cut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 1)'
+            expect: '[[107, 10, 81]]'
+            say: 'Mit einer Farbe ist die Palette der Mittelwert aller Pixel.'
+          - call: 'median_cut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 2).sort'
+            expect: '[[11, 10, 81], [203, 10, 81]]'
+            say: 'In Rot liegen die Farben am weitesten auseinander; dort teilt der erste Schnitt.'
+          - call: 'median_cut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 4).sort'
+            expect: '[[10, 10, 152], [12, 10, 10], [203, 10, 10], [203, 10, 152]]'
+            say: 'Vier Gruppen aus je zwei Pixeln ergeben vier Farben, jede der Mittelwert ihrer Gruppe.'
+          - call: 'median_cut(Array.new(16) { |i| [i * 16, 255 - i * 16, (i * 37) % 256] }, 8).size'
+            expect: '8'
+    python:
+      prompt: |
+        Schreib die Funktion `median_cut(pixels, k)`: Fang mit einer Box an, die alle
+        Pixel enthält. Teil so lange eine Box, bis es `k` sind, und gib von
+        jeder den Mittelwert zurück. Welche Box du als nächste teilst, sagt das
+        Paper nicht genau; nimm die mit den meisten Farben. Die Reihenfolge der
+        Palette ist egal.
+      hint:
+        - |
+          Halte eine Liste von Boxen, `boxes = [pixels]`. Solange sie weniger
+          als `k` enthält: die größte suchen, mit `split` teilen, sie durch ihre
+          beiden Hälften ersetzen.
+        - |
+          `boxes[i:i + 1] = [a, b]` ersetzt die Box mit dem Index `i` durch
+          `a` und `b`. Am Ende `[average(box) for box in boxes]`. Hat die größte
+          Box nur noch eine Farbe, gibt es nichts mehr zu teilen.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'median_cut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 1)'
+            expect: '[[107, 10, 81]]'
+            say: 'Mit einer Farbe ist die Palette der Mittelwert aller Pixel.'
+          - call: 'sorted(median_cut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 2))'
+            expect: '[[11, 10, 81], [203, 10, 81]]'
+            say: 'In Rot liegen die Farben am weitesten auseinander; dort teilt der erste Schnitt.'
+          - call: 'sorted(median_cut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 4))'
+            expect: '[[10, 10, 152], [12, 10, 10], [203, 10, 10], [203, 10, 152]]'
+            say: 'Vier Gruppen aus je zwei Pixeln ergeben vier Farben, jede der Mittelwert ihrer Gruppe.'
+          - call: 'len(median_cut([[i * 16, 255 - i * 16, (i * 37) % 256] for i in range(16)], 8))'
+            expect: '8'
+    dart:
+      prompt: |
+        Schreib die Funktion `medianCut(pixels, k)`: Fang mit einer Box an, die alle
+        Pixel enthält. Teil so lange eine Box, bis es `k` sind, und gib von
+        jeder den Mittelwert zurück. Welche Box du als nächste teilst, sagt das
+        Paper nicht genau; nimm die mit den meisten Farben. Die Reihenfolge der
+        Palette ist egal.
+      hint:
+        - |
+          Halte eine Liste von Boxen, `final boxes = [pixels];`. Solange sie
+          weniger als `k` enthält: die größte suchen, mit `split` teilen, sie
+          durch ihre beiden Hälften ersetzen.
+        - |
+          `boxes.replaceRange(i, i + 1, split(boxes[i]))` ersetzt die Box mit
+          dem Index `i` durch ihre Hälften. Am Ende `[for (final box in boxes)
+          average(box)]`. Hat die größte Box nur noch eine Farbe, gibt es nichts
+          mehr zu teilen.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'medianCut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 1)'
+            expect: '[[107, 10, 81]]'
+            say: 'Mit einer Farbe ist die Palette der Mittelwert aller Pixel.'
+          - call: 'medianCut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 2).map((c) => c.join('','')).toList()..sort()'
+            expect: '[''11,10,81'', ''203,10,81'']'
+            say: 'In Rot liegen die Farben am weitesten auseinander; dort teilt der erste Schnitt.'
+          - call: 'medianCut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 4).map((c) => c.join('','')).toList()..sort()'
+            expect: '[''10,10,152'', ''12,10,10'', ''203,10,10'', ''203,10,152'']'
+            say: 'Vier Gruppen aus je zwei Pixeln ergeben vier Farben, jede der Mittelwert ihrer Gruppe.'
+          - call: 'medianCut(List.generate(16, (i) => [i * 16, 255 - i * 16, (i * 37) % 256]), 8).length'
+            expect: '8'
 
   - id: streifen
     title: Streifen im Himmel
     prompt: |
       Mit Median Cut leuchten die Schilder der Straße schon bei 16 Farben.
-      Wähl jetzt das Polarlicht, »Median Cut« und 16 Farben: Der Himmel
-      zerfällt in breite Streifen. Woher kommen sie?
+      Mach jetzt aus dem Polarlicht ein Bild mit Median Cut und 16 Farben:
+      Der Himmel zerfällt in breite Streifen. Woher kommen sie?
     check:
       type: choice
       options:
@@ -335,7 +935,7 @@ tasks:
       - when: { picked: 1 }
         say: Die Boxen liegen im Farbraum, nicht im Bild; welche Pixel zu einer Box gehören, hängt nur von ihrer Farbe ab.
       - when: { picked: 2 }
-        say: Schalte auf »Median Cut« mit 256 Farben; die Streifen werden schmaler, je mehr Farben die Palette hat.
+        say: Versuch Median Cut mit 256 Farben; die Streifen werden schmaler, je mehr Farben die Palette hat.
 
   - id: dither
     title: Dithering
@@ -376,6 +976,117 @@ tasks:
         - call: const p = [[100, 100, 100], [100, 100, 100]]; dither(p, 2, [[0, 0, 0], [255, 255, 255]]); p
           expect: '[[100, 100, 100], [100, 100, 100]]'
           say: Arbeite auf einer Kopie; die Liste `pixels` bleibt, wie sie war.
+    ruby:
+      prompt: |
+        Schreib die Funktion `dither(pixels, width, palette)`, so wie Heckbert
+        sie auf Seite 303 in Pseudocode zeigt: Geh die Pixel Zeile für Zeile
+        durch, nimm für jedes die nächste Farbe und verteil den Fehler auf die
+        Nachbarn, die noch kommen. Was über den Rand des Bildes fällt,
+        verfällt. Gib die gewählten Farben zurück; die Liste `pixels` selbst
+        bleibt, wie sie war.
+      hint:
+        - |
+          Im Pseudocode ist \\(c_{i,j}\\) das Pixel in Zeile \\(i\\) und Spalte
+          \\(j\\). Welcher Index in deiner Liste gehört dazu, wenn eine Zeile
+          `width` Pixel hat? Und wohin zeigen die drei Pfeile neben den Zeilen?
+        - |
+          Das Pixel in Zeile `y` und Spalte `x` hat den Index `y * width + x`.
+          Der Fehler ist das Pixel minus die gewählte Farbe, für jede der drei
+          Zahlen.
+        - |
+          Arbeite auf einer Kopie, `pixels.map(&:dup)`, denn die Nachbarn ändern sich,
+          bevor du zu ihnen kommst. Prüf vor jedem Nachbarn, ob er
+          noch im Bild liegt.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
+            say: 'Mittleres Grau mit Schwarz und Weiß wird ein Schachbrett.'
+          - call: 'dither([[100, 100, 100], [100, 100, 100], [100, 100, 100]], 3, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [255, 255, 255], [0, 0, 0]]'
+            say: 'Nach dem ersten Pixel geht 3/8 des Fehlers nach rechts.'
+          - call: 'dither([[64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64]], 3, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [255, 255, 255], [0, 0, 0]]'
+            say: 'Ein Teil des Fehlers geht nach unten und schräg nach unten in die zweite Zeile.'
+          - call: 'p = [[100, 100, 100], [100, 100, 100]]; dither(p, 2, [[0, 0, 0], [255, 255, 255]]); p'
+            expect: '[[100, 100, 100], [100, 100, 100]]'
+            say: 'Arbeite auf einer Kopie; die Liste `pixels` bleibt, wie sie war.'
+    python:
+      prompt: |
+        Schreib die Funktion `dither(pixels, width, palette)`, so wie Heckbert
+        sie auf Seite 303 in Pseudocode zeigt: Geh die Pixel Zeile für Zeile
+        durch, nimm für jedes die nächste Farbe und verteil den Fehler auf die
+        Nachbarn, die noch kommen. Was über den Rand des Bildes fällt,
+        verfällt. Gib die gewählten Farben zurück; die Liste `pixels` selbst
+        bleibt, wie sie war.
+      hint:
+        - |
+          Im Pseudocode ist \\(c_{i,j}\\) das Pixel in Zeile \\(i\\) und Spalte
+          \\(j\\). Welcher Index in deiner Liste gehört dazu, wenn eine Zeile
+          `width` Pixel hat? Und wohin zeigen die drei Pfeile neben den Zeilen?
+        - |
+          Das Pixel in Zeile `y` und Spalte `x` hat den Index `y * width + x`.
+          Der Fehler ist das Pixel minus die gewählte Farbe, für jede der drei
+          Zahlen.
+        - |
+          Arbeite auf einer Kopie, `[list(color) for color in pixels]`, denn die Nachbarn ändern sich,
+          bevor du zu ihnen kommst. Prüf vor jedem Nachbarn, ob er
+          noch im Bild liegt.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
+            say: 'Mittleres Grau mit Schwarz und Weiß wird ein Schachbrett.'
+          - call: 'dither([[100, 100, 100], [100, 100, 100], [100, 100, 100]], 3, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [255, 255, 255], [0, 0, 0]]'
+            say: 'Nach dem ersten Pixel geht 3/8 des Fehlers nach rechts.'
+          - call: 'dither([[64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64]], 3, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [255, 255, 255], [0, 0, 0]]'
+            say: 'Ein Teil des Fehlers geht nach unten und schräg nach unten in die zweite Zeile.'
+          - call: 'p = [[100, 100, 100], [100, 100, 100]]; dither(p, 2, [[0, 0, 0], [255, 255, 255]]); p'
+            expect: '[[100, 100, 100], [100, 100, 100]]'
+            say: 'Arbeite auf einer Kopie; die Liste `pixels` bleibt, wie sie war.'
+    dart:
+      prompt: |
+        Schreib die Funktion `dither(pixels, width, palette)`, so wie Heckbert
+        sie auf Seite 303 in Pseudocode zeigt: Geh die Pixel Zeile für Zeile
+        durch, nimm für jedes die nächste Farbe und verteil den Fehler auf die
+        Nachbarn, die noch kommen. Was über den Rand des Bildes fällt,
+        verfällt. Gib die gewählten Farben zurück; die Liste `pixels` selbst
+        bleibt, wie sie war.
+      hint:
+        - |
+          Im Pseudocode ist \\(c_{i,j}\\) das Pixel in Zeile \\(i\\) und Spalte
+          \\(j\\). Welcher Index in deiner Liste gehört dazu, wenn eine Zeile
+          `width` Pixel hat? Und wohin zeigen die drei Pfeile neben den Zeilen?
+        - |
+          Das Pixel in Zeile `y` und Spalte `x` hat den Index `y * width + x`.
+          Der Fehler ist das Pixel minus die gewählte Farbe, für jede der drei
+          Zahlen.
+        - |
+          Arbeite auf einer Kopie, `[for (final c in pixels) [for (final v in c) v.toDouble()]]`, denn die Nachbarn ändern sich,
+          bevor du zu ihnen kommst. In Dart braucht die Kopie Kommazahlen (`double`), denn der Fehler wird in Bruchteilen verteilt. Prüf vor jedem Nachbarn, ob er
+          noch im Bild liegt.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
+            say: 'Mittleres Grau mit Schwarz und Weiß wird ein Schachbrett.'
+          - call: 'dither([[100, 100, 100], [100, 100, 100], [100, 100, 100]], 3, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [255, 255, 255], [0, 0, 0]]'
+            say: 'Nach dem ersten Pixel geht 3/8 des Fehlers nach rechts.'
+          - call: 'dither([[64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64]], 3, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [255, 255, 255], [0, 0, 0]]'
+            say: 'Ein Teil des Fehlers geht nach unten und schräg nach unten in die zweite Zeile.'
+          - call: 'final p = [[100, 100, 100], [100, 100, 100]]; dither(p, 2, [[0, 0, 0], [255, 255, 255]]); p'
+            expect: '[[100, 100, 100], [100, 100, 100]]'
+            say: 'Arbeite auf einer Kopie; die Liste `pixels` bleibt, wie sie war.'
 
   - id: welche-schachtel
     title: Welche Box als nächste?
@@ -403,8 +1114,8 @@ tasks:
     title: Die Schlieren
     file: colors/quantize.js
     prompt: |
-      Wähl »Median Cut«, 4 Farben und Dithering, bei beiden Fotos. Von den
-      Schildern und vom Polarlicht laufen Schlieren durchs Bild: Kommt eine
+      Mach aus beiden Fotos Bilder mit Median Cut, 4 Farben und Dithering.
+      Von den Schildern und vom Polarlicht laufen Schlieren durchs Bild: Kommt eine
       Farbe in der Palette nicht vor, bleibt der Fehler groß, wandert weiter
       und wächst. Ändere `dither` so,
       dass jeder Wert nach dem Verteilen zwischen 0 und 255 bleibt.
@@ -424,6 +1135,57 @@ tasks:
         - call: dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])
           expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
           say: Wo nichts über den Rand geht, bleibt alles wie vorher.
+    ruby:
+      hint:
+        - |
+          Ein Wert über 255 kann von keiner Farbe der Palette getroffen werden.
+          Was soll aus 300 werden, was aus −40?
+        - |
+          `wert.clamp(0, 255)` hält einen Wert zwischen 0 und 255.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'dither([[255, 0, 0], [255, 0, 0], [255, 0, 0], [255, 0, 0]], 4, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]'
+            say: 'Ohne Grenze wächst das Rot von Pixel zu Pixel über 255, bis das dritte Pixel weiß wird. Mit Grenze bleibt Rot neben Schwarz und Weiß immer am nächsten an Schwarz.'
+          - call: 'dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
+            say: 'Wo nichts über den Rand geht, bleibt alles wie vorher.'
+    python:
+      hint:
+        - |
+          Ein Wert über 255 kann von keiner Farbe der Palette getroffen werden.
+          Was soll aus 300 werden, was aus −40?
+        - |
+          `min(255, max(0, wert))` hält einen Wert zwischen 0 und 255.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'dither([[255, 0, 0], [255, 0, 0], [255, 0, 0], [255, 0, 0]], 4, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]'
+            say: 'Ohne Grenze wächst das Rot von Pixel zu Pixel über 255, bis das dritte Pixel weiß wird. Mit Grenze bleibt Rot neben Schwarz und Weiß immer am nächsten an Schwarz.'
+          - call: 'dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
+            say: 'Wo nichts über den Rand geht, bleibt alles wie vorher.'
+    dart:
+      hint:
+        - |
+          Ein Wert über 255 kann von keiner Farbe der Palette getroffen werden.
+          Was soll aus 300 werden, was aus −40?
+        - |
+          `wert.clamp(0, 255)` hält einen Wert zwischen 0 und 255.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'dither([[255, 0, 0], [255, 0, 0], [255, 0, 0], [255, 0, 0]], 4, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]'
+            say: 'Ohne Grenze wächst das Rot von Pixel zu Pixel über 255, bis das dritte Pixel weiß wird. Mit Grenze bleibt Rot neben Schwarz und Weiß immer am nächsten an Schwarz.'
+          - call: 'dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])'
+            expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
+            say: 'Wo nichts über den Rand geht, bleibt alles wie vorher.'
 
   - id: steckbrief
     title: Steckbrief
@@ -460,7 +1222,7 @@ tasks:
       Lehrbüchern: 7/16 nach rechts, 3/16 nach links unten, 5/16 nach unten
       und 1/16 nach rechts unten. Schreib `ditherClassic(pixels, width,
       palette)` mit diesen Gewichten, sonst wie dein `dither` mit Grenze,
-      und vergleich auf der Seite, wenn du `dither` kurz durch
+      und vergleich die Bilder, wenn du `dither` in `viewer.js` kurz durch
       `ditherClassic` ersetzt.
     check:
       type: javascript
@@ -471,6 +1233,57 @@ tasks:
           say: Heckberts drei Gewichte ergeben hier `[0, 255, 0, 255, 0, 0]`; die vier aus dem Lehrbuch ein anderes Muster.
         - call: ditherClassic([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]]).map((c) => c[0])
           expect: '[255, 0, 0, 255]'
+    ruby:
+      prompt: |
+        Heute steht Floyd-Steinberg-Dithering mit vier Gewichten in den
+        Lehrbüchern: 7/16 nach rechts, 3/16 nach links unten, 5/16 nach unten
+        und 1/16 nach rechts unten. Schreib `dither_classic(pixels, width,
+        palette)` mit diesen Gewichten, sonst wie dein `dither` mit Grenze,
+        und vergleich die Bilder, wenn du `dither` im Runner kurz durch
+        `dither_classic` ersetzt.
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'dither_classic([[100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100]], 3, [[0, 0, 0], [255, 255, 255]]).map(&:first)'
+            expect: '[0, 255, 0, 0, 255, 0]'
+            say: 'Heckberts drei Gewichte ergeben hier `[0, 255, 0, 255, 0, 0]`; die vier aus dem Lehrbuch ein anderes Muster.'
+          - call: 'dither_classic([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]]).map(&:first)'
+            expect: '[255, 0, 0, 255]'
+    python:
+      prompt: |
+        Heute steht Floyd-Steinberg-Dithering mit vier Gewichten in den
+        Lehrbüchern: 7/16 nach rechts, 3/16 nach links unten, 5/16 nach unten
+        und 1/16 nach rechts unten. Schreib `dither_classic(pixels, width,
+        palette)` mit diesen Gewichten, sonst wie dein `dither` mit Grenze,
+        und vergleich die Bilder, wenn du `dither` im Runner kurz durch
+        `dither_classic` ersetzt.
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: '[c[0] for c in dither_classic([[100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100]], 3, [[0, 0, 0], [255, 255, 255]])]'
+            expect: '[0, 255, 0, 0, 255, 0]'
+            say: 'Heckberts drei Gewichte ergeben hier `[0, 255, 0, 255, 0, 0]`; die vier aus dem Lehrbuch ein anderes Muster.'
+          - call: '[c[0] for c in dither_classic([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])]'
+            expect: '[255, 0, 0, 255]'
+    dart:
+      prompt: |
+        Heute steht Floyd-Steinberg-Dithering mit vier Gewichten in den
+        Lehrbüchern: 7/16 nach rechts, 3/16 nach links unten, 5/16 nach unten
+        und 1/16 nach rechts unten. Schreib `ditherClassic(pixels, width,
+        palette)` mit diesen Gewichten, sonst wie dein `dither` mit Grenze,
+        und vergleich die Bilder, wenn du `dither` im Runner kurz durch
+        `ditherClassic` ersetzt.
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'ditherClassic([[100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100]], 3, [[0, 0, 0], [255, 255, 255]]).map((c) => c[0]).toList()'
+            expect: '[0, 255, 0, 0, 255, 0]'
+            say: 'Heckberts drei Gewichte ergeben hier `[0, 255, 0, 255, 0, 0]`; die vier aus dem Lehrbuch ein anderes Muster.'
+          - call: 'ditherClassic([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]]).map((c) => c[0]).toList()'
+            expect: '[255, 0, 0, 255]'
 
   - id: verbessern
     title: Eine Palette verbessern
@@ -491,3 +1304,33 @@ tasks:
         - call: improve([[0, 0, 0], [20, 20, 20]], [[10, 10, 10], [250, 250, 250]])
           expect: '[[10, 10, 10], [250, 250, 250]]'
           say: Der zweiten Farbe liegt kein Pixel am nächsten; sie bleibt.
+    ruby:
+      check:
+        type: ruby
+        file: colors/quantize.rb
+        cases:
+          - call: 'improve([[0, 0, 0], [10, 10, 10], [200, 200, 200], [220, 220, 220]], [[50, 50, 50], [150, 150, 150]])'
+            expect: '[[5, 5, 5], [210, 210, 210]]'
+          - call: 'improve([[0, 0, 0], [20, 20, 20]], [[10, 10, 10], [250, 250, 250]])'
+            expect: '[[10, 10, 10], [250, 250, 250]]'
+            say: 'Der zweiten Farbe liegt kein Pixel am nächsten; sie bleibt.'
+    python:
+      check:
+        type: python
+        file: colors/quantize.py
+        cases:
+          - call: 'improve([[0, 0, 0], [10, 10, 10], [200, 200, 200], [220, 220, 220]], [[50, 50, 50], [150, 150, 150]])'
+            expect: '[[5, 5, 5], [210, 210, 210]]'
+          - call: 'improve([[0, 0, 0], [20, 20, 20]], [[10, 10, 10], [250, 250, 250]])'
+            expect: '[[10, 10, 10], [250, 250, 250]]'
+            say: 'Der zweiten Farbe liegt kein Pixel am nächsten; sie bleibt.'
+    dart:
+      check:
+        type: dart
+        file: colors/quantize.dart
+        cases:
+          - call: 'improve([[0, 0, 0], [10, 10, 10], [200, 200, 200], [220, 220, 220]], [[50, 50, 50], [150, 150, 150]])'
+            expect: '[[5, 5, 5], [210, 210, 210]]'
+          - call: 'improve([[0, 0, 0], [20, 20, 20]], [[10, 10, 10], [250, 250, 250]])'
+            expect: '[[10, 10, 10], [250, 250, 250]]'
+            say: 'Der zweiten Farbe liegt kein Pixel am nächsten; sie bleibt.'

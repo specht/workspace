@@ -2,7 +2,8 @@
 image: teaser.webp
 image_alt: "Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen."
 kind: projekt
-language: JavaScript
+languages: [ruby, python, dart, javascript]
+language: Ruby, Python, Dart oder JavaScript
 duration: 4 Doppelstunden
 curriculum: "Oberstufe: Vertiefung Computergrafik (Farbpaletten, Median Cut, Dithering), Algorithmen und Datenstrukturen (Sortieren, Teilen am Median)"
 topics: [digitale-bilder, bildalgorithmen, darstellung]
@@ -82,24 +83,129 @@ etwas siehst: zuerst Phase 3 und 4 mit einer festen Palette, dann Phase 1 und
 
 ## Einrichten
 
-Leg im Terminal einen Ordner an und hol das Foto, eine Seite, die es anzeigt,
-und die Datei, in die du schreibst:
+Leg im Terminal einen Ordner an und hol die beiden Fotos und die Dateien, mit
+denen du arbeitest:
 
+<!-- language: ruby -->
 ```bash_copy
 mkdir -p ~/colors
 cd ~/colors
-wget ${web_root}/color-quantization/index.html ${web_root}/color-quantization/viewer.js \
-     ${web_root}/color-quantization/quantize.js ${web_root}/color-quantization/street.png \
-     ${web_root}/color-quantization/aurora.png
+wget ${web_root}/color-quantization/street.png \
+     ${web_root}/color-quantization/aurora.png \
+     ${web_root}/color-quantization/quantize.rb \
+     ${web_root}/color-quantization/run.rb
+gem install chunky_png
 ```
 
-Die beiden Fotos stammen von Wikimedia Commons: eine Straße im Viertel
-Kabukichō in Tokio (Basile Morin, 2019, CC BY-SA 4.0) und ein Polarlicht über
-dem Strand von Norderney (Stephan Sprinz, 2024, CC BY 4.0). In `quantize.js`
-stehen zehn leere Funktionen; `index.html` ruft sie auf und zeigt neben dem
-Foto, was sie daraus machen.
-Eine Farbe ist dabei ein Array aus drei Zahlen von 0 bis 255, Rot, Grün und
-Blau, und ein Bild eine Liste von Farben, Zeile für Zeile:
+In `quantize.rb` stehen zehn leere Funktionen; die schreibst du. `run.rb`
+liest ein Foto, ruft deine Funktionen auf und speichert, was herauskommt, in
+`result.png`. Dafür braucht es das Gem `chunky_png`, das PNG-Bilder liest und
+schreibt; es bleibt in deinem Workspace. Eine Farbe ist ein Array aus drei
+Zahlen von 0 bis 255, Rot, Grün und Blau, und ein Bild eine Liste von Farben,
+Zeile für Zeile:
+
+```ruby
+orange = [255, 128, 0]
+bild = [[255, 128, 0], [0, 0, 0], [20, 20, 20], [255, 255, 255]]   # zwei Zeilen mit je zwei Pixeln
+```
+
+Ein Bild entsteht so, mit dem Foto, der Palette (`fixed`, `popularity` oder
+`median_cut`), der Zahl der Farben und, wenn du willst, `dither`:
+
+```bash
+ruby run.rb street.png median_cut 16 dither
+```
+
+`run.rb` verkleinert das Foto vorher auf 500 Pixel Breite, damit es schneller
+geht; mit 256 Farben und Dithering dauert es trotzdem etwa 20 Sekunden.
+
+Öffne `result.png` im Explorer links mit einem Klick, das Foto daneben. Bevor
+du die ersten Funktionen geschrieben hast, bricht `run.rb` noch ab.
+<!-- /language -->
+<!-- language: python -->
+```bash_copy
+mkdir -p ~/colors
+cd ~/colors
+wget ${web_root}/color-quantization/street.png \
+     ${web_root}/color-quantization/aurora.png \
+     ${web_root}/color-quantization/quantize.py \
+     ${web_root}/color-quantization/run.py
+```
+
+In `quantize.py` stehen zehn leere Funktionen; die schreibst du. `run.py`
+liest ein Foto mit Pillow, ruft deine Funktionen auf und speichert, was
+herauskommt, in `result.png`. Eine Farbe ist eine Liste aus drei Zahlen von
+0 bis 255, Rot, Grün und Blau, und ein Bild eine Liste von Farben, Zeile für
+Zeile:
+
+```python
+orange = [255, 128, 0]
+bild = [[255, 128, 0], [0, 0, 0], [20, 20, 20], [255, 255, 255]]   # zwei Zeilen mit je zwei Pixeln
+```
+
+Ein Bild entsteht so, mit dem Foto, der Palette (`fixed`, `popularity` oder
+`median_cut`), der Zahl der Farben und, wenn du willst, `dither`:
+
+```bash
+python3 run.py street.png median_cut 16 dither
+```
+
+`run.py` verkleinert das Foto vorher auf 500 Pixel Breite, damit es schneller
+geht; mit 256 Farben und Dithering dauert es trotzdem etwa 30 Sekunden.
+
+Öffne `result.png` im Explorer links mit einem Klick, das Foto daneben. Bevor
+du die ersten Funktionen geschrieben hast, bricht `run.py` noch ab.
+<!-- /language -->
+<!-- language: dart -->
+```bash_copy
+mkdir -p ~/colors
+cd ~/colors
+wget ${web_root}/color-quantization/street.png \
+     ${web_root}/color-quantization/aurora.png \
+     ${web_root}/color-quantization/quantize.dart \
+     ${web_root}/color-quantization/run.dart \
+     ${web_root}/color-quantization/pubspec.yaml
+dart pub get
+```
+
+In `quantize.dart` stehen zehn Funktionen, die noch einen Fehler werfen; die
+schreibst du. `run.dart` liest ein Foto, ruft deine Funktionen auf und
+speichert, was herauskommt, in `result.png`. Dafür braucht es das Paket
+`image`, das in `pubspec.yaml` steht; `dart pub get` holt es. Eine Farbe ist
+eine Liste aus drei Zahlen von 0 bis 255, Rot, Grün und Blau, und ein Bild
+eine Liste von Farben, Zeile für Zeile:
+
+```dart
+final orange = [255, 128, 0];
+final bild = [[255, 128, 0], [0, 0, 0], [20, 20, 20], [255, 255, 255]];   // zwei Zeilen mit je zwei Pixeln
+```
+
+Ein Bild entsteht so, mit dem Foto, der Palette (`fixed`, `popularity` oder
+`medianCut`), der Zahl der Farben und, wenn du willst, `dither`:
+
+```bash
+dart run run.dart street.png medianCut 16 dither
+```
+
+Öffne `result.png` im Explorer links mit einem Klick, das Foto daneben. Bevor
+du die ersten Funktionen geschrieben hast, bricht `run.dart` noch ab.
+<!-- /language -->
+<!-- language: javascript -->
+```bash_copy
+mkdir -p ~/colors
+cd ~/colors
+wget ${web_root}/color-quantization/street.png \
+     ${web_root}/color-quantization/aurora.png \
+     ${web_root}/color-quantization/quantize.js \
+     ${web_root}/color-quantization/index.html \
+     ${web_root}/color-quantization/viewer.js
+```
+
+In `quantize.js` stehen zehn leere Funktionen; die schreibst du.
+`index.html` ruft sie auf und zeigt neben dem Foto, was sie daraus machen:
+Foto, Palette, Zahl der Farben und Dithering wählst du dort. Eine Farbe ist
+ein Array aus drei Zahlen von 0 bis 255, Rot, Grün und Blau, und ein Bild
+eine Liste von Farben, Zeile für Zeile:
 
 ```javascript
 const orange = [255, 128, 0];
@@ -110,6 +216,11 @@ _include(workspace#live-server)
 
 Öffne `index.html` so in der Vorschau. Die Seite meldet noch, dass
 `redraw` nichts zurückgibt; das ändert sich gleich.
+<!-- /language -->
+
+Die beiden Fotos stammen von Wikimedia Commons: eine Straße im Viertel
+Kabukichō in Tokio (Basile Morin, 2019, CC BY-SA 4.0) und ein Polarlicht über
+dem Strand von Norderney (Stephan Sprinz, 2024, CC BY 4.0).
 
 ## Phase 3 und 4: die nächste Farbe
 
@@ -228,8 +339,8 @@ geht welcher Teil des Fehlers?
 
 _task(dither)
 
-Schalte auf der Seite »Dithering« ein, beim Polarlicht mit Median Cut und 16
-Farben. Die Streifen verschwinden, und an ihrer Stelle stehen feine Punkte.
+Mach das Polarlicht noch einmal mit Median Cut, 16 Farben und Dithering. Die
+Streifen verschwinden, und an ihrer Stelle stehen feine Punkte.
 
 ## Wo das Paper schweigt
 

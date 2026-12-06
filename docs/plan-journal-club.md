@@ -27,6 +27,14 @@ build; its code is a starting point for the teasers and widgets.
 
 ### »Ein Foto in 16 Farben« (color-quantization)
 
+- **Four languages** (Ruby, Python, Dart, JavaScript; `languages:` in the
+  meta block, the base tasks in JavaScript with `ruby:`, `python:`, `dart:`
+  variants, added by a script and read through). Ruby and Python name their
+  functions in snake_case (`longest_side`, `median_cut`). Their runners
+  shrink the photo to 500 pixels wide: on the whole photo 256 colours with
+  dithering took 82 s in Ruby and 116 s in Python, now about 20 and 28 s
+  (16 colours: 2 to 3 s); Dart takes 4.5 s on the whole photo. 128 examples
+  in `task-examples.yaml`, all as expected in the Workspace image.
 - The starter (`src/static/color-quantization`, fetched with `wget`): a
   viewer page that is not changed (`index.html`, `viewer.js`: the original
   beside the result, a choice of palette, the number of colours, dithering,
@@ -99,6 +107,19 @@ build; its code is a starting point for the teasers and widgets.
 - **No activity »own choice« at the end.** A Journal Club session in class
   (a paper chosen, rebuilt, presented with a live demo, discussed) is an
   idea for the teacher note of the last paper.
+- **Languages (6 December 2026, for every paper):** the usual languages,
+  Ruby, Python, Dart and JavaScript, where the paper makes still pictures
+  and that is appropriate; then, where it applies, the step into shaders
+  with GLSL and WebGL, and so JavaScript. Ruby and Dart have no image
+  library in the Workspace by default; a runner per
+  language, given with the starter, reads the photo, calls the student's
+  functions and writes `result.png`, which VS Code shows; in JavaScript a
+  viewer page calls the functions itself. Packages are installed as in
+  other activities: `gem install chunky_png`, Pillow (in the image),
+  `dart pub get` with a `pubspec.yaml` (the maintainer: »We can install
+  packages via rubygems, pip and pubspec.yaml«). The student's file has no
+  package import, so that the `dart` check, which imports it from `/tmp`,
+  still works.
 - **Photos, not drawings, for morphing**: generated portraits (below).
 - **The first activity builds median cut**, not only the nearest colour
   and the dithering: the whole of Heckbert’s algorithm, guided closely.
@@ -246,13 +267,10 @@ licence.
 
 ## Technical
 
-- **JavaScript with a canvas** (proposed; the maintainer agreed to plan
-  with it): a small page in the student’s Workspace, like the WebGL
-  activity; pictures at once, animated boids, and the way into GLSL for
-  Beier–Neely’s last step and for Hart. The cards check JavaScript
-  functions. Ruby has no comfortable picture library; Python with numpy
-  and Pillow would do for the picture papers but leaves boids still and
-  the shader out.
+- **Languages:** see »Decided«: Ruby, Python, Dart and JavaScript for
+  still pictures, then GLSL and WebGL where a paper leads there (Perlin's
+  moving textures, Beier–Neely's last step, Hart). Boids move, so they
+  stay in JavaScript with a canvas.
 - **Cards and series row:** a `series:` in `sections.yaml` shows one card
   (the first member’s) and a row of all members over each page. The
   series wants all eight cards with their teasers *and* the row: a change

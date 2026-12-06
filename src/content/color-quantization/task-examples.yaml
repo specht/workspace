@@ -1,7 +1,7 @@
 # Beispiele für die Prüfungen in tasks.yaml (docs/aufgaben.md, »Beispiele
-# für die Prüfungen«): Die fertige Datei (stufen/quantize.js) muss jede
-# Prüfung bestehen, die Datei vom Anfang (src/static/color-quantization)
-# muss an jeder scheitern.
+# für die Prüfungen«): Die fertigen Dateien (stufen/quantize.*) müssen jede
+# Prüfung bestehen, die Dateien vom Anfang (src/static/color-quantization)
+# an jeder scheitern; quantize-unclamped.* ist der Stand vor »Die Schlieren«.
 format: 1
 activity: color-quantization
 examples:
@@ -10,52 +10,205 @@ examples:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   naechste:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   neu-zeichnen:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   grob:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   popularitaet:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   laengste-seite:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   teilen:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   mittelwert:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   median-cut:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   dither:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
       - files: { colors/quantize.js: stufen/quantize-unclamped.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+        - files: { colors/quantize.rb: stufen/quantize-unclamped.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+        - files: { colors/quantize.py: stufen/quantize-unclamped.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+        - files: { colors/quantize.dart: stufen/quantize-unclamped.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   klemmen:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
@@ -63,13 +216,64 @@ examples:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
       - files: { colors/quantize.js: stufen/quantize-unclamped.js }
         say: das dritte Pixel weiß
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+        - files: { colors/quantize.rb: stufen/quantize-unclamped.rb }
+          say: das dritte Pixel weiß
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+        - files: { colors/quantize.py: stufen/quantize-unclamped.py }
+          say: das dritte Pixel weiß
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
+        - files: { colors/quantize.dart: stufen/quantize-unclamped.dart }
+          say: das dritte Pixel weiß
   lehrbuch:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
   verbessern:
     pass:
       - files: { colors/quantize.js: stufen/quantize.js }
     fail:
       - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+    ruby:
+      pass:
+        - files: { colors/quantize.rb: stufen/quantize.rb }
+      fail:
+        - files: { colors/quantize.rb: ../../static/color-quantization/quantize.rb }
+    python:
+      pass:
+        - files: { colors/quantize.py: stufen/quantize.py }
+      fail:
+        - files: { colors/quantize.py: ../../static/color-quantization/quantize.py }
+    dart:
+      pass:
+        - files: { colors/quantize.dart: stufen/quantize.dart }
+      fail:
+        - files: { colors/quantize.dart: ../../static/color-quantization/quantize.dart }
