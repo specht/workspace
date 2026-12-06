@@ -155,7 +155,7 @@ float noise(vec2 p) {
 
 _person(perlin)
 
-Weil `mix` mit `u` statt mit `f` mischt, gibt es an den Gitterlinien keinen Knick. Diese Art heißt **Value Noise**; Ken Perlin rechnete 1985 statt Zahlen Richtungen auf die Ecken, das gibt das bekanntere [Perlin-Rauschen](https://de.wikipedia.org/wiki/Perlin-Noise), ähnlich, nur gleichmäßiger.
+Weil `mix` mit `u` statt mit `f` mischt, gibt es an den Gitterlinien keinen Knick. Diese Art heißt **Value Noise**. Ken Perlin legte 1985 auf jede Ecke eine Zahl und dazu eine Richtung, einen Gradienten; in seinen späteren Fassungen und in den meisten Programmen steht dort nur noch die Richtung. Das gibt das bekanntere [Perlin-Rauschen](https://de.wikipedia.org/wiki/Perlin-Noise), ähnlich, nur gleichmäßiger.
 
 <div class='shader-lab' data-metres='4'>
 <textarea spellcheck='false'>vec3 color(vec2 p) {

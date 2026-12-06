@@ -157,6 +157,61 @@ All are free to read. ACM has been fully open access since 1 January 2026
   for Shaded Display« (1980), the original of recursive ray tracing, as a
   reading companion to `raytracing`.
 
+## Perlin (1985), the second activity (being built, 6 December 2026)
+
+Slug `perlin-noise`, in the same four languages and, at the end, GLSL.
+Read from the paper itself (the maintainer downloaded it):
+
+- **Noise in the paper:** each point of the integer lattice gets, through a
+  hash function `H`, »a pseudo-random value and x, y, and z gradient
+  values«, a linear equation with gradient `[a,b,c]` and value `d`; off the
+  lattice »a smooth (eg. cubic polynomial) interpolation between lattice
+  equation coefficients, applied first in x …, then in y …, then in z«, and
+  the interpolated equation is evaluated at the point. Interpolating the
+  coefficients and then evaluating gives the same as evaluating at the
+  corners and then interpolating, since evaluation is linear: a question
+  for students. The paper does not say which hash, which polynomial, how
+  long the gradients are, nor the range of the result.
+- **Our version, 2D** (the paper's is 3D; for still pictures two dimensions
+  suffice, and the page says so): `lattice(ix, iy)` is given in every
+  language, a permutation of 0 to 255 and a table of 256 triples of whole
+  numbers from −128 to 127 (Python `random.Random(1985)`), so that every
+  language gets the same numbers and the checks the same results; gradient
+  `a / 128`, `b / 128`, value `d / 256`. Students write `fade` (the cubic:
+  0 and 1 at the ends, slope 0 there, so 3t² − 2t³, derived), `lerp`,
+  `corner`, `noise`, `fractal` (the paper's 1/f sum over octaves),
+  `turbulence` (the appendix: `abs(Noise(p / scale) * scale)`, scale halved
+  down to the pixel size), `spline` (the paper's `marble_color`, »a spline
+  function mapping scalars to color vectors«, here piecewise linear), then
+  the paper's textures: boring marble, marble, clouds (»a color spline
+  function with turbulence()«, Carl Ludwig's bubble backgrounds), corona.
+- **Runner and viewer** as for Heckbert: `run.rb texture` writes
+  `result.png`; JavaScript has a viewer page.
+- **The shader step:** the paper animates the corona with
+  `turbulence(v − frame * direction(v))`; students port `fade`, `corner`,
+  `noise`, `turbulence` and the corona to GLSL in a `noise.frag`, shown
+  full-window by a copy of the GLSL starter's `index.html` (the
+  maintainer's own repository), with `iTime` as the paper's `frame`. The
+  shader uses a hash formula instead of the table (GLSL ES 1.0 has no
+  constant arrays), so its pattern differs: the paper's »H is best
+  implemented as a hash function« in practice. Checked like the GLSL
+  activity: `files` with `compile: glsl` and patterns.
+- **History, checked:** the paper thanks MAGI (Mathematical Applications
+  Group) for its facilities; MAGI made much of the computer imagery of
+  »Tron« (1982), the light cycles among it. Whether Perlin developed noise
+  for »Tron« or after it, the sources disagree, and Perlin's own page does
+  not say: the page names only the facts. Academy Award for Technical
+  Achievement in 1997 (Perlin's page, with the citation). »Improving
+  Noise« (SIGGRAPH 2002): 6t⁵ − 15t⁴ + 10t³, since the second derivative
+  of 3t² − 2t³ is not 0 at the ends (artefacts in bump mapping), and 12
+  fixed gradients instead of 256 random ones, which bunch up (NVIDIA GPU
+  Gems, chapter 5, by Perlin). Timings in the paper: the flame about 10
+  minutes a frame on a Gould SEL 32/87, the marble vase about 20 minutes.
+- **The Handbuch page »Prozedurale Texturen«** already shows Value Noise,
+  octaves and marble in GLSL; the activity links it. Its sentence that
+  Perlin put »directions instead of numbers« on the corners was corrected:
+  the 1985 paper puts both.
+
 ## The arc of every activity
 
 The same eight parts each time; the guidance gets thinner from paper to
@@ -289,7 +344,7 @@ licence.
 
 1. The maintainer looks at »Ein Foto in 16 Farben« on the development
    site; the form of the series follows from what changes there.
-2. Perlin as the second activity.
+2. Perlin as the second activity (being built).
 3. The rest in order.
 
 ## Open
