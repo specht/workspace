@@ -1,0 +1,256 @@
+# Beispiele für die Prüfungen in tasks.yaml (docs/aufgaben.md, »Beispiele
+# für die Prüfungen«): Die fertigen Dateien (stufen/) müssen jede Prüfung
+# bestehen, die Vorlagen (src/static/perlin-noise) an jeder scheitern.
+format: 1
+activity: perlin-noise
+examples:
+  fade:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  lerp:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  corner:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  noise:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  fractal:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  turbulence:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  spline:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  langweilig:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  marmor:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  wolken:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  corona:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  glatter:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  shader-noise:
+    pass:
+      - files: { perlin/noise.frag: stufen/noise.frag }
+    fail:
+      - files: { perlin/noise.frag: ../../static/perlin-noise/noise.frag }
+  shader-corona:
+    pass:
+      - files: { perlin/noise.frag: stufen/noise.frag }
+    fail:
+      - files: { perlin/noise.frag: ../../static/perlin-noise/noise.frag }

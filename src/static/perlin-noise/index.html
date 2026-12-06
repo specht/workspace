@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marmor, Wolken und Feuer</title>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 1.5em; background: #f4f5f7; color: #1f2937; }
+    h1 { font-size: 1.3em; margin: 0 0 0.8em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; align-items: center; margin-bottom: 1em; }
+    canvas { display: block; width: min(100%, 600px); height: auto; background: #fff; }
+    #status { font-size: 0.95em; min-height: 1.4em; }
+    #status.problem { color: #b91c1c; }
+</style>
+</head>
+<body>
+<h1>Marmor, Wolken und Feuer</h1>
+<div class="controls">
+    <label for="texture">Textur
+        <select id="texture">
+            <option value="noise">noise</option>
+            <option value="fractal">fractal</option>
+            <option value="turbulence">turbulence</option>
+            <option value="boringMarble">boringMarble</option>
+            <option value="marble">marble</option>
+            <option value="clouds">clouds</option>
+            <option value="corona">corona</option>
+        </select>
+    </label>
+</div>
+<canvas id="result" width="400" height="400"></canvas>
+<p id="status"></p>
+<script src="textures.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

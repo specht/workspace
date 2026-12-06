@@ -157,7 +157,7 @@ All are free to read. ACM has been fully open access since 1 January 2026
   for Shaded Display« (1980), the original of recursive ray tracing, as a
   reading companion to `raytracing`.
 
-## Perlin (1985), the second activity (being built, 6 December 2026)
+## Perlin (1985), the second activity (built, 6 December 2026)
 
 Slug `perlin-noise`, in the same four languages and, at the end, GLSL.
 Read from the paper itself (the maintainer downloaded it):
@@ -207,6 +207,23 @@ Read from the paper itself (the maintainer downloaded it):
   fixed gradients instead of 256 random ones, which bunch up (NVIDIA GPU
   Gems, chapter 5, by Perlin). Timings in the paper: the flame about 10
   minutes a frame on a Gould SEL 32/87, the marble vase about 20 minutes.
+- **Built:** »Marmor, Wolken und Feuer« (`perlin-noise`), in the catalog
+  after Heckbert. 23 tasks, 13 code tasks in four languages (expected
+  values from `bilder/cases.py`, the tasks written by `bilder/make_tasks.py`:
+  edit the texts there), two shader tasks; 114 examples, all as expected in
+  the Workspace image. Times: Ruby and Python 300 × 300 pixels in about
+  1.5 s, Dart 400 × 400 in 0.2 s. Marble, clouds and corona use fixed
+  frequencies and colours (in the starter: `MARBLE`, `SKY`, `CORONA`), so
+  that the checks know the results. The teaser (`bilder/teaser.py`,
+  numpy) shows the three side by side.
+- **The example runner and GLSL:** `GlslCheck` reads
+  `/workspace/<path>`; in the Workspace image, where `glslangValidator`
+  exists, the examples' temporary folder was not there, and every shader
+  failed to compile (the GLSL activity too: 11 failures). The local runner
+  of `task_examples.rb` now maps `/workspace/` to the example's folder.
+  Five examples of the GLSL activity still fail there: they are fragments
+  (`text:` with a few lines), which pass the patterns but cannot compile on
+  their own; open.
 - **The Handbuch page »Prozedurale Texturen«** already shows Value Noise,
   octaves and marble in GLSL; the activity links it. Its sentence that
   Perlin put »directions instead of numbers« on the corners was corrected:
@@ -344,8 +361,8 @@ licence.
 
 1. The maintainer looks at »Ein Foto in 16 Farben« on the development
    site; the form of the series follows from what changes there.
-2. Perlin as the second activity (being built).
-3. The rest in order.
+2. Perlin built; the maintainer looks at it.
+3. Reynolds (Boids, 1987) next: animated, so JavaScript with a canvas.
 
 ## Open
 

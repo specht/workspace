@@ -1,0 +1,1264 @@
+# Aufgaben zu »Marmor, Wolken und Feuer« (Journal Club 2: Perlin 1985).
+# Format: docs/aufgaben.md; die Aufgaben in JavaScript, darunter die Fassungen
+# in Ruby, Python und Dart. Erzeugt aus den Rechnungen von stufen/textures.py.
+format: 1
+activity: perlin-noise
+tasks:
+  - id: vorhersage
+    title: Zufall wie Wolken
+    prediction: true
+    prompt: |
+      Eine Zufallszahl für jedes Pixel gibt ein Bild wie das Rauschen eines
+      alten Fernsehers, kein bisschen wie Wolken. Perlin wollte Zufall, der
+      weich aussieht, und jedes Pixel sollte für sich allein gerechnet werden
+      können, in beliebiger Reihenfolge. Welcher Weg passt dazu?
+    check:
+      type: choice
+      options:
+        - Zufallszahlen auf einem groben Gitter, dazwischen weich gemischt
+        - Eine Zufallszahl je Pixel, danach mit den Nachbarpixeln weichgezeichnet
+        - Tausend Sinuswellen mit zufälligen Richtungen, zusammengezählt
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Weichzeichnen braucht die Nachbarn eines Pixels; dann lässt sich kein Pixel für sich allein rechnen.
+      - when: { picked: 2 }
+        say: Das sähe weich aus, aber für jedes Pixel tausend Sinuswellen zu rechnen, war 1985 viel zu langsam.
+
+  - id: eigenschaften
+    title: Drei Eigenschaften
+    prompt: |
+      Lies den Abschnitt »Noise()«. Wie viele Eigenschaften soll die Funktion
+      nach Perlin haben?
+    check:
+      type: number
+      expect: 3
+
+  - id: reihenfolge
+    title: In welcher Reihenfolge?
+    prompt: |
+      Lies, wie Perlin Noise zwischen den Gitterpunkten ausrechnet. In
+      welcher Reihenfolge mischt er?
+    check:
+      type: choice
+      options:
+        - Erst entlang x, dann entlang y, dann entlang z
+        - Alle acht Ecken eines Würfels auf einmal, nach ihrem Abstand gewichtet
+        - Erst entlang z, dann entlang y, dann entlang x
+      correct: 0
+
+  - id: fade
+    title: Die glatte Kurve
+    file: perlin/textures.js
+    prompt: |
+      Perlin mischt zwischen zwei Gitterpunkten mit einer glatten Kurve, »eg.
+      cubic polynomial«, sagt aber nicht, mit welcher. Schreib in `perlin/textures.js`
+      die Funktion `fade(t)`: ein Polynom dritten Grades, das bei `t = 0` den Wert
+      0 und bei `t = 1` den Wert 1 hat und an beiden Enden waagerecht ist.
+    hint:
+      - |
+        Ein Polynom dritten Grades ist \\(f(t) = a t^3 + b t^2 + c t + d\\).
+        Schreib die vier Bedingungen als Gleichungen: \\(f(0) = 0\\), \\(f(1) = 1\\),
+        \\(f'(0) = 0\\), \\(f'(1) = 0\\).
+      - |
+        Aus \\(f(0) = 0\\) und \\(f'(0) = 0\\) folgen \\(d = 0\\) und \\(c = 0\\). Bleiben
+        \\(a + b = 1\\) und \\(3a + 2b = 0\\).
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'Math.round(fade(0) * 1000) / 1000 + 0'
+          expect: '0.0'
+        - call: 'Math.round(fade(1) * 1000) / 1000 + 0'
+          expect: '1.0'
+        - call: 'Math.round(fade(0.5) * 1000) / 1000 + 0'
+          expect: '0.5'
+        - call: 'Math.round(fade(0.25) * 1000) / 1000 + 0'
+          expect: '0.156'
+        - call: 'Math.round(fade(0.9) * 1000) / 1000 + 0'
+          expect: '0.972'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Perlin mischt zwischen zwei Gitterpunkten mit einer glatten Kurve, »eg.
+        cubic polynomial«, sagt aber nicht, mit welcher. Schreib in `perlin/textures.rb`
+        die Funktion `fade(t)`: ein Polynom dritten Grades, das bei `t = 0` den Wert
+        0 und bei `t = 1` den Wert 1 hat und an beiden Enden waagerecht ist.
+      hint:
+        - |
+          Ein Polynom dritten Grades ist \\(f(t) = a t^3 + b t^2 + c t + d\\).
+          Schreib die vier Bedingungen als Gleichungen: \\(f(0) = 0\\), \\(f(1) = 1\\),
+          \\(f'(0) = 0\\), \\(f'(1) = 0\\).
+        - |
+          Aus \\(f(0) = 0\\) und \\(f'(0) = 0\\) folgen \\(d = 0\\) und \\(c = 0\\). Bleiben
+          \\(a + b = 1\\) und \\(3a + 2b = 0\\).
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'fade(0).round(3)'
+            expect: '0.0'
+          - call: 'fade(1).round(3)'
+            expect: '1.0'
+          - call: 'fade(0.5).round(3)'
+            expect: '0.5'
+          - call: 'fade(0.25).round(3)'
+            expect: '0.156'
+          - call: 'fade(0.9).round(3)'
+            expect: '0.972'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Perlin mischt zwischen zwei Gitterpunkten mit einer glatten Kurve, »eg.
+        cubic polynomial«, sagt aber nicht, mit welcher. Schreib in `perlin/textures.py`
+        die Funktion `fade(t)`: ein Polynom dritten Grades, das bei `t = 0` den Wert
+        0 und bei `t = 1` den Wert 1 hat und an beiden Enden waagerecht ist.
+      hint:
+        - |
+          Ein Polynom dritten Grades ist \\(f(t) = a t^3 + b t^2 + c t + d\\).
+          Schreib die vier Bedingungen als Gleichungen: \\(f(0) = 0\\), \\(f(1) = 1\\),
+          \\(f'(0) = 0\\), \\(f'(1) = 0\\).
+        - |
+          Aus \\(f(0) = 0\\) und \\(f'(0) = 0\\) folgen \\(d = 0\\) und \\(c = 0\\). Bleiben
+          \\(a + b = 1\\) und \\(3a + 2b = 0\\).
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: 'round(fade(0), 3)'
+            expect: '0.0'
+          - call: 'round(fade(1), 3)'
+            expect: '1.0'
+          - call: 'round(fade(0.5), 3)'
+            expect: '0.5'
+          - call: 'round(fade(0.25), 3)'
+            expect: '0.156'
+          - call: 'round(fade(0.9), 3)'
+            expect: '0.972'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Perlin mischt zwischen zwei Gitterpunkten mit einer glatten Kurve, »eg.
+        cubic polynomial«, sagt aber nicht, mit welcher. Schreib in `perlin/textures.dart`
+        die Funktion `fade(t)`: ein Polynom dritten Grades, das bei `t = 0` den Wert
+        0 und bei `t = 1` den Wert 1 hat und an beiden Enden waagerecht ist.
+      hint:
+        - |
+          Ein Polynom dritten Grades ist \\(f(t) = a t^3 + b t^2 + c t + d\\).
+          Schreib die vier Bedingungen als Gleichungen: \\(f(0) = 0\\), \\(f(1) = 1\\),
+          \\(f'(0) = 0\\), \\(f'(1) = 0\\).
+        - |
+          Aus \\(f(0) = 0\\) und \\(f'(0) = 0\\) folgen \\(d = 0\\) und \\(c = 0\\). Bleiben
+          \\(a + b = 1\\) und \\(3a + 2b = 0\\).
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: '(fade(0) * 1000).round() / 1000'
+            expect: '0.0'
+          - call: '(fade(1) * 1000).round() / 1000'
+            expect: '1.0'
+          - call: '(fade(0.5) * 1000).round() / 1000'
+            expect: '0.5'
+          - call: '(fade(0.25) * 1000).round() / 1000'
+            expect: '0.156'
+          - call: '(fade(0.9) * 1000).round() / 1000'
+            expect: '0.972'
+
+  - id: lerp
+    title: Mischen
+    file: perlin/textures.js
+    prompt: |
+      Schreib die Funktion `lerp(a, b, t)`: bei `t = 0` ist sie `a`, bei `t = 1`
+      ist sie `b`, dazwischen geht sie gleichmäßig von `a` nach `b`.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'Math.round(lerp(2, 10, 0.25) * 1000) / 1000 + 0'
+          expect: '4.0'
+        - call: 'Math.round(lerp(-1, 1, 0.5) * 1000) / 1000 + 0'
+          expect: '0.0'
+        - call: 'Math.round(lerp(3, 7, 0) * 1000) / 1000 + 0'
+          expect: '3.0'
+        - call: 'Math.round(lerp(3, 7, 1) * 1000) / 1000 + 0'
+          expect: '7.0'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Schreib die Funktion `lerp(a, b, t)`: bei `t = 0` ist sie `a`, bei `t = 1`
+        ist sie `b`, dazwischen geht sie gleichmäßig von `a` nach `b`.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'lerp(2, 10, 0.25).round(3)'
+            expect: '4.0'
+          - call: 'lerp(-1, 1, 0.5).round(3)'
+            expect: '0.0'
+          - call: 'lerp(3, 7, 0).round(3)'
+            expect: '3.0'
+          - call: 'lerp(3, 7, 1).round(3)'
+            expect: '7.0'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Schreib die Funktion `lerp(a, b, t)`: bei `t = 0` ist sie `a`, bei `t = 1`
+        ist sie `b`, dazwischen geht sie gleichmäßig von `a` nach `b`.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: 'round(lerp(2, 10, 0.25), 3)'
+            expect: '4.0'
+          - call: 'round(lerp(-1, 1, 0.5), 3)'
+            expect: '0.0'
+          - call: 'round(lerp(3, 7, 0), 3)'
+            expect: '3.0'
+          - call: 'round(lerp(3, 7, 1), 3)'
+            expect: '7.0'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Schreib die Funktion `lerp(a, b, t)`: bei `t = 0` ist sie `a`, bei `t = 1`
+        ist sie `b`, dazwischen geht sie gleichmäßig von `a` nach `b`.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: '(lerp(2, 10, 0.25) * 1000).round() / 1000'
+            expect: '4.0'
+          - call: '(lerp(-1, 1, 0.5) * 1000).round() / 1000'
+            expect: '0.0'
+          - call: '(lerp(3, 7, 0) * 1000).round() / 1000'
+            expect: '3.0'
+          - call: '(lerp(3, 7, 1) * 1000).round() / 1000'
+            expect: '7.0'
+
+  - id: corner
+    title: Die Gleichung eines Gitterpunkts
+    file: perlin/textures.js
+    prompt: |
+      Jeder Gitterpunkt hat bei Perlin eine lineare Gleichung: einen Gradienten
+      `[a, b]` und einen Wert `d`. `lattice(ix, iy)` gibt sie dir, schon fertig in
+      `perlin/textures.js`. Schreib `corner(ix, iy, x, y)`: den Wert dieser Gleichung am
+      Punkt `(x, y)`. Am Gitterpunkt selbst ist er `d`, und er steigt in Richtung
+      des Gradienten.
+    hint:
+      - |
+        Wie weit liegt `(x, y)` vom Gitterpunkt entfernt, in x und in y? Mit diesen
+        beiden Zahlen und dem Gradienten ist es ein Skalarprodukt.
+      - |
+        `const [a, b, d] = lattice(ix, iy);` gibt dir die drei Zahlen. Der Wert ist
+        `a * (x - ix) + b * (y - iy) + d`.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'Math.round(corner(2, 3, 2, 3) * 1000) / 1000 + 0'
+          expect: '-0.043'
+        - call: 'Math.round(corner(2, 3, 2.5, 3.25) * 1000) / 1000 + 0'
+          expect: '0.682'
+        - call: 'Math.round(corner(-1, 3, -0.5, 3.5) * 1000) / 1000 + 0'
+          expect: '-0.215'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Jeder Gitterpunkt hat bei Perlin eine lineare Gleichung: einen Gradienten
+        `[a, b]` und einen Wert `d`. `lattice(ix, iy)` gibt sie dir, schon fertig in
+        `perlin/textures.rb`. Schreib `corner(ix, iy, x, y)`: den Wert dieser Gleichung am
+        Punkt `(x, y)`. Am Gitterpunkt selbst ist er `d`, und er steigt in Richtung
+        des Gradienten.
+      hint:
+        - |
+          Wie weit liegt `(x, y)` vom Gitterpunkt entfernt, in x und in y? Mit diesen
+          beiden Zahlen und dem Gradienten ist es ein Skalarprodukt.
+        - |
+          `a, b, d = lattice(ix, iy)` gibt dir die drei Zahlen. Der Wert ist
+          `a * (x - ix) + b * (y - iy) + d`.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'corner(2, 3, 2, 3).round(3)'
+            expect: '-0.043'
+          - call: 'corner(2, 3, 2.5, 3.25).round(3)'
+            expect: '0.682'
+          - call: 'corner(-1, 3, -0.5, 3.5).round(3)'
+            expect: '-0.215'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Jeder Gitterpunkt hat bei Perlin eine lineare Gleichung: einen Gradienten
+        `[a, b]` und einen Wert `d`. `lattice(ix, iy)` gibt sie dir, schon fertig in
+        `perlin/textures.py`. Schreib `corner(ix, iy, x, y)`: den Wert dieser Gleichung am
+        Punkt `(x, y)`. Am Gitterpunkt selbst ist er `d`, und er steigt in Richtung
+        des Gradienten.
+      hint:
+        - |
+          Wie weit liegt `(x, y)` vom Gitterpunkt entfernt, in x und in y? Mit diesen
+          beiden Zahlen und dem Gradienten ist es ein Skalarprodukt.
+        - |
+          `a, b, d = lattice(ix, iy)` gibt dir die drei Zahlen. Der Wert ist
+          `a * (x - ix) + b * (y - iy) + d`.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: 'round(corner(2, 3, 2, 3), 3)'
+            expect: '-0.043'
+          - call: 'round(corner(2, 3, 2.5, 3.25), 3)'
+            expect: '0.682'
+          - call: 'round(corner(-1, 3, -0.5, 3.5), 3)'
+            expect: '-0.215'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Jeder Gitterpunkt hat bei Perlin eine lineare Gleichung: einen Gradienten
+        `[a, b]` und einen Wert `d`. `lattice(ix, iy)` gibt sie dir, schon fertig in
+        `perlin/textures.dart`. Schreib `corner(ix, iy, x, y)`: den Wert dieser Gleichung am
+        Punkt `(x, y)`. Am Gitterpunkt selbst ist er `d`, und er steigt in Richtung
+        des Gradienten.
+      hint:
+        - |
+          Wie weit liegt `(x, y)` vom Gitterpunkt entfernt, in x und in y? Mit diesen
+          beiden Zahlen und dem Gradienten ist es ein Skalarprodukt.
+        - |
+          `final g = lattice(ix, iy);` und dann `g[0]`, `g[1]`, `g[2]` gibt dir die drei Zahlen. Der Wert ist
+          `a * (x - ix) + b * (y - iy) + d`.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: '(corner(2, 3, 2, 3) * 1000).round() / 1000'
+            expect: '-0.043'
+          - call: '(corner(2, 3, 2.5, 3.25) * 1000).round() / 1000'
+            expect: '0.682'
+          - call: '(corner(-1, 3, -0.5, 3.5) * 1000).round() / 1000'
+            expect: '-0.215'
+
+  - id: gitterpunkt
+    title: Genau auf dem Gitter
+    prediction: true
+    prompt: |
+      Was wird `noise(2, 3)` ergeben, genau auf einem Gitterpunkt?
+    check:
+      type: choice
+      options:
+        - Den Wert `d` aus `lattice(2, 3)`
+        - 0, auf dem Gitter immer
+        - Den Mittelwert der vier Ecken der Zelle
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: 0 wäre es, wenn die Gleichungen keinen Wert `d` hätten; bei Perlin 1985 haben sie einen.
+
+  - id: noise
+    title: Noise
+    file: perlin/textures.js
+    prompt: |
+      Schreib `noise(x, y)`: Such die Zelle des Gitters, in der `(x, y)` liegt,
+      rechne die Gleichungen ihrer vier Ecken an `(x, y)` aus und misch sie wie
+      Perlin, erst in x, dann in y, mit `fade` als glatter Kurve. Danach:
+      Wähl in `index.html` die Textur `noise`.
+    hint:
+      - |
+        Die Ecke unten links ist `Math.floor(x)` und dasselbe für `y`. Die anderen
+        drei Ecken liegen eins weiter rechts, eins weiter oben, oder beides.
+      - |
+        `u = fade(x - ix)` und `v = fade(y - iy)` sagen, wie weit es in der
+        Zelle nach rechts und nach oben geht. Misch erst die beiden unteren Ecken
+        mit `u`, dann die beiden oberen, dann die beiden Ergebnisse mit `v`.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'Math.round(noise(2, 3) * 1000) / 1000 + 0'
+          expect: '-0.043'
+        - call: 'Math.round(noise(2.5, 3.25) * 1000) / 1000 + 0'
+          expect: '0.054'
+        - call: 'Math.round(noise(-1.6, 4.2) * 1000) / 1000 + 0'
+          expect: '-0.15'
+        - call: 'Math.round(noise(0.3, 0.7) * 1000) / 1000 + 0'
+          expect: '0.223'
+        - call: 'Math.round((noise(2.9999, 3.5) - noise(3.0001, 3.5)) * 100) / 100 + 0'
+          expect: '0.0'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Schreib `noise(x, y)`: Such die Zelle des Gitters, in der `(x, y)` liegt,
+        rechne die Gleichungen ihrer vier Ecken an `(x, y)` aus und misch sie wie
+        Perlin, erst in x, dann in y, mit `fade` als glatter Kurve. Danach:
+        Führ `ruby run.rb noise` aus und öffne `result.png`.
+      hint:
+        - |
+          Die Ecke unten links ist `x.floor` und dasselbe für `y`. Die anderen
+          drei Ecken liegen eins weiter rechts, eins weiter oben, oder beides.
+        - |
+          `u = fade(x - ix)` und `v = fade(y - iy)` sagen, wie weit es in der
+          Zelle nach rechts und nach oben geht. Misch erst die beiden unteren Ecken
+          mit `u`, dann die beiden oberen, dann die beiden Ergebnisse mit `v`.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'noise(2, 3).round(3)'
+            expect: '-0.043'
+          - call: 'noise(2.5, 3.25).round(3)'
+            expect: '0.054'
+          - call: 'noise(-1.6, 4.2).round(3)'
+            expect: '-0.15'
+          - call: 'noise(0.3, 0.7).round(3)'
+            expect: '0.223'
+          - call: '(noise(2.9999, 3.5) - noise(3.0001, 3.5)).round(2)'
+            expect: '0.0'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Schreib `noise(x, y)`: Such die Zelle des Gitters, in der `(x, y)` liegt,
+        rechne die Gleichungen ihrer vier Ecken an `(x, y)` aus und misch sie wie
+        Perlin, erst in x, dann in y, mit `fade` als glatter Kurve. Danach:
+        Führ `python3 run.py noise` aus und öffne `result.png`.
+      hint:
+        - |
+          Die Ecke unten links ist `math.floor(x)` und dasselbe für `y`. Die anderen
+          drei Ecken liegen eins weiter rechts, eins weiter oben, oder beides.
+        - |
+          `u = fade(x - ix)` und `v = fade(y - iy)` sagen, wie weit es in der
+          Zelle nach rechts und nach oben geht. Misch erst die beiden unteren Ecken
+          mit `u`, dann die beiden oberen, dann die beiden Ergebnisse mit `v`.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: 'round(noise(2, 3), 3)'
+            expect: '-0.043'
+          - call: 'round(noise(2.5, 3.25), 3)'
+            expect: '0.054'
+          - call: 'round(noise(-1.6, 4.2), 3)'
+            expect: '-0.15'
+          - call: 'round(noise(0.3, 0.7), 3)'
+            expect: '0.223'
+          - call: 'round(noise(2.9999, 3.5) - noise(3.0001, 3.5), 2)'
+            expect: '0.0'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Schreib `noise(x, y)`: Such die Zelle des Gitters, in der `(x, y)` liegt,
+        rechne die Gleichungen ihrer vier Ecken an `(x, y)` aus und misch sie wie
+        Perlin, erst in x, dann in y, mit `fade` als glatter Kurve. Danach:
+        Führ `dart run run.dart noise` aus und öffne `result.png`.
+      hint:
+        - |
+          Die Ecke unten links ist `x.floor()` und dasselbe für `y`. Die anderen
+          drei Ecken liegen eins weiter rechts, eins weiter oben, oder beides.
+        - |
+          `u = fade(x - ix)` und `v = fade(y - iy)` sagen, wie weit es in der
+          Zelle nach rechts und nach oben geht. Misch erst die beiden unteren Ecken
+          mit `u`, dann die beiden oberen, dann die beiden Ergebnisse mit `v`.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: '(noise(2, 3) * 1000).round() / 1000'
+            expect: '-0.043'
+          - call: '(noise(2.5, 3.25) * 1000).round() / 1000'
+            expect: '0.054'
+          - call: '(noise(-1.6, 4.2) * 1000).round() / 1000'
+            expect: '-0.15'
+          - call: '(noise(0.3, 0.7) * 1000).round() / 1000'
+            expect: '0.223'
+          - call: '((noise(2.9999, 3.5) - noise(3.0001, 3.5)) * 100).round() / 100'
+            expect: '0.0'
+
+  - id: gleich
+    title: Koeffizienten oder Werte?
+    prompt: |
+      Perlin mischt die Koeffizienten der vier Gleichungen und rechnet die
+      gemischte Gleichung dann aus. Du rechnest jede Gleichung aus und mischst
+      die Werte. Warum kommt dasselbe heraus?
+    check:
+      type: reflection
+      min_words: 20
+    sentence_starters: ["Eine Gleichung auszurechnen heißt", "Darum ist es egal, ob"]
+    examples:
+      - |
+        Eine lineare Gleichung auszurechnen heißt, ihre Koeffizienten mit
+        festen Zahlen zu multiplizieren und zusammenzuzählen. Das Mischen ist
+        auch nur Multiplizieren und Zusammenzählen. Darum ist es egal, ob man
+        zuerst mischt oder zuerst ausrechnet.
+      - |
+        Der Wert hängt linear von a, b und d ab. Wenn man vier Gleichungen
+        mit Gewichten mischt und dann auswertet, bekommt man dieselbe Summe,
+        wie wenn man jede auswertet und die Werte mit denselben Gewichten
+        mischt.
+
+  - id: fractal
+    title: Oktaven
+    file: perlin/textures.js
+    prompt: |
+      Schreib `fractal(x, y, octaves)`: die Summe von
+      `noise(x * 2^i, y * 2^i) / 2^i` für `i` von 0 bis `octaves - 1`. Danach:
+      Wähl in `index.html` die Textur `fractal`.
+    hint: |
+      Eine Schleife über `i`; `2 ** i` ist die Zahl, mit der du `x` und `y`
+      multiplizierst und durch die du teilst.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'Math.round(fractal(1.3, 2.7, 1) * 1000) / 1000 + 0'
+          expect: '-0.319'
+        - call: 'Math.round(fractal(1.3, 2.7, 4) * 1000) / 1000 + 0'
+          expect: '-0.284'
+        - call: 'Math.round(fractal(0.4, 5.1, 6) * 1000) / 1000 + 0'
+          expect: '0.683'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Schreib `fractal(x, y, octaves)`: die Summe von
+        `noise(x * 2^i, y * 2^i) / 2^i` für `i` von 0 bis `octaves - 1`. Danach:
+        Führ `ruby run.rb fractal` aus und öffne `result.png`.
+      hint: |
+        Eine Schleife über `i`; `2**i` ist die Zahl, mit der du `x` und `y`
+        multiplizierst und durch die du teilst.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'fractal(1.3, 2.7, 1).round(3)'
+            expect: '-0.319'
+          - call: 'fractal(1.3, 2.7, 4).round(3)'
+            expect: '-0.284'
+          - call: 'fractal(0.4, 5.1, 6).round(3)'
+            expect: '0.683'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Schreib `fractal(x, y, octaves)`: die Summe von
+        `noise(x * 2^i, y * 2^i) / 2^i` für `i` von 0 bis `octaves - 1`. Danach:
+        Führ `python3 run.py fractal` aus und öffne `result.png`.
+      hint: |
+        Eine Schleife über `i`; `2 ** i` ist die Zahl, mit der du `x` und `y`
+        multiplizierst und durch die du teilst.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: 'round(fractal(1.3, 2.7, 1), 3)'
+            expect: '-0.319'
+          - call: 'round(fractal(1.3, 2.7, 4), 3)'
+            expect: '-0.284'
+          - call: 'round(fractal(0.4, 5.1, 6), 3)'
+            expect: '0.683'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Schreib `fractal(x, y, octaves)`: die Summe von
+        `noise(x * 2^i, y * 2^i) / 2^i` für `i` von 0 bis `octaves - 1`. Danach:
+        Führ `dart run run.dart fractal` aus und öffne `result.png`.
+      hint: |
+        Eine Schleife über `i`; `pow(2, i)` (aus `dart:math`, schon importiert) ist die Zahl, mit der du `x` und `y`
+        multiplizierst und durch die du teilst.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: '(fractal(1.3, 2.7, 1) * 1000).round() / 1000'
+            expect: '-0.319'
+          - call: '(fractal(1.3, 2.7, 4) * 1000).round() / 1000'
+            expect: '-0.284'
+          - call: '(fractal(0.4, 5.1, 6) * 1000).round() / 1000'
+            expect: '0.683'
+
+  - id: turbulence
+    title: Turbulenz
+    file: perlin/textures.js
+    prompt: |
+      Schreib `turbulence(x, y, pixel)` so, wie Perlin es im Anhang zeigt. Wo er
+      `p / scale` schreibt, teilst du `x` und `y` durch `scale`; `pixelsize` ist
+      `pixel`. Danach: Wähl in `index.html` die Textur `turbulence`.
+    hint:
+      - |
+        Perlins `while`-Schleife beginnt mit `scale = 1` und halbiert es, bis es
+        nicht mehr größer als `pixel` ist. In jeder Runde kommt der Betrag von
+        `noise(x / scale, y / scale) * scale` dazu.
+      - |
+        Den Betrag gibt `Math.abs(…)`.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'Math.round(turbulence(1.3, 2.7, 0.1) * 1000) / 1000 + 0'
+          expect: '0.533'
+        - call: 'Math.round(turbulence(1.3, 2.7, 2) * 1000) / 1000 + 0'
+          expect: '0.0'
+        - call: 'Math.round(turbulence(0.4, 5.1, 0.01) * 1000) / 1000 + 0'
+          expect: '0.693'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Schreib `turbulence(x, y, pixel)` so, wie Perlin es im Anhang zeigt. Wo er
+        `p / scale` schreibt, teilst du `x` und `y` durch `scale`; `pixelsize` ist
+        `pixel`. Danach: Führ `ruby run.rb turbulence` aus und öffne `result.png`.
+      hint:
+        - |
+          Perlins `while`-Schleife beginnt mit `scale = 1` und halbiert es, bis es
+          nicht mehr größer als `pixel` ist. In jeder Runde kommt der Betrag von
+          `noise(x / scale, y / scale) * scale` dazu.
+        - |
+          Den Betrag gibt `(…).abs`.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'turbulence(1.3, 2.7, 0.1).round(3)'
+            expect: '0.533'
+          - call: 'turbulence(1.3, 2.7, 2).round(3)'
+            expect: '0.0'
+          - call: 'turbulence(0.4, 5.1, 0.01).round(3)'
+            expect: '0.693'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Schreib `turbulence(x, y, pixel)` so, wie Perlin es im Anhang zeigt. Wo er
+        `p / scale` schreibt, teilst du `x` und `y` durch `scale`; `pixelsize` ist
+        `pixel`. Danach: Führ `python3 run.py turbulence` aus und öffne `result.png`.
+      hint:
+        - |
+          Perlins `while`-Schleife beginnt mit `scale = 1` und halbiert es, bis es
+          nicht mehr größer als `pixel` ist. In jeder Runde kommt der Betrag von
+          `noise(x / scale, y / scale) * scale` dazu.
+        - |
+          Den Betrag gibt `abs(…)`.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: 'round(turbulence(1.3, 2.7, 0.1), 3)'
+            expect: '0.533'
+          - call: 'round(turbulence(1.3, 2.7, 2), 3)'
+            expect: '0.0'
+          - call: 'round(turbulence(0.4, 5.1, 0.01), 3)'
+            expect: '0.693'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Schreib `turbulence(x, y, pixel)` so, wie Perlin es im Anhang zeigt. Wo er
+        `p / scale` schreibt, teilst du `x` und `y` durch `scale`; `pixelsize` ist
+        `pixel`. Danach: Führ `dart run run.dart turbulence` aus und öffne `result.png`.
+      hint:
+        - |
+          Perlins `while`-Schleife beginnt mit `scale = 1` und halbiert es, bis es
+          nicht mehr größer als `pixel` ist. In jeder Runde kommt der Betrag von
+          `noise(x / scale, y / scale) * scale` dazu.
+        - |
+          Den Betrag gibt `(…).abs()`.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: '(turbulence(1.3, 2.7, 0.1) * 1000).round() / 1000'
+            expect: '0.533'
+          - call: '(turbulence(1.3, 2.7, 2) * 1000).round() / 1000'
+            expect: '0.0'
+          - call: '(turbulence(0.4, 5.1, 0.01) * 1000).round() / 1000'
+            expect: '0.693'
+
+  - id: knicke
+    title: Woran erkennst du die Turbulenz?
+    prompt: |
+      Vergleich die Bilder von `fractal` und `turbulence`. Was hat nur die
+      Turbulenz?
+    check:
+      type: choice
+      options:
+        - Scharfe dunkle Linien, wo Noise durch 0 geht
+        - Feinere Einzelheiten, weil sie mehr Oktaven zusammenzählt
+        - Eine Richtung, in die alles zu fließen scheint
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Beide zählen Oktaven zusammen; der Unterschied ist der Betrag.
+
+  - id: spline
+    title: Eine Farbe aus einer Zahl
+    file: perlin/textures.js
+    prompt: |
+      Perlins `marble_color` ist »a spline function mapping scalars to color
+      vectors«. Schreib `spline(t, colors)`: Die Farben der Liste stehen in
+      gleichen Abständen zwischen `t = 0` und `t = 1`; dazwischen mischst du die
+      beiden nächsten mit `lerp`. Was kleiner als 0 ist, zählt wie 0, was größer
+      als 1 ist, wie 1.
+    hint:
+      - |
+        Bei drei Farben steht die erste bei `t = 0`, die zweite bei `t = 0.5`, die
+        dritte bei `t = 1`. Multiplizier `t` mit der Zahl der Abstände; der ganze
+        Teil sagt, zwischen welchen beiden Farben du bist, der Rest, wie weit.
+      - |
+        Pass auf `t = 1` auf: Dort gibt es keine Farbe danach. Nimm dann die
+        beiden letzten Farben und mische ganz zur letzten.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'spline(0.25, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(Math.round)'
+          expect: '[50, 100, 20]'
+        - call: 'spline(0.75, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(Math.round)'
+          expect: '[150, 100, 60]'
+        - call: 'spline(-1, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(Math.round)'
+          expect: '[0, 0, 0]'
+        - call: 'spline(1, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(Math.round)'
+          expect: '[200, 0, 80]'
+        - call: 'spline(2, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(Math.round)'
+          expect: '[200, 0, 80]'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Perlins `marble_color` ist »a spline function mapping scalars to color
+        vectors«. Schreib `spline(t, colors)`: Die Farben der Liste stehen in
+        gleichen Abständen zwischen `t = 0` und `t = 1`; dazwischen mischst du die
+        beiden nächsten mit `lerp`. Was kleiner als 0 ist, zählt wie 0, was größer
+        als 1 ist, wie 1.
+      hint:
+        - |
+          Bei drei Farben steht die erste bei `t = 0`, die zweite bei `t = 0.5`, die
+          dritte bei `t = 1`. Multiplizier `t` mit der Zahl der Abstände; der ganze
+          Teil sagt, zwischen welchen beiden Farben du bist, der Rest, wie weit.
+        - |
+          Pass auf `t = 1` auf: Dort gibt es keine Farbe danach. Nimm dann die
+          beiden letzten Farben und mische ganz zur letzten.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'spline(0.25, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(&:round)'
+            expect: '[50, 100, 20]'
+          - call: 'spline(0.75, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(&:round)'
+            expect: '[150, 100, 60]'
+          - call: 'spline(-1, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(&:round)'
+            expect: '[0, 0, 0]'
+          - call: 'spline(1, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(&:round)'
+            expect: '[200, 0, 80]'
+          - call: 'spline(2, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map(&:round)'
+            expect: '[200, 0, 80]'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Perlins `marble_color` ist »a spline function mapping scalars to color
+        vectors«. Schreib `spline(t, colors)`: Die Farben der Liste stehen in
+        gleichen Abständen zwischen `t = 0` und `t = 1`; dazwischen mischst du die
+        beiden nächsten mit `lerp`. Was kleiner als 0 ist, zählt wie 0, was größer
+        als 1 ist, wie 1.
+      hint:
+        - |
+          Bei drei Farben steht die erste bei `t = 0`, die zweite bei `t = 0.5`, die
+          dritte bei `t = 1`. Multiplizier `t` mit der Zahl der Abstände; der ganze
+          Teil sagt, zwischen welchen beiden Farben du bist, der Rest, wie weit.
+        - |
+          Pass auf `t = 1` auf: Dort gibt es keine Farbe danach. Nimm dann die
+          beiden letzten Farben und mische ganz zur letzten.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: '[round(v) for v in spline(0.25, [[0, 0, 0], [100, 200, 40], [200, 0, 80]])]'
+            expect: '[50, 100, 20]'
+          - call: '[round(v) for v in spline(0.75, [[0, 0, 0], [100, 200, 40], [200, 0, 80]])]'
+            expect: '[150, 100, 60]'
+          - call: '[round(v) for v in spline(-1, [[0, 0, 0], [100, 200, 40], [200, 0, 80]])]'
+            expect: '[0, 0, 0]'
+          - call: '[round(v) for v in spline(1, [[0, 0, 0], [100, 200, 40], [200, 0, 80]])]'
+            expect: '[200, 0, 80]'
+          - call: '[round(v) for v in spline(2, [[0, 0, 0], [100, 200, 40], [200, 0, 80]])]'
+            expect: '[200, 0, 80]'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Perlins `marble_color` ist »a spline function mapping scalars to color
+        vectors«. Schreib `spline(t, colors)`: Die Farben der Liste stehen in
+        gleichen Abständen zwischen `t = 0` und `t = 1`; dazwischen mischst du die
+        beiden nächsten mit `lerp`. Was kleiner als 0 ist, zählt wie 0, was größer
+        als 1 ist, wie 1.
+      hint:
+        - |
+          Bei drei Farben steht die erste bei `t = 0`, die zweite bei `t = 0.5`, die
+          dritte bei `t = 1`. Multiplizier `t` mit der Zahl der Abstände; der ganze
+          Teil sagt, zwischen welchen beiden Farben du bist, der Rest, wie weit.
+        - |
+          Pass auf `t = 1` auf: Dort gibt es keine Farbe danach. Nimm dann die
+          beiden letzten Farben und mische ganz zur letzten.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: 'spline(0.25, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map((v) => v.round()).toList()'
+            expect: '[50, 100, 20]'
+          - call: 'spline(0.75, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map((v) => v.round()).toList()'
+            expect: '[150, 100, 60]'
+          - call: 'spline(-1, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map((v) => v.round()).toList()'
+            expect: '[0, 0, 0]'
+          - call: 'spline(1, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map((v) => v.round()).toList()'
+            expect: '[200, 0, 80]'
+          - call: 'spline(2, [[0, 0, 0], [100, 200, 40], [200, 0, 80]]).map((v) => v.round()).toList()'
+            expect: '[200, 0, 80]'
+
+  - id: langweilig
+    title: Langweiliger Marmor
+    file: perlin/textures.js
+    prompt: |
+      Schreib `boringMarble(x, y)`, Perlins `boring_marble`: die Farbe aus
+      `spline(0.5 + 0.5 * sin(3 * x), MARBLE)`. Danach: Wähl in `index.html` die Textur `boringMarble`.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'boringMarble(0, 0).map(Math.round)'
+          expect: '[226, 222, 214]'
+        - call: 'boringMarble(1.3, 2.7).map(Math.round)'
+          expect: '[102, 105, 114]'
+        - call: 'boringMarble(5.3, 2.8).map(Math.round)'
+          expect: '[195, 194, 192]'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Schreib `boring_marble(x, y)`, Perlins `boring_marble`: die Farbe aus
+        `spline(0.5 + 0.5 * sin(3 * x), MARBLE)`. Danach: Führ `ruby run.rb boring_marble` aus und öffne `result.png`.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'boring_marble(0, 0).map(&:round)'
+            expect: '[226, 222, 214]'
+          - call: 'boring_marble(1.3, 2.7).map(&:round)'
+            expect: '[102, 105, 114]'
+          - call: 'boring_marble(5.3, 2.8).map(&:round)'
+            expect: '[195, 194, 192]'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Schreib `boring_marble(x, y)`, Perlins `boring_marble`: die Farbe aus
+        `spline(0.5 + 0.5 * sin(3 * x), MARBLE)`. Danach: Führ `python3 run.py boring_marble` aus und öffne `result.png`.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: '[round(v) for v in boring_marble(0, 0)]'
+            expect: '[226, 222, 214]'
+          - call: '[round(v) for v in boring_marble(1.3, 2.7)]'
+            expect: '[102, 105, 114]'
+          - call: '[round(v) for v in boring_marble(5.3, 2.8)]'
+            expect: '[195, 194, 192]'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Schreib `boringMarble(x, y)`, Perlins `boring_marble`: die Farbe aus
+        `spline(0.5 + 0.5 * sin(3 * x), marbleColors)`. Danach: Führ `dart run run.dart boringMarble` aus und öffne `result.png`.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: 'boringMarble(0, 0).map((v) => v.round()).toList()'
+            expect: '[226, 222, 214]'
+          - call: 'boringMarble(1.3, 2.7).map((v) => v.round()).toList()'
+            expect: '[102, 105, 114]'
+          - call: 'boringMarble(5.3, 2.8).map((v) => v.round()).toList()'
+            expect: '[195, 194, 192]'
+
+  - id: marmor
+    title: Marmor
+    file: perlin/textures.js
+    prompt: |
+      Schreib `marble(x, y, pixel)`: wie `boringMarble`, nur mit
+      `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
+      Marmors verbiegt. Danach: Wähl in `index.html` die Textur `marble`.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'marble(1.3, 2.7, 0.1).map(Math.round)'
+          expect: '[98, 101, 110]'
+        - call: 'marble(3.6, 1.1, 0.05).map(Math.round)'
+          expect: '[149, 150, 158]'
+        - call: 'marble(0.7, 1.9, 0.05).map(Math.round)'
+          expect: '[67, 71, 80]'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Schreib `marble(x, y, pixel)`: wie `boring_marble`, nur mit
+        `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
+        Marmors verbiegt. Danach: Führ `ruby run.rb marble` aus und öffne `result.png`.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'marble(1.3, 2.7, 0.1).map(&:round)'
+            expect: '[98, 101, 110]'
+          - call: 'marble(3.6, 1.1, 0.05).map(&:round)'
+            expect: '[149, 150, 158]'
+          - call: 'marble(0.7, 1.9, 0.05).map(&:round)'
+            expect: '[67, 71, 80]'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Schreib `marble(x, y, pixel)`: wie `boring_marble`, nur mit
+        `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
+        Marmors verbiegt. Danach: Führ `python3 run.py marble` aus und öffne `result.png`.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: '[round(v) for v in marble(1.3, 2.7, 0.1)]'
+            expect: '[98, 101, 110]'
+          - call: '[round(v) for v in marble(3.6, 1.1, 0.05)]'
+            expect: '[149, 150, 158]'
+          - call: '[round(v) for v in marble(0.7, 1.9, 0.05)]'
+            expect: '[67, 71, 80]'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Schreib `marble(x, y, pixel)`: wie `boringMarble`, nur mit
+        `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
+        Marmors verbiegt. Danach: Führ `dart run run.dart marble` aus und öffne `result.png`.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: 'marble(1.3, 2.7, 0.1).map((v) => v.round()).toList()'
+            expect: '[98, 101, 110]'
+          - call: 'marble(3.6, 1.1, 0.05).map((v) => v.round()).toList()'
+            expect: '[149, 150, 158]'
+          - call: 'marble(0.7, 1.9, 0.05).map((v) => v.round()).toList()'
+            expect: '[67, 71, 80]'
+
+  - id: wolken
+    title: Wolken
+    file: perlin/textures.js
+    prompt: |
+      Schreib `clouds(x, y, pixel)`: `spline(turbulence(x / 2, y / 2, pixel), SKY)`.
+      Danach: Wähl in `index.html` die Textur `clouds`.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'clouds(1.3, 2.7, 0.1).map(Math.round)'
+          expect: '[72, 129, 206]'
+        - call: 'clouds(0.7, 1.9, 0.05).map(Math.round)'
+          expect: '[148, 185, 230]'
+        - call: 'clouds(5.3, 2.8, 0.05).map(Math.round)'
+          expect: '[56, 112, 194]'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Schreib `clouds(x, y, pixel)`: `spline(turbulence(x / 2, y / 2, pixel), SKY)`.
+        Danach: Führ `ruby run.rb clouds` aus und öffne `result.png`.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'clouds(1.3, 2.7, 0.1).map(&:round)'
+            expect: '[72, 129, 206]'
+          - call: 'clouds(0.7, 1.9, 0.05).map(&:round)'
+            expect: '[148, 185, 230]'
+          - call: 'clouds(5.3, 2.8, 0.05).map(&:round)'
+            expect: '[56, 112, 194]'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Schreib `clouds(x, y, pixel)`: `spline(turbulence(x / 2, y / 2, pixel), SKY)`.
+        Danach: Führ `python3 run.py clouds` aus und öffne `result.png`.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: '[round(v) for v in clouds(1.3, 2.7, 0.1)]'
+            expect: '[72, 129, 206]'
+          - call: '[round(v) for v in clouds(0.7, 1.9, 0.05)]'
+            expect: '[148, 185, 230]'
+          - call: '[round(v) for v in clouds(5.3, 2.8, 0.05)]'
+            expect: '[56, 112, 194]'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Schreib `clouds(x, y, pixel)`: `spline(turbulence(x / 2, y / 2, pixel), skyColors)`.
+        Danach: Führ `dart run run.dart clouds` aus und öffne `result.png`.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: 'clouds(1.3, 2.7, 0.1).map((v) => v.round()).toList()'
+            expect: '[72, 129, 206]'
+          - call: 'clouds(0.7, 1.9, 0.05).map((v) => v.round()).toList()'
+            expect: '[148, 185, 230]'
+          - call: 'clouds(5.3, 2.8, 0.05).map((v) => v.round()).toList()'
+            expect: '[56, 112, 194]'
+
+  - id: corona
+    title: Corona
+    file: perlin/textures.js
+    prompt: |
+      Schreib `corona(x, y, pixel)` nach Perlins `corona`: Die Sonne steht bei
+      `(3, 3)`. Rechne den Abstand `radius` des Punkts von `(3, 3)` aus und nimm
+      `spline((radius - 1 + turbulence(x - 3, y - 3, pixel)) / 1.8, CORONA)`.
+      Danach: Wähl in `index.html` die Textur `corona`.
+    hint: |
+      Der Abstand ist `Math.hypot(vx, vy)` mit `vx = x - 3` und `vy = y - 3`.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'corona(3, 3, 0.1).map(Math.round)'
+          expect: '[255, 255, 240]'
+        - call: 'corona(4.1, 3.2, 0.05).map(Math.round)'
+          expect: '[237, 118, 20]'
+        - call: 'corona(5.9, 0.2, 0.1).map(Math.round)'
+          expect: '[0, 0, 0]'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        Schreib `corona(x, y, pixel)` nach Perlins `corona`: Die Sonne steht bei
+        `(3, 3)`. Rechne den Abstand `radius` des Punkts von `(3, 3)` aus und nimm
+        `spline((radius - 1 + turbulence(x - 3, y - 3, pixel)) / 1.8, CORONA)`.
+        Danach: Führ `ruby run.rb corona` aus und öffne `result.png`.
+      hint: |
+        Der Abstand ist `Math.hypot(vx, vy)` mit `vx = x - 3` und `vy = y - 3`.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'corona(3, 3, 0.1).map(&:round)'
+            expect: '[255, 255, 240]'
+          - call: 'corona(4.1, 3.2, 0.05).map(&:round)'
+            expect: '[237, 118, 20]'
+          - call: 'corona(5.9, 0.2, 0.1).map(&:round)'
+            expect: '[0, 0, 0]'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        Schreib `corona(x, y, pixel)` nach Perlins `corona`: Die Sonne steht bei
+        `(3, 3)`. Rechne den Abstand `radius` des Punkts von `(3, 3)` aus und nimm
+        `spline((radius - 1 + turbulence(x - 3, y - 3, pixel)) / 1.8, CORONA)`.
+        Danach: Führ `python3 run.py corona` aus und öffne `result.png`.
+      hint: |
+        Der Abstand ist `math.hypot(vx, vy)` mit `vx = x - 3` und `vy = y - 3`.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: '[round(v) for v in corona(3, 3, 0.1)]'
+            expect: '[255, 255, 240]'
+          - call: '[round(v) for v in corona(4.1, 3.2, 0.05)]'
+            expect: '[237, 118, 20]'
+          - call: '[round(v) for v in corona(5.9, 0.2, 0.1)]'
+            expect: '[0, 0, 0]'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        Schreib `corona(x, y, pixel)` nach Perlins `corona`: Die Sonne steht bei
+        `(3, 3)`. Rechne den Abstand `radius` des Punkts von `(3, 3)` aus und nimm
+        `spline((radius - 1 + turbulence(x - 3, y - 3, pixel)) / 1.8, coronaColors)`.
+        Danach: Führ `dart run run.dart corona` aus und öffne `result.png`.
+      hint: |
+        Der Abstand ist `sqrt(vx * vx + vy * vy)` mit `vx = x - 3` und `vy = y - 3`.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: 'corona(3, 3, 0.1).map((v) => v.round()).toList()'
+            expect: '[255, 255, 240]'
+          - call: 'corona(4.1, 3.2, 0.05).map((v) => v.round()).toList()'
+            expect: '[237, 118, 20]'
+          - call: 'corona(5.9, 0.2, 0.1).map((v) => v.round()).toList()'
+            expect: '[0, 0, 0]'
+
+  - id: drei-d
+    title: Drei Dimensionen
+    prompt: |
+      Perlins Noise hat drei Dimensionen, deine zwei. Lies »Space Functions
+      and Solid Texture«: Was kann Perlin mit drei Dimensionen machen, das mit
+      deinen zwei nicht geht?
+    check:
+      type: reflection
+      min_words: 20
+    sentence_starters: ["Mit drei Dimensionen kann Perlin", "Mit zwei Dimensionen"]
+    examples:
+      - |
+        Mit drei Dimensionen kann Perlin einen Gegenstand so aussehen lassen,
+        als wäre er aus dem Material herausgeschnitzt, etwa die Vase aus
+        Marmor. Die Textur muss nicht auf die Oberfläche geklebt werden. Mit
+        zwei Dimensionen geht das nur für ein flaches Bild.
+      - |
+        Mit drei Dimensionen kann Perlin die Farbe an jedem Punkt im Raum
+        ausrechnen, an dem eine Oberfläche sichtbar ist. Schneidet man ein
+        Stück ab, stimmt das Muster innen weiter. Mit zwei Dimensionen
+        müsste man die Textur auf die Form legen.
+
+  - id: shader-noise
+    title: Noise auf dem Grafikchip
+    prompt: |
+      Schreib in `perlin/noise.frag` die Funktionen `fade`, `corner` und
+      `noise` in GLSL, so wie in deinem Programm. `lattice` ist schon da,
+      und `mix` ist `lerp`. Wenn es stimmt, zeigt `shader.html` noch keine
+      Turbulenz, aber der Shader läuft ohne Fehler.
+    file: perlin/noise.frag
+    check:
+      type: files
+      path: perlin/noise.frag
+      expect:
+        format: text
+        compile: glsl
+        contains:
+          - { pattern: '\b3\.0*\s*-\s*2\.0*\s*\*\s*t\b|\b3\.0*\s*\*\s*t\s*\*\s*t\s*-\s*2\.0*', say: 'In `fade` finde ich die Kurve noch nicht, `t * t * (3.0 - 2.0 * t)`; in GLSL mit Punkt.' }
+          - { pattern: '\blattice\s*\(\s*\w+\s*\)', say: '`corner` holt sich die Gleichung des Gitterpunkts noch nicht mit `lattice(i)`.' }
+          - { pattern: '\bfloor\s*\(', say: 'In `noise` fehlt noch `floor` für die Ecke unten links.' }
+          - { pattern: '\bcorner\s*\(\s*(?!vec2\b)\w', say: '`noise` rechnet die Ecken noch nicht mit `corner` aus.' }
+          - { pattern: '\bfade\s*\(\s*(?!float\b)\w', say: '`noise` mischt noch nicht mit `fade`.' }
+    feedback:
+      - when: { problem: missing }
+        say: 'Ich finde `/workspace/perlin/noise.frag` nicht. Hast du die Dateien in `~/perlin` geholt?'
+
+  - id: shader-corona
+    title: Die Corona bewegt sich
+    prompt: |
+      Schreib in `perlin/noise.frag` die Funktion `turbulence` und lass in
+      `mainImage` die Corona wandern, wie Perlins `moving_corona`: Statt
+      `dr = 0.0` nimm die Turbulenz an `v - iTime * 0.3 * normalize(v)`.
+    file: perlin/noise.frag
+    check:
+      type: files
+      path: perlin/noise.frag
+      expect:
+        format: text
+        compile: glsl
+        contains:
+          - { pattern: '\babs\s*\(\s*noise\s*\(', say: 'In `turbulence` finde ich den Betrag von `noise` noch nicht: `abs(noise(...))`.' }
+          - { pattern: '\bdr\s*=\s*turbulence\s*\([^;]*\biTime\b', say: '`dr` kommt noch nicht aus `turbulence` mit `iTime`; so wandert die Corona noch nicht.' }
+    feedback:
+      - when: { problem: missing }
+        say: 'Ich finde `/workspace/perlin/noise.frag` nicht. Hast du die Dateien in `~/perlin` geholt?'
+
+  - id: steckbrief
+    title: Steckbrief
+    prompt: |
+      Fass das Paper in vier Sätzen zusammen: das Problem, die Idee, das
+      Ergebnis und eine Grenze, die du beim Nachbauen gefunden hast.
+    check:
+      type: reflection
+      min_words: 40
+    sentence_starters: ["Das Problem war, dass", "Perlins Idee ist,", "Dabei kommt heraus, dass", "Eine Grenze ist,"]
+    examples:
+      - |
+        Das Problem war, dass Computerbilder 1985 glatt und künstlich
+        aussahen. Perlins Idee ist, Zufall auf einem Gitter weich zu mischen
+        und in vielen Größen zusammenzuzählen. Dabei kommt heraus, dass aus
+        einer einzigen Funktion Marmor, Wolken und Feuer werden. Eine Grenze
+        ist, dass man das Gitter noch sieht, wenn man nur eine Oktave nimmt.
+      - |
+        Das Problem war, Texturen wie Marmor oder Feuer zu machen, ohne sie zu
+        malen. Perlins Idee ist eine Funktion, die überall im Raum weichen
+        Zufall gibt und die man mit anderen Funktionen verknüpft. Dabei kommt
+        heraus, dass jedes Pixel für sich gerechnet werden kann, sogar auf dem
+        Grafikchip. Eine Grenze ist, dass das Paper nicht sagt, welche Kurve
+        und welche Zufallszahlen genau gemeint sind.
+
+  - id: glatter
+    title: Noch glatter
+    extra: true
+    file: perlin/textures.js
+    prompt: |
+      2002 ersetzte Perlin in »Improving Noise« seine Kurve durch eine fünften
+      Grades, die an den Enden auch nicht mehr gekrümmt ist:
+      \\(6t^5 - 15t^4 + 10t^3\\). Schreib `smootherFade(t)` und vergleich die
+      Bilder, wenn `noise` sie statt `fade` benutzt.
+    check:
+      type: javascript
+      file: perlin/textures.js
+      cases:
+        - call: 'Math.round(smootherFade(0.25) * 1000) / 1000 + 0'
+          expect: '0.104'
+        - call: 'Math.round(smootherFade(0.5) * 1000) / 1000 + 0'
+          expect: '0.5'
+        - call: 'Math.round(smootherFade(0.9) * 1000) / 1000 + 0'
+          expect: '0.991'
+        - call: 'Math.round(smootherFade(1) * 1000) / 1000 + 0'
+          expect: '1.0'
+    ruby:
+      file: perlin/textures.rb
+      prompt: |
+        2002 ersetzte Perlin in »Improving Noise« seine Kurve durch eine fünften
+        Grades, die an den Enden auch nicht mehr gekrümmt ist:
+        \\(6t^5 - 15t^4 + 10t^3\\). Schreib `smoother_fade(t)` und vergleich die
+        Bilder, wenn `noise` sie statt `fade` benutzt.
+      check:
+        type: ruby
+        file: perlin/textures.rb
+        cases:
+          - call: 'smoother_fade(0.25).round(3)'
+            expect: '0.104'
+          - call: 'smoother_fade(0.5).round(3)'
+            expect: '0.5'
+          - call: 'smoother_fade(0.9).round(3)'
+            expect: '0.991'
+          - call: 'smoother_fade(1).round(3)'
+            expect: '1.0'
+    python:
+      file: perlin/textures.py
+      prompt: |
+        2002 ersetzte Perlin in »Improving Noise« seine Kurve durch eine fünften
+        Grades, die an den Enden auch nicht mehr gekrümmt ist:
+        \\(6t^5 - 15t^4 + 10t^3\\). Schreib `smoother_fade(t)` und vergleich die
+        Bilder, wenn `noise` sie statt `fade` benutzt.
+      check:
+        type: python
+        file: perlin/textures.py
+        cases:
+          - call: 'round(smoother_fade(0.25), 3)'
+            expect: '0.104'
+          - call: 'round(smoother_fade(0.5), 3)'
+            expect: '0.5'
+          - call: 'round(smoother_fade(0.9), 3)'
+            expect: '0.991'
+          - call: 'round(smoother_fade(1), 3)'
+            expect: '1.0'
+    dart:
+      file: perlin/textures.dart
+      prompt: |
+        2002 ersetzte Perlin in »Improving Noise« seine Kurve durch eine fünften
+        Grades, die an den Enden auch nicht mehr gekrümmt ist:
+        \\(6t^5 - 15t^4 + 10t^3\\). Schreib `smootherFade(t)` und vergleich die
+        Bilder, wenn `noise` sie statt `fade` benutzt.
+      check:
+        type: dart
+        file: perlin/textures.dart
+        cases:
+          - call: '(smootherFade(0.25) * 1000).round() / 1000'
+            expect: '0.104'
+          - call: '(smootherFade(0.5) * 1000).round() / 1000'
+            expect: '0.5'
+          - call: '(smootherFade(0.9) * 1000).round() / 1000'
+            expect: '0.991'
+          - call: '(smootherFade(1) * 1000).round() / 1000'
+            expect: '1.0'
+
+  - id: holz
+    title: Holz
+    extra: true
+    prompt: |
+      In der Zusammenfassung nennt Perlin Holz, ein Rezept gibt er nicht.
+      Erfinde eins aus `noise`, `turbulence` und `spline`, und beschreib,
+      wie es funktioniert.
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Die Jahresringe entstehen, weil", "Damit sie nicht ganz rund sind,"]
+    examples:
+      - |
+        Die Jahresringe entstehen, weil ich den Abstand zu einem Punkt nehme,
+        mit 10 multipliziere und davon nur den Teil nach dem Komma in
+        `spline` gebe. Damit sie nicht ganz rund sind, zähle ich vorher
+        `turbulence` zum Abstand dazu.
+      - |
+        Die Jahresringe entstehen, weil ich `sin` vom Abstand zur Mitte
+        nehme, wie beim Marmor von x. Damit sie nicht ganz rund sind,
+        verschiebe ich den Abstand mit `noise`, und die Farben gehen von hell-
+        zu dunkelbraun.

@@ -3,7 +3,7 @@ image: teaser.webp
 image_alt: "Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen."
 kind: projekt
 languages: [ruby, python, dart, javascript]
-language: Ruby, Python, Dart oder JavaScript
+language: Ruby / Python / Dart / JS
 duration: 4 Doppelstunden
 curriculum: "Oberstufe: Vertiefung Computergrafik (Farbpaletten, Median Cut, Dithering), Algorithmen und Datenstrukturen (Sortieren, Teilen am Median)"
 topics: [digitale-bilder, bildalgorithmen, darstellung]

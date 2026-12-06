@@ -1,0 +1,7 @@
+name: textures
+description: Marmor, Wolken und Feuer, nach Perlin (SIGGRAPH 1985)
+publish_to: none
+environment:
+  sdk: ^3.5.0
+dependencies:
+  image: ^4.2.0

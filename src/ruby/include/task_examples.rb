@@ -297,6 +297,11 @@ module TaskExamples
         # phone checks: the emulator of the repository, as /usr/local/bin/telefon in the Workspace
         ENV['HS_TELEFON'] ||= File.expand_path('../../phone/emulator/telefon', __dir__)
         lambda do |command, seconds|
+            # a command that names a file under /workspace (GlslCheck reads
+            # '/workspace/glsl-starter/shader.frag'): here that is the folder of
+            # the example; in the Workspace image the compiler is there and would
+            # otherwise read nothing
+            command = command.gsub("'/workspace/", "'#{root}/")
             output = +''
             timed_out = false
             Open3.popen2e(*bounded(['sh', '-c', command], seconds), :chdir => root, :pgroup => true) do |_stdin, out, wait|
