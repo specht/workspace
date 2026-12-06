@@ -1,0 +1,176 @@
+# Beispiele für die Prüfungen in tasks.yaml (docs/aufgaben.md, »Beispiele
+# für die Prüfungen«): die fertigen Dateien (stufen/) müssen jede bestehen,
+# die Vorlagen (src/static/morphing) an jeder scheitern.
+format: 1
+activity: morphing
+examples:
+  uv:
+    pass:
+      - files: { morphing/morph.js: stufen/morph.js }
+    fail:
+      - files: { morphing/morph.js: ../../static/morphing/morph.js }
+    ruby:
+      pass:
+        - files: { morphing/morph.rb: stufen/morph.rb }
+      fail:
+        - files: { morphing/morph.rb: ../../static/morphing/morph.rb }
+    python:
+      pass:
+        - files: { morphing/morph.py: stufen/morph.py }
+      fail:
+        - files: { morphing/morph.py: ../../static/morphing/morph.py }
+    dart:
+      pass:
+        - files: { morphing/morph.dart: stufen/morph.dart }
+      fail:
+        - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
+  quellpunkt:
+    pass:
+      - files: { morphing/morph.js: stufen/morph.js }
+    fail:
+      - files: { morphing/morph.js: ../../static/morphing/morph.js }
+    ruby:
+      pass:
+        - files: { morphing/morph.rb: stufen/morph.rb }
+      fail:
+        - files: { morphing/morph.rb: ../../static/morphing/morph.rb }
+    python:
+      pass:
+        - files: { morphing/morph.py: stufen/morph.py }
+      fail:
+        - files: { morphing/morph.py: ../../static/morphing/morph.py }
+    dart:
+      pass:
+        - files: { morphing/morph.dart: stufen/morph.dart }
+      fail:
+        - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
+  abstand:
+    pass:
+      - files: { morphing/morph.js: stufen/morph.js }
+    fail:
+      - files: { morphing/morph.js: ../../static/morphing/morph.js }
+    ruby:
+      pass:
+        - files: { morphing/morph.rb: stufen/morph.rb }
+      fail:
+        - files: { morphing/morph.rb: ../../static/morphing/morph.rb }
+    python:
+      pass:
+        - files: { morphing/morph.py: stufen/morph.py }
+      fail:
+        - files: { morphing/morph.py: ../../static/morphing/morph.py }
+    dart:
+      pass:
+        - files: { morphing/morph.dart: stufen/morph.dart }
+      fail:
+        - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
+  gewicht:
+    pass:
+      - files: { morphing/morph.js: stufen/morph.js }
+    fail:
+      - files: { morphing/morph.js: ../../static/morphing/morph.js }
+    ruby:
+      pass:
+        - files: { morphing/morph.rb: stufen/morph.rb }
+      fail:
+        - files: { morphing/morph.rb: ../../static/morphing/morph.rb }
+    python:
+      pass:
+        - files: { morphing/morph.py: stufen/morph.py }
+      fail:
+        - files: { morphing/morph.py: ../../static/morphing/morph.py }
+    dart:
+      pass:
+        - files: { morphing/morph.dart: stufen/morph.dart }
+      fail:
+        - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
+  verbiegen:
+    pass:
+      - files: { morphing/morph.js: stufen/morph.js }
+    fail:
+      - files: { morphing/morph.js: ../../static/morphing/morph.js }
+    ruby:
+      pass:
+        - files: { morphing/morph.rb: stufen/morph.rb }
+      fail:
+        - files: { morphing/morph.rb: ../../static/morphing/morph.rb }
+    python:
+      pass:
+        - files: { morphing/morph.py: stufen/morph.py }
+      fail:
+        - files: { morphing/morph.py: ../../static/morphing/morph.py }
+    dart:
+      pass:
+        - files: { morphing/morph.dart: stufen/morph.dart }
+      fail:
+        - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
+  linien:
+    pass:
+      - files: { morphing/morph.js: stufen/morph.js }
+    fail:
+      - files: { morphing/morph.js: ../../static/morphing/morph.js }
+    ruby:
+      pass:
+        - files: { morphing/morph.rb: stufen/morph.rb }
+      fail:
+        - files: { morphing/morph.rb: ../../static/morphing/morph.rb }
+    python:
+      pass:
+        - files: { morphing/morph.py: stufen/morph.py }
+      fail:
+        - files: { morphing/morph.py: ../../static/morphing/morph.py }
+    dart:
+      pass:
+        - files: { morphing/morph.dart: stufen/morph.dart }
+      fail:
+        - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
+  mischen:
+    pass:
+      - files: { morphing/morph.js: stufen/morph.js }
+    fail:
+      - files: { morphing/morph.js: ../../static/morphing/morph.js }
+    ruby:
+      pass:
+        - files: { morphing/morph.rb: stufen/morph.rb }
+      fail:
+        - files: { morphing/morph.rb: ../../static/morphing/morph.rb }
+    python:
+      pass:
+        - files: { morphing/morph.py: stufen/morph.py }
+      fail:
+        - files: { morphing/morph.py: ../../static/morphing/morph.py }
+    dart:
+      pass:
+        - files: { morphing/morph.dart: stufen/morph.dart }
+      fail:
+        - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
+  polar:
+    pass:
+      - files: { morphing/morph.js: stufen/morph.js }
+    fail:
+      - files: { morphing/morph.js: ../../static/morphing/morph.js }
+    ruby:
+      pass:
+        - files: { morphing/morph.rb: stufen/morph.rb }
+      fail:
+        - files: { morphing/morph.rb: ../../static/morphing/morph.rb }
+    python:
+      pass:
+        - files: { morphing/morph.py: stufen/morph.py }
+      fail:
+        - files: { morphing/morph.py: ../../static/morphing/morph.py }
+    dart:
+      pass:
+        - files: { morphing/morph.dart: stufen/morph.dart }
+      fail:
+        - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
+  shader-linie:
+    pass:
+      - files: { morphing/morph.frag: stufen/morph.frag }
+    fail:
+      - files: { morphing/morph.frag: ../../static/morphing/morph.frag }
+  shader-morph:
+    pass:
+      - files: { morphing/morph.frag: stufen/morph.frag }
+    fail:
+      - files: { morphing/morph.frag: ../../static/morphing/morph.frag }

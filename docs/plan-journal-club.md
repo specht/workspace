@@ -276,6 +276,36 @@ maintainer downloaded it):
   point ahead that turns. The maintainer asked for one flow up close rather
   than four separate flocks, with a merge, closer framing.
 
+## Beier and Neely (1992), the fourth activity (built, 7 December 2026)
+
+»Ein Gesicht wird ein anderes« (`morphing`), in Ruby, Python, Dart and JS,
+then GLSL. Read from the paper (Princeton's copy): reverse mapping (3.1),
+equations (1) to (4), the footnote on the distance to a directed segment,
+the pseudocode for several lines, two ways to move lines (3.4), 720 × 486
+with 100 lines in about 2 minutes on an SGI 4D25, ghosts, »Don't cross the
+streams«, PDI using it for two years, the Plymouth Voyager project (nine
+pairs of stills, three animator-weeks), live action for »Black or White«.
+
+- Students write `uv`, `sourcePoint`, `distanceToLine`, `weight`,
+  `warpPoint`, `interpolateLines`, `blend` (snake_case in Ruby and Python);
+  given: vector helpers and `perpendicular([x, y]) = [-y, x]`. Extra:
+  `interpolateLinePolar`, the paper's second way.
+- Data (`bilder/data.py`): portraits 01 and 05 at 256 px and the 57 pairs
+  of `src/scripts/journal-club/morph-lines.json` scaled to them. Runners:
+  Ruby and Python at 128 px (about 7 s for a morph), Dart 256 px (0.6 s);
+  JS viewer 256 px (about 1.4 s, recomputed when the slider is released).
+- Shader: `morph.html`, an own page after the GLSL starter, loads the
+  faces as textures and the lines as `uniform vec4 linesA[57]`; it uses the
+  same header as `GlslCheck`, the shader declares its own uniforms, so the
+  compile check works unchanged.
+- Tasks from `bilder/make_tasks.py` (expected values from `stufen/morph.py`);
+  82 examples, all as expected in the image. Teaser and the fade/morph
+  comparison from `src/scripts/journal-club/morph-teaser.py`; a drawing of
+  the paper's Figure 1 (`bilder/linienpaar.py`).
+- A history box »Black or White« with the official video (VEVO) and
+  sources. No person boxes for Beier and Neely: their birth years could not
+  be verified, and the boxes are ordered by them; open for the maintainer.
+
 ## The arc of every activity
 
 The same eight parts each time; the guidance gets thinner from paper to
@@ -408,8 +438,8 @@ licence.
 
 1. The maintainer looks at »Ein Foto in 16 Farben« on the development
    site; the form of the series follows from what changes there.
-2. Perlin and Reynolds built; the maintainer looks at them.
-3. Beier–Neely (morphing, 1992) next, with the portraits.
+2. Perlin, Reynolds and Beier–Neely built; the maintainer looks at them.
+3. Hart (sphere tracing, 1996) next, optional, GLSL.
 
 ## Open
 

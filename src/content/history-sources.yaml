@@ -538,3 +538,26 @@ scribe:
         quote: "LaTeX extends TeX with the descriptive markup ideas of Scribe."
       - url: https://en.wikipedia.org/wiki/CSS
         quote: "CSS is designed to enable the separation of content and presentation, including layout, colors, and fonts."
+
+black-or-white:
+  - text: Michael Jackson, »Black or White«, 1991
+    sources:
+      - url: https://en.wikipedia.org/wiki/Black_or_White
+        quote: "premiered simultaneously in 69 countries on November 14, 1991"
+  - text: Am Ende des Videos tanzen Menschen verschiedener Herkunft und verwandeln sich, einer in den nächsten
+    sources:
+      - url: https://en.wikipedia.org/wiki/Black_or_White
+        quote: "people of different ethnicities and nationalities … dance and morph into one another"
+  - text: Die Verwandlungen machte die Firma Pacific Data Images mit dem Verfahren von Beier und Neely, nicht zwischen Fotos, sondern zwischen gefilmten Szenen
+    sources:
+      - url: https://en.wikipedia.org/wiki/Black_or_White
+        quote: "The morphing visual effects were created by Pacific Data Images."
+      - url: https://doi.org/10.1145/133994.134003
+        quote: "However, the increase in realism of metamorphosis of live action compared to still images is dramatic, and worth the effort. The sequences in the Michael Jackson video, Black or White, were done this way."
+  - text: Für jede Linie musste das in vielen Bildern beider Szenen geschehen
+    sources:
+      - url: https://doi.org/10.1145/133994.134003
+        quote: "the animator might have to draw a line down the nose in each of 10 key frames in both sequences, requiring 20 individual line segments"
+  - text: Schau dir das Ende des Videos an
+    none: eine Einladung zum Anschauen; der Link ist das offizielle Video auf dem Kanal michaeljacksonVEVO
+

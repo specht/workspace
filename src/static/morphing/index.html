@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Gesicht wird ein anderes</title>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 1.5em; background: #f4f5f7; color: #1f2937; }
+    h1 { font-size: 1.3em; margin: 0 0 0.8em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; align-items: center; margin-bottom: 1em; }
+    .controls label { display: flex; gap: 0.5em; align-items: center; }
+    .controls output { font-family: monospace; min-width: 2.6em; }
+    .faces { display: flex; flex-wrap: wrap; gap: 1em; }
+    figure { margin: 0; flex: 1 1 220px; max-width: 380px; }
+    figcaption { font-size: 0.9em; color: #4b5563; margin-top: 0.3em; }
+    canvas { display: block; width: 100%; height: auto; background: #fff; }
+    #status { font-size: 0.95em; min-height: 1.4em; }
+    #status.problem { color: #b91c1c; }
+</style>
+</head>
+<body>
+<h1>Ein Gesicht wird ein anderes</h1>
+<div class="controls">
+    <label for="t">t <input type="range" id="t" min="0" max="1" step="0.05" value="0.5"><output id="t-out">0.50</output></label>
+    <label for="mode">Bild
+        <select id="mode">
+            <option value="morph">morph</option>
+            <option value="warp">warp: nur das erste Gesicht verbiegen</option>
+            <option value="fade">fade: nur überblenden</option>
+        </select>
+    </label>
+    <label for="lines"><input type="checkbox" id="lines" checked> Linien</label>
+</div>
+<div class="faces">
+    <figure><canvas id="a" width="256" height="256"></canvas><figcaption>Erstes Gesicht</figcaption></figure>
+    <figure><canvas id="result" width="256" height="256"></canvas><figcaption id="caption">Dazwischen</figcaption></figure>
+    <figure><canvas id="b" width="256" height="256"></canvas><figcaption>Zweites Gesicht</figcaption></figure>
+</div>
+<p id="status"></p>
+<script src="morph.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

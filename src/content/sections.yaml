@@ -338,6 +338,7 @@
     - color-quantization
     - perlin-noise
     - boids
+    - morphing
 
 - key: terminal
   label: Terminal & Git

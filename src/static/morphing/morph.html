@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morph</title>
+<style>
+    html, body { margin: 0; height: 100%; background: #10141f; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    #error {
+        display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 50%;
+        overflow: auto; margin: 0; padding: 0.8em 1em; background: rgba(60, 10, 10, 0.92);
+        color: #ffd9d9; font: 15px/1.45 monospace; white-space: pre-wrap;
+    }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<pre id="error"></pre>
+<script>
+// Zeigt morph.frag im ganzen Fenster, wie die Vorschau des GLSL-Starters, dazu
+// die beiden Gesichter als Texturen faceA und faceB und die Linien aus
+// lines.json als linesA und linesB (je vec4: P.x, P.y, Q.x, Q.y). Der Shader
+// bekommt iResolution, iTime und iMouse. Nur WebGL 2 (GLSL ES 3.00).
+// morph.html?t=0.5 hält t bei 0,5 an.
+const params = new URLSearchParams(location.search);
+const frozen = params.has('t') ? Number(params.get('t')) : null;
+const canvas = document.getElementById('canvas');
+const errorBox = document.getElementById('error');
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true });
+const HEADER = `#version 300 es
+precision highp float;
+out vec4 hackschuleColor;
+uniform vec3 iResolution;
+uniform float iTime;
+uniform vec4 iMouse;
+`;
+const FOOTER = '\nvoid main() { mainImage(hackschuleColor, gl_FragCoord.xy); }\n';
+const VERTEX = '#version 300 es\nin vec2 position;\nvoid main() { gl_Position = vec4(position, 0.0, 1.0); }\n';
+
+function showError(text) {
+    errorBox.textContent = text;
+    errorBox.style.display = text ? 'block' : 'none';
+}
+
+function explain(log) {
+    const offset = HEADER.split('\n').length - 1;
+    return log.replace(/\0/g, '').replace(/ERROR: \d+:(\d+):/g, (_, line) => `Zeile ${Number(line) - offset}:`).trim();
+}
+
+function compile(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(explain(gl.getShaderInfoLog(shader)));
+    return shader;
+}
+
+function loadImage(src) {
+    return new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => reject(new Error(`${src} nicht gefunden`));
+        image.src = src;
+    });
+}
+
+function texture(unit, image) {
+    const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+
+async function start() {
+    if (!gl) { showError('Dieser Browser kann kein WebGL 2.'); return; }
+    let source, faceA, faceB, lines;
+    try {
+        const response = await fetch(`morph.frag?${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('morph.frag nicht gefunden');
+        source = await response.text();
+        lines = await (await fetch('lines.json')).json();
+        [faceA, faceB] = await Promise.all([loadImage('face-a.png'), loadImage('face-b.png')]);
+    } catch (e) { showError(`${e.message}. Öffne die Seite mit »Go Live«.`); return; }
+    let program;
+    try {
+        program = gl.createProgram();
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, HEADER + source + FOOTER));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(explain(gl.getProgramInfoLog(program)));
+    } catch (e) { showError(`Fehler in morph.frag:\n${e.message}`); return; }
+    gl.useProgram(program);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    texture(0, faceA);
+    texture(1, faceB);
+    gl.uniform1i(gl.getUniformLocation(program, 'faceA'), 0);
+    gl.uniform1i(gl.getUniformLocation(program, 'faceB'), 1);
+    gl.uniform4fv(gl.getUniformLocation(program, 'linesA'), new Float32Array(lines.a.flat(2)));
+    gl.uniform4fv(gl.getUniformLocation(program, 'linesB'), new Float32Array(lines.b.flat(2)));
+    const uResolution = gl.getUniformLocation(program, 'iResolution');
+    const uTime = gl.getUniformLocation(program, 'iTime');
+    const uMouse = gl.getUniformLocation(program, 'iMouse');
+    const begin = performance.now();
+    function frame(now) {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.uniform3f(uResolution, w, h, 1);
+        // t = 0.5 - 0.5 * cos(iTime * 0.8) im Shader; ?t= hält es an
+        gl.uniform1f(uTime, frozen !== null ? Math.acos(1 - 2 * frozen) / 0.8 : (now - begin) / 1000);
+        gl.uniform4f(uMouse, 0, 0, 0, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+}
+start();
+</script>
+</body>
+</html>

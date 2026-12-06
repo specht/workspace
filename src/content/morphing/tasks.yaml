@@ -1,0 +1,826 @@
+# Aufgaben zu »Ein Gesicht wird ein anderes« (Journal Club 4: Beier und Neely 1992).
+# Erzeugt von bilder/make_tasks.py; die Texte dort ändern, nicht hier.
+format: 1
+activity: morphing
+tasks:
+  - id: vorhersage
+    title: Nur überblenden
+    prediction: true
+    prompt: |
+      Überblendet man das Foto eines Mädchens Pixel für Pixel in das Foto einer
+      alten Frau, was sieht man auf halbem Weg?
+    check:
+      type: choice
+      options:
+        - Zwei Gesichter durchscheinend übereinander, mit doppelten Augen und Mündern
+        - Ein Gesicht, das halb so alt aussieht wie die Frau
+        - Die alte Frau, nur blasser
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Das wäre ein Morph. Beim Überblenden bleibt jedes Pixel, wo es ist; die Augen des Mädchens sitzen an anderen Stellen als die der Frau.
+
+  - id: rueckwaerts
+    title: Vorwärts oder rückwärts?
+    prompt: |
+      Lies 3.1, »Distortion of a Single Image«. Welche Art rechnen Beier und
+      Neely, und warum?
+    check:
+      type: choice
+      options:
+        - Rückwärts, für jedes Pixel des neuen Bilds die Stelle im Quellbild, damit jedes Pixel eine Farbe bekommt
+        - Vorwärts, jedes Pixel des Quellbilds an seine neue Stelle, damit kein Pixel verloren geht
+        - Rückwärts, weil es schneller ist als vorwärts
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Vorwärts bleiben im neuen Bild Löcher, Pixel, auf die nichts fällt; das Paper nennt das als Nachteil.
+
+  - id: uv
+    title: Wo liegt ein Punkt an einer Linie?
+    file: morphing/morph.js
+    prompt: |
+      Schreib in `morphing/morph.js` die Funktion `uv(x, p, q)`: die Gleichungen (1) und (2)
+      des Papers. Gib `[u, v]` zurück, u entlang der Linie von `p` nach `q`, v der
+      Abstand von ihr in Pixeln, mit Vorzeichen. `perpendicular` ist schon da.
+    hint:
+      - |
+        Zuerst `d = sub(q, p)`, der Vektor der Linie, und `sub(x, p)`, der Vektor von
+        P zum Pixel. u ist das Skalarprodukt der beiden, geteilt durch \\(|d|^2\\).
+      - |
+        Für v nimmst du statt `d` den senkrechten Vektor `perpendicular(d)` und
+        teilst nur einmal durch die Länge, `length(d)`: v ist ein Abstand in Pixeln.
+    check:
+      type: javascript
+      file: morphing/morph.js
+      cases:
+        - call: 'uv([3, 1], [0, 0], [4, 0]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[0.75, 1.0]'
+        - call: 'uv([2, -2], [0, 0], [4, 0]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[0.5, -2.0]'
+          say: 'Unterhalb der Linie ist v negativ: Wo oben und unten ist, entscheidet `perpendicular`.'
+        - call: 'uv([1, 1], [1, 1], [1, 5]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[0.0, 0.0]'
+          say: 'Genau auf P ist u = 0 und v = 0.'
+        - call: 'uv([3, 3], [0, 0], [2, 2]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[1.5, 0.0]'
+    ruby:
+      file: morphing/morph.rb
+      prompt: |
+        Schreib in `morphing/morph.rb` die Funktion `uv(x, p, q)`: die Gleichungen (1) und (2)
+        des Papers. Gib `[u, v]` zurück, u entlang der Linie von `p` nach `q`, v der
+        Abstand von ihr in Pixeln, mit Vorzeichen. `perpendicular` ist schon da.
+      hint:
+        - |
+          Zuerst `d = sub(q, p)`, der Vektor der Linie, und `sub(x, p)`, der Vektor von
+          P zum Pixel. u ist das Skalarprodukt der beiden, geteilt durch \\(|d|^2\\).
+        - |
+          Für v nimmst du statt `d` den senkrechten Vektor `perpendicular(d)` und
+          teilst nur einmal durch die Länge, `length(d)`: v ist ein Abstand in Pixeln.
+      check:
+        type: ruby
+        file: morphing/morph.rb
+        cases:
+          - call: 'uv([3, 1], [0, 0], [4, 0]).map { |x| x.round(3) }'
+            expect: '[0.75, 1.0]'
+          - call: 'uv([2, -2], [0, 0], [4, 0]).map { |x| x.round(3) }'
+            expect: '[0.5, -2.0]'
+            say: 'Unterhalb der Linie ist v negativ: Wo oben und unten ist, entscheidet `perpendicular`.'
+          - call: 'uv([1, 1], [1, 1], [1, 5]).map { |x| x.round(3) }'
+            expect: '[0.0, 0.0]'
+            say: 'Genau auf P ist u = 0 und v = 0.'
+          - call: 'uv([3, 3], [0, 0], [2, 2]).map { |x| x.round(3) }'
+            expect: '[1.5, 0.0]'
+    python:
+      file: morphing/morph.py
+      prompt: |
+        Schreib in `morphing/morph.py` die Funktion `uv(x, p, q)`: die Gleichungen (1) und (2)
+        des Papers. Gib `[u, v]` zurück, u entlang der Linie von `p` nach `q`, v der
+        Abstand von ihr in Pixeln, mit Vorzeichen. `perpendicular` ist schon da.
+      hint:
+        - |
+          Zuerst `d = sub(q, p)`, der Vektor der Linie, und `sub(x, p)`, der Vektor von
+          P zum Pixel. u ist das Skalarprodukt der beiden, geteilt durch \\(|d|^2\\).
+        - |
+          Für v nimmst du statt `d` den senkrechten Vektor `perpendicular(d)` und
+          teilst nur einmal durch die Länge, `length(d)`: v ist ein Abstand in Pixeln.
+      check:
+        type: python
+        file: morphing/morph.py
+        cases:
+          - call: '[round(x, 3) for x in uv([3, 1], [0, 0], [4, 0])]'
+            expect: '[0.75, 1.0]'
+          - call: '[round(x, 3) for x in uv([2, -2], [0, 0], [4, 0])]'
+            expect: '[0.5, -2.0]'
+            say: 'Unterhalb der Linie ist v negativ: Wo oben und unten ist, entscheidet `perpendicular`.'
+          - call: '[round(x, 3) for x in uv([1, 1], [1, 1], [1, 5])]'
+            expect: '[0.0, 0.0]'
+            say: 'Genau auf P ist u = 0 und v = 0.'
+          - call: '[round(x, 3) for x in uv([3, 3], [0, 0], [2, 2])]'
+            expect: '[1.5, 0.0]'
+    dart:
+      file: morphing/morph.dart
+      prompt: |
+        Schreib in `morphing/morph.dart` die Funktion `uv(x, p, q)`: die Gleichungen (1) und (2)
+        des Papers. Gib `[u, v]` zurück, u entlang der Linie von `p` nach `q`, v der
+        Abstand von ihr in Pixeln, mit Vorzeichen. `perpendicular` ist schon da.
+      hint:
+        - |
+          Zuerst `d = sub(q, p)`, der Vektor der Linie, und `sub(x, p)`, der Vektor von
+          P zum Pixel. u ist das Skalarprodukt der beiden, geteilt durch \\(|d|^2\\).
+        - |
+          Für v nimmst du statt `d` den senkrechten Vektor `perpendicular(d)` und
+          teilst nur einmal durch die Länge, `length(d)`: v ist ein Abstand in Pixeln.
+      check:
+        type: dart
+        file: morphing/morph.dart
+        cases:
+          - call: 'uv([3, 1], [0, 0], [4, 0]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[0.75, 1.0]'
+          - call: 'uv([2, -2], [0, 0], [4, 0]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[0.5, -2.0]'
+            say: 'Unterhalb der Linie ist v negativ: Wo oben und unten ist, entscheidet `perpendicular`.'
+          - call: 'uv([1, 1], [1, 1], [1, 5]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[0.0, 0.0]'
+            say: 'Genau auf P ist u = 0 und v = 0.'
+          - call: 'uv([3, 3], [0, 0], [2, 2]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[1.5, 0.0]'
+
+  - id: quellpunkt
+    title: Derselbe Punkt an einer anderen Linie
+    file: morphing/morph.js
+    prompt: |
+      Schreib `sourcePoint(u, v, p2, q2)`: Gleichung (3), der Punkt, der an
+      der Linie von `p2` nach `q2` dieselben u und v hat.
+    hint: |
+      Geh von `p2` aus u-mal den Vektor `q2 - p2` entlang und dann v Pixel
+      senkrecht dazu: `perpendicular(d)` hat die Länge von `d`, also teilst du ihn
+      durch `length(d)`.
+    check:
+      type: javascript
+      file: morphing/morph.js
+      cases:
+        - call: 'sourcePoint(0.75, 1, [0, 0], [0, 8]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[-1.0, 6.0]'
+        - call: 'sourcePoint(0.5, 0, [2, 2], [6, 2]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[4.0, 2.0]'
+        - call: 'sourcePoint(1, -1, [1, 1], [1, 5]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[2.0, 5.0]'
+    ruby:
+      file: morphing/morph.rb
+      prompt: |
+        Schreib `source_point(u, v, p2, q2)`: Gleichung (3), der Punkt, der an
+        der Linie von `p2` nach `q2` dieselben u und v hat.
+      hint: |
+        Geh von `p2` aus u-mal den Vektor `q2 - p2` entlang und dann v Pixel
+        senkrecht dazu: `perpendicular(d)` hat die Länge von `d`, also teilst du ihn
+        durch `length(d)`.
+      check:
+        type: ruby
+        file: morphing/morph.rb
+        cases:
+          - call: 'source_point(0.75, 1, [0, 0], [0, 8]).map { |x| x.round(3) }'
+            expect: '[-1.0, 6.0]'
+          - call: 'source_point(0.5, 0, [2, 2], [6, 2]).map { |x| x.round(3) }'
+            expect: '[4.0, 2.0]'
+          - call: 'source_point(1, -1, [1, 1], [1, 5]).map { |x| x.round(3) }'
+            expect: '[2.0, 5.0]'
+    python:
+      file: morphing/morph.py
+      prompt: |
+        Schreib `source_point(u, v, p2, q2)`: Gleichung (3), der Punkt, der an
+        der Linie von `p2` nach `q2` dieselben u und v hat.
+      hint: |
+        Geh von `p2` aus u-mal den Vektor `q2 - p2` entlang und dann v Pixel
+        senkrecht dazu: `perpendicular(d)` hat die Länge von `d`, also teilst du ihn
+        durch `length(d)`.
+      check:
+        type: python
+        file: morphing/morph.py
+        cases:
+          - call: '[round(x, 3) for x in source_point(0.75, 1, [0, 0], [0, 8])]'
+            expect: '[-1.0, 6.0]'
+          - call: '[round(x, 3) for x in source_point(0.5, 0, [2, 2], [6, 2])]'
+            expect: '[4.0, 2.0]'
+          - call: '[round(x, 3) for x in source_point(1, -1, [1, 1], [1, 5])]'
+            expect: '[2.0, 5.0]'
+    dart:
+      file: morphing/morph.dart
+      prompt: |
+        Schreib `sourcePoint(u, v, p2, q2)`: Gleichung (3), der Punkt, der an
+        der Linie von `p2` nach `q2` dieselben u und v hat.
+      hint: |
+        Geh von `p2` aus u-mal den Vektor `q2 - p2` entlang und dann v Pixel
+        senkrecht dazu: `perpendicular(d)` hat die Länge von `d`, also teilst du ihn
+        durch `length(d)`.
+      check:
+        type: dart
+        file: morphing/morph.dart
+        cases:
+          - call: 'sourcePoint(0.75, 1, [0, 0], [0, 8]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[-1.0, 6.0]'
+          - call: 'sourcePoint(0.5, 0, [2, 2], [6, 2]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[4.0, 2.0]'
+          - call: 'sourcePoint(1, -1, [1, 1], [1, 5]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[2.0, 5.0]'
+
+  - id: abstand
+    title: Der Abstand zu einer Strecke
+    file: morphing/morph.js
+    prompt: |
+      Schreib `distanceToLine(x, p, q)`: den kürzesten Abstand von `x` zur
+      Strecke von `p` nach `q`, so wie ihn die Fußnote des Papers beschreibt.
+    hint: |
+      Rechne zuerst u und v mit `uv` aus. Ist u kleiner als 0, liegt das Pixel vor
+      P, ist u größer als 1, hinter Q; sonst ist der Abstand der Betrag von v.
+    check:
+      type: javascript
+      file: morphing/morph.js
+      cases:
+        - call: 'Math.round(distanceToLine([2, -1.5], [0, 0], [4, 0]) * 1000) / 1000 + 0'
+          expect: '1.5'
+        - call: 'Math.round(distanceToLine([5, 3], [0, 0], [4, 0]) * 1000) / 1000 + 0'
+          expect: '3.162'
+          say: 'Hinter Q zählt der Abstand zu Q, nicht zur Verlängerung der Linie.'
+        - call: 'Math.round(distanceToLine([-3, 4], [0, 0], [4, 0]) * 1000) / 1000 + 0'
+          expect: '5.0'
+          say: 'Vor P zählt der Abstand zu P.'
+    ruby:
+      file: morphing/morph.rb
+      prompt: |
+        Schreib `distance_to_line(x, p, q)`: den kürzesten Abstand von `x` zur
+        Strecke von `p` nach `q`, so wie ihn die Fußnote des Papers beschreibt.
+      hint: |
+        Rechne zuerst u und v mit `uv` aus. Ist u kleiner als 0, liegt das Pixel vor
+        P, ist u größer als 1, hinter Q; sonst ist der Abstand der Betrag von v.
+      check:
+        type: ruby
+        file: morphing/morph.rb
+        cases:
+          - call: 'distance_to_line([2, -1.5], [0, 0], [4, 0]).round(3)'
+            expect: '1.5'
+          - call: 'distance_to_line([5, 3], [0, 0], [4, 0]).round(3)'
+            expect: '3.162'
+            say: 'Hinter Q zählt der Abstand zu Q, nicht zur Verlängerung der Linie.'
+          - call: 'distance_to_line([-3, 4], [0, 0], [4, 0]).round(3)'
+            expect: '5.0'
+            say: 'Vor P zählt der Abstand zu P.'
+    python:
+      file: morphing/morph.py
+      prompt: |
+        Schreib `distance_to_line(x, p, q)`: den kürzesten Abstand von `x` zur
+        Strecke von `p` nach `q`, so wie ihn die Fußnote des Papers beschreibt.
+      hint: |
+        Rechne zuerst u und v mit `uv` aus. Ist u kleiner als 0, liegt das Pixel vor
+        P, ist u größer als 1, hinter Q; sonst ist der Abstand der Betrag von v.
+      check:
+        type: python
+        file: morphing/morph.py
+        cases:
+          - call: 'round(distance_to_line([2, -1.5], [0, 0], [4, 0]), 3)'
+            expect: '1.5'
+          - call: 'round(distance_to_line([5, 3], [0, 0], [4, 0]), 3)'
+            expect: '3.162'
+            say: 'Hinter Q zählt der Abstand zu Q, nicht zur Verlängerung der Linie.'
+          - call: 'round(distance_to_line([-3, 4], [0, 0], [4, 0]), 3)'
+            expect: '5.0'
+            say: 'Vor P zählt der Abstand zu P.'
+    dart:
+      file: morphing/morph.dart
+      prompt: |
+        Schreib `distanceToLine(x, p, q)`: den kürzesten Abstand von `x` zur
+        Strecke von `p` nach `q`, so wie ihn die Fußnote des Papers beschreibt.
+      hint: |
+        Rechne zuerst u und v mit `uv` aus. Ist u kleiner als 0, liegt das Pixel vor
+        P, ist u größer als 1, hinter Q; sonst ist der Abstand der Betrag von v.
+      check:
+        type: dart
+        file: morphing/morph.dart
+        cases:
+          - call: '(distanceToLine([2, -1.5], [0, 0], [4, 0]) * 1000).round() / 1000'
+            expect: '1.5'
+          - call: '(distanceToLine([5, 3], [0, 0], [4, 0]) * 1000).round() / 1000'
+            expect: '3.162'
+            say: 'Hinter Q zählt der Abstand zu Q, nicht zur Verlängerung der Linie.'
+          - call: '(distanceToLine([-3, 4], [0, 0], [4, 0]) * 1000).round() / 1000'
+            expect: '5.0'
+            say: 'Vor P zählt der Abstand zu P.'
+
+  - id: gewicht
+    title: Das Gewicht einer Linie
+    file: morphing/morph.js
+    prompt: |
+      Schreib `weight(lineLength, dist, a, b, p)`: Gleichung (4), das Gewicht
+      einer Linie der Länge `lineLength` für ein Pixel im Abstand `dist`.
+    check:
+      type: javascript
+      file: morphing/morph.js
+      cases:
+        - call: 'Math.round(weight(16, 2, 1, 2, 0.5) * 1000) / 1000 + 0'
+          expect: '1.778'
+        - call: 'Math.round(weight(16, 0, 1, 2, 0.5) * 1000) / 1000 + 0'
+          expect: '16.0'
+        - call: 'Math.round(weight(16, 2, 1, 0, 0.5) * 1000) / 1000 + 0'
+          expect: '1.0'
+          say: 'Mit b = 0 hat jede Linie das Gewicht 1, wie weit sie auch weg ist.'
+        - call: 'Math.round(weight(9, 1, 0.5, 2, 0) * 1000) / 1000 + 0'
+          expect: '0.444'
+    ruby:
+      file: morphing/morph.rb
+      prompt: |
+        Schreib `weight(lineLength, dist, a, b, p)`: Gleichung (4), das Gewicht
+        einer Linie der Länge `lineLength` für ein Pixel im Abstand `dist`.
+      check:
+        type: ruby
+        file: morphing/morph.rb
+        cases:
+          - call: 'weight(16, 2, 1, 2, 0.5).round(3)'
+            expect: '1.778'
+          - call: 'weight(16, 0, 1, 2, 0.5).round(3)'
+            expect: '16.0'
+          - call: 'weight(16, 2, 1, 0, 0.5).round(3)'
+            expect: '1.0'
+            say: 'Mit b = 0 hat jede Linie das Gewicht 1, wie weit sie auch weg ist.'
+          - call: 'weight(9, 1, 0.5, 2, 0).round(3)'
+            expect: '0.444'
+    python:
+      file: morphing/morph.py
+      prompt: |
+        Schreib `weight(lineLength, dist, a, b, p)`: Gleichung (4), das Gewicht
+        einer Linie der Länge `lineLength` für ein Pixel im Abstand `dist`.
+      check:
+        type: python
+        file: morphing/morph.py
+        cases:
+          - call: 'round(weight(16, 2, 1, 2, 0.5), 3)'
+            expect: '1.778'
+          - call: 'round(weight(16, 0, 1, 2, 0.5), 3)'
+            expect: '16.0'
+          - call: 'round(weight(16, 2, 1, 0, 0.5), 3)'
+            expect: '1.0'
+            say: 'Mit b = 0 hat jede Linie das Gewicht 1, wie weit sie auch weg ist.'
+          - call: 'round(weight(9, 1, 0.5, 2, 0), 3)'
+            expect: '0.444'
+    dart:
+      file: morphing/morph.dart
+      prompt: |
+        Schreib `weight(lineLength, dist, a, b, p)`: Gleichung (4), das Gewicht
+        einer Linie der Länge `lineLength` für ein Pixel im Abstand `dist`.
+      check:
+        type: dart
+        file: morphing/morph.dart
+        cases:
+          - call: '(weight(16, 2, 1, 2, 0.5) * 1000).round() / 1000'
+            expect: '1.778'
+          - call: '(weight(16, 0, 1, 2, 0.5) * 1000).round() / 1000'
+            expect: '16.0'
+          - call: '(weight(16, 2, 1, 0, 0.5) * 1000).round() / 1000'
+            expect: '1.0'
+            say: 'Mit b = 0 hat jede Linie das Gewicht 1, wie weit sie auch weg ist.'
+          - call: '(weight(9, 1, 0.5, 2, 0) * 1000).round() / 1000'
+            expect: '0.444'
+
+  - id: verbiegen
+    title: Viele Linien
+    file: morphing/morph.js
+    prompt: |
+      Schreib `warpPoint(x, dst, src, a, b, p)` nach dem Pseudocode für mehrere
+      Linien: `dst` sind die Linien im Bild, das entsteht, `src` die passenden
+      Linien im Quellbild, in derselben Reihenfolge. Gib den Punkt X' zurück,
+      an dem das Quellbild für das Pixel `x` gelesen wird.
+    hint:
+      - |
+        Für jedes Linienpaar: u und v an der Linie in `dst`, daraus mit
+        `sourcePoint` der Punkt an der Linie in `src`. Die Verschiebung ist dieser
+        Punkt minus `x`.
+      - |
+        Zähl die Verschiebungen mal ihrem Gewicht zusammen und die Gewichte für
+        sich. Am Ende ist X' das Pixel `x` plus die Summe der Verschiebungen geteilt
+        durch die Summe der Gewichte.
+    check:
+      type: javascript
+      file: morphing/morph.js
+      cases:
+        - call: 'warpPoint([3, 1], [[[0, 0], [4, 0]]], [[[0, 0], [0, 8]]], 1, 2, 0.5).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[-1.0, 6.0]'
+          say: 'Mit einer Linie ist es dasselbe wie `sourcePoint` mit `uv`: eine Drehung und Streckung.'
+        - call: 'warpPoint([3, 4], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], 1, 2, 0.5).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[3.0, 4.0]'
+          say: 'Sind die Linien im Ziel und in der Quelle dieselben, bleibt jeder Punkt, wo er ist.'
+        - call: 'warpPoint([5, 5], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[2, 0], [12, 0]], [[0, 12], [10, 12]]], 1, 2, 0.5).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[6.0, 6.0]'
+        - call: 'warpPoint([5, 1], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[2, 0], [12, 0]], [[0, 12], [10, 12]]], 1, 2, 0.5).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[6.923, 1.077]'
+    ruby:
+      file: morphing/morph.rb
+      prompt: |
+        Schreib `warp_point(x, dst, src, a, b, p)` nach dem Pseudocode für mehrere
+        Linien: `dst` sind die Linien im Bild, das entsteht, `src` die passenden
+        Linien im Quellbild, in derselben Reihenfolge. Gib den Punkt X' zurück,
+        an dem das Quellbild für das Pixel `x` gelesen wird.
+      hint:
+        - |
+          Für jedes Linienpaar: u und v an der Linie in `dst`, daraus mit
+          `sourcePoint` der Punkt an der Linie in `src`. Die Verschiebung ist dieser
+          Punkt minus `x`.
+        - |
+          Zähl die Verschiebungen mal ihrem Gewicht zusammen und die Gewichte für
+          sich. Am Ende ist X' das Pixel `x` plus die Summe der Verschiebungen geteilt
+          durch die Summe der Gewichte.
+      check:
+        type: ruby
+        file: morphing/morph.rb
+        cases:
+          - call: 'warp_point([3, 1], [[[0, 0], [4, 0]]], [[[0, 0], [0, 8]]], 1, 2, 0.5).map { |x| x.round(3) }'
+            expect: '[-1.0, 6.0]'
+            say: 'Mit einer Linie ist es dasselbe wie `sourcePoint` mit `uv`: eine Drehung und Streckung.'
+          - call: 'warp_point([3, 4], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], 1, 2, 0.5).map { |x| x.round(3) }'
+            expect: '[3.0, 4.0]'
+            say: 'Sind die Linien im Ziel und in der Quelle dieselben, bleibt jeder Punkt, wo er ist.'
+          - call: 'warp_point([5, 5], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[2, 0], [12, 0]], [[0, 12], [10, 12]]], 1, 2, 0.5).map { |x| x.round(3) }'
+            expect: '[6.0, 6.0]'
+          - call: 'warp_point([5, 1], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[2, 0], [12, 0]], [[0, 12], [10, 12]]], 1, 2, 0.5).map { |x| x.round(3) }'
+            expect: '[6.923, 1.077]'
+    python:
+      file: morphing/morph.py
+      prompt: |
+        Schreib `warp_point(x, dst, src, a, b, p)` nach dem Pseudocode für mehrere
+        Linien: `dst` sind die Linien im Bild, das entsteht, `src` die passenden
+        Linien im Quellbild, in derselben Reihenfolge. Gib den Punkt X' zurück,
+        an dem das Quellbild für das Pixel `x` gelesen wird.
+      hint:
+        - |
+          Für jedes Linienpaar: u und v an der Linie in `dst`, daraus mit
+          `sourcePoint` der Punkt an der Linie in `src`. Die Verschiebung ist dieser
+          Punkt minus `x`.
+        - |
+          Zähl die Verschiebungen mal ihrem Gewicht zusammen und die Gewichte für
+          sich. Am Ende ist X' das Pixel `x` plus die Summe der Verschiebungen geteilt
+          durch die Summe der Gewichte.
+      check:
+        type: python
+        file: morphing/morph.py
+        cases:
+          - call: '[round(x, 3) for x in warp_point([3, 1], [[[0, 0], [4, 0]]], [[[0, 0], [0, 8]]], 1, 2, 0.5)]'
+            expect: '[-1.0, 6.0]'
+            say: 'Mit einer Linie ist es dasselbe wie `sourcePoint` mit `uv`: eine Drehung und Streckung.'
+          - call: '[round(x, 3) for x in warp_point([3, 4], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], 1, 2, 0.5)]'
+            expect: '[3.0, 4.0]'
+            say: 'Sind die Linien im Ziel und in der Quelle dieselben, bleibt jeder Punkt, wo er ist.'
+          - call: '[round(x, 3) for x in warp_point([5, 5], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[2, 0], [12, 0]], [[0, 12], [10, 12]]], 1, 2, 0.5)]'
+            expect: '[6.0, 6.0]'
+          - call: '[round(x, 3) for x in warp_point([5, 1], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[2, 0], [12, 0]], [[0, 12], [10, 12]]], 1, 2, 0.5)]'
+            expect: '[6.923, 1.077]'
+    dart:
+      file: morphing/morph.dart
+      prompt: |
+        Schreib `warpPoint(x, dst, src, a, b, p)` nach dem Pseudocode für mehrere
+        Linien: `dst` sind die Linien im Bild, das entsteht, `src` die passenden
+        Linien im Quellbild, in derselben Reihenfolge. Gib den Punkt X' zurück,
+        an dem das Quellbild für das Pixel `x` gelesen wird.
+      hint:
+        - |
+          Für jedes Linienpaar: u und v an der Linie in `dst`, daraus mit
+          `sourcePoint` der Punkt an der Linie in `src`. Die Verschiebung ist dieser
+          Punkt minus `x`.
+        - |
+          Zähl die Verschiebungen mal ihrem Gewicht zusammen und die Gewichte für
+          sich. Am Ende ist X' das Pixel `x` plus die Summe der Verschiebungen geteilt
+          durch die Summe der Gewichte.
+      check:
+        type: dart
+        file: morphing/morph.dart
+        cases:
+          - call: 'warpPoint([3, 1], [[[0, 0], [4, 0]]], [[[0, 0], [0, 8]]], 1, 2, 0.5).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[-1.0, 6.0]'
+            say: 'Mit einer Linie ist es dasselbe wie `sourcePoint` mit `uv`: eine Drehung und Streckung.'
+          - call: 'warpPoint([3, 4], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], 1, 2, 0.5).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[3.0, 4.0]'
+            say: 'Sind die Linien im Ziel und in der Quelle dieselben, bleibt jeder Punkt, wo er ist.'
+          - call: 'warpPoint([5, 5], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[2, 0], [12, 0]], [[0, 12], [10, 12]]], 1, 2, 0.5).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[6.0, 6.0]'
+          - call: 'warpPoint([5, 1], [[[0, 0], [10, 0]], [[0, 10], [10, 10]]], [[[2, 0], [12, 0]], [[0, 12], [10, 12]]], 1, 2, 0.5).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[6.923, 1.077]'
+
+  - id: rechnungen
+    title: Wie oft für ein Bild?
+    prompt: |
+      Lies 3.5, »Performance«. Für ein Bild der Größe 720 × 486 mit 100
+      Linienpaaren rechneten Beier und Neely für jedes Pixel jede Linie
+      durch. Wie oft war das je Bild?
+    check:
+      type: number
+      expect: 34992000
+
+  - id: linien
+    title: Die Linien dazwischen
+    file: morphing/morph.js
+    prompt: |
+      Schreib `interpolateLines(lines0, lines1, t)`: die Linien zum Zeitpunkt
+      `t`, so wie die erste Art des Papers sie bewegt: jeden Endpunkt geradlinig
+      von seiner Lage in `lines0` zu der in `lines1`.
+    check:
+      type: javascript
+      file: morphing/morph.js
+      cases:
+        - call: 'interpolateLines([[[0, 0], [4, 0]]], [[[2, 2], [2, 10]]], 0.5).map((x) => x.map((x) => x.map((x) => Math.round(x * 1000) / 1000 + 0)))'
+          expect: '[[[1.0, 1.0], [3.0, 5.0]]]'
+        - call: 'interpolateLines([[[0, 0], [4, 0]], [[1, 1], [1, 3]]], [[[2, 2], [2, 10]], [[5, 1], [5, 3]]], 0.25).map((x) => x.map((x) => x.map((x) => Math.round(x * 1000) / 1000 + 0)))'
+          expect: '[[[0.5, 0.5], [3.5, 2.5]], [[2.0, 1.0], [2.0, 3.0]]]'
+        - call: 'interpolateLines([[[0, 0], [4, 0]]], [[[2, 2], [2, 10]]], 0).map((x) => x.map((x) => x.map((x) => Math.round(x * 1000) / 1000 + 0)))'
+          expect: '[[[0.0, 0.0], [4.0, 0.0]]]'
+          say: 'Bei t = 0 sind es die Linien des ersten Bilds.'
+    ruby:
+      file: morphing/morph.rb
+      prompt: |
+        Schreib `interpolate_lines(lines0, lines1, t)`: die Linien zum Zeitpunkt
+        `t`, so wie die erste Art des Papers sie bewegt: jeden Endpunkt geradlinig
+        von seiner Lage in `lines0` zu der in `lines1`.
+      check:
+        type: ruby
+        file: morphing/morph.rb
+        cases:
+          - call: 'interpolate_lines([[[0, 0], [4, 0]]], [[[2, 2], [2, 10]]], 0.5).map { |x| x.map { |x| x.map { |x| x.round(3) } } }'
+            expect: '[[[1.0, 1.0], [3.0, 5.0]]]'
+          - call: 'interpolate_lines([[[0, 0], [4, 0]], [[1, 1], [1, 3]]], [[[2, 2], [2, 10]], [[5, 1], [5, 3]]], 0.25).map { |x| x.map { |x| x.map { |x| x.round(3) } } }'
+            expect: '[[[0.5, 0.5], [3.5, 2.5]], [[2.0, 1.0], [2.0, 3.0]]]'
+          - call: 'interpolate_lines([[[0, 0], [4, 0]]], [[[2, 2], [2, 10]]], 0).map { |x| x.map { |x| x.map { |x| x.round(3) } } }'
+            expect: '[[[0.0, 0.0], [4.0, 0.0]]]'
+            say: 'Bei t = 0 sind es die Linien des ersten Bilds.'
+    python:
+      file: morphing/morph.py
+      prompt: |
+        Schreib `interpolate_lines(lines0, lines1, t)`: die Linien zum Zeitpunkt
+        `t`, so wie die erste Art des Papers sie bewegt: jeden Endpunkt geradlinig
+        von seiner Lage in `lines0` zu der in `lines1`.
+      check:
+        type: python
+        file: morphing/morph.py
+        cases:
+          - call: '[[[round(x, 3) for x in x] for x in x] for x in interpolate_lines([[[0, 0], [4, 0]]], [[[2, 2], [2, 10]]], 0.5)]'
+            expect: '[[[1.0, 1.0], [3.0, 5.0]]]'
+          - call: '[[[round(x, 3) for x in x] for x in x] for x in interpolate_lines([[[0, 0], [4, 0]], [[1, 1], [1, 3]]], [[[2, 2], [2, 10]], [[5, 1], [5, 3]]], 0.25)]'
+            expect: '[[[0.5, 0.5], [3.5, 2.5]], [[2.0, 1.0], [2.0, 3.0]]]'
+          - call: '[[[round(x, 3) for x in x] for x in x] for x in interpolate_lines([[[0, 0], [4, 0]]], [[[2, 2], [2, 10]]], 0)]'
+            expect: '[[[0.0, 0.0], [4.0, 0.0]]]'
+            say: 'Bei t = 0 sind es die Linien des ersten Bilds.'
+    dart:
+      file: morphing/morph.dart
+      prompt: |
+        Schreib `interpolateLines(lines0, lines1, t)`: die Linien zum Zeitpunkt
+        `t`, so wie die erste Art des Papers sie bewegt: jeden Endpunkt geradlinig
+        von seiner Lage in `lines0` zu der in `lines1`.
+      check:
+        type: dart
+        file: morphing/morph.dart
+        cases:
+          - call: 'interpolateLines([[[0, 0], [4, 0]]], [[[2, 2], [2, 10]]], 0.5).map((x) => x.map((x) => x.map((x) => (x * 1000).round() / 1000).toList()).toList()).toList()'
+            expect: '[[[1.0, 1.0], [3.0, 5.0]]]'
+          - call: 'interpolateLines([[[0, 0], [4, 0]], [[1, 1], [1, 3]]], [[[2, 2], [2, 10]], [[5, 1], [5, 3]]], 0.25).map((x) => x.map((x) => x.map((x) => (x * 1000).round() / 1000).toList()).toList()).toList()'
+            expect: '[[[0.5, 0.5], [3.5, 2.5]], [[2.0, 1.0], [2.0, 3.0]]]'
+          - call: 'interpolateLines([[[0, 0], [4, 0]]], [[[2, 2], [2, 10]]], 0).map((x) => x.map((x) => x.map((x) => (x * 1000).round() / 1000).toList()).toList()).toList()'
+            expect: '[[[0.0, 0.0], [4.0, 0.0]]]'
+            say: 'Bei t = 0 sind es die Linien des ersten Bilds.'
+
+  - id: mischen
+    title: Überblenden
+    file: morphing/morph.js
+    prompt: |
+      Schreib `blend(c0, c1, t)`: die Farbe zwischen `c0` und `c1`, bei `t = 0`
+      ganz `c0`, bei `t = 1` ganz `c1`. Danach: Öffne `index.html` und schau dir »fade« an.
+    check:
+      type: javascript
+      file: morphing/morph.js
+      cases:
+        - call: 'blend([0, 100, 200], [200, 100, 0], 0.25).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[50.0, 100.0, 150.0]'
+        - call: 'blend([10, 20, 30], [50, 60, 70], 1).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[50.0, 60.0, 70.0]'
+    ruby:
+      file: morphing/morph.rb
+      prompt: |
+        Schreib `blend(c0, c1, t)`: die Farbe zwischen `c0` und `c1`, bei `t = 0`
+        ganz `c0`, bei `t = 1` ganz `c1`. Danach: Führ `ruby run.rb fade 0.5` aus und öffne `result.png`.
+      check:
+        type: ruby
+        file: morphing/morph.rb
+        cases:
+          - call: 'blend([0, 100, 200], [200, 100, 0], 0.25).map { |x| x.round(3) }'
+            expect: '[50.0, 100.0, 150.0]'
+          - call: 'blend([10, 20, 30], [50, 60, 70], 1).map { |x| x.round(3) }'
+            expect: '[50.0, 60.0, 70.0]'
+    python:
+      file: morphing/morph.py
+      prompt: |
+        Schreib `blend(c0, c1, t)`: die Farbe zwischen `c0` und `c1`, bei `t = 0`
+        ganz `c0`, bei `t = 1` ganz `c1`. Danach: Führ `python3 run.py fade 0.5` aus und öffne `result.png`.
+      check:
+        type: python
+        file: morphing/morph.py
+        cases:
+          - call: '[round(x, 3) for x in blend([0, 100, 200], [200, 100, 0], 0.25)]'
+            expect: '[50.0, 100.0, 150.0]'
+          - call: '[round(x, 3) for x in blend([10, 20, 30], [50, 60, 70], 1)]'
+            expect: '[50.0, 60.0, 70.0]'
+    dart:
+      file: morphing/morph.dart
+      prompt: |
+        Schreib `blend(c0, c1, t)`: die Farbe zwischen `c0` und `c1`, bei `t = 0`
+        ganz `c0`, bei `t = 1` ganz `c1`. Danach: Führ `dart run run.dart fade 0.5` aus und öffne `result.png`.
+      check:
+        type: dart
+        file: morphing/morph.dart
+        cases:
+          - call: 'blend([0, 100, 200], [200, 100, 0], 0.25).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[50.0, 100.0, 150.0]'
+          - call: 'blend([10, 20, 30], [50, 60, 70], 1).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[50.0, 60.0, 70.0]'
+
+  - id: verbogen
+    title: Nur verbogen
+    prompt: |
+      Mach ein Bild mit »warp« bei `t = 1`: das erste Gesicht, verbogen auf die
+      Linien des zweiten. Was siehst du?
+    check:
+      type: choice
+      options:
+        - Das Mädchen mit der Form der alten Frau, ihre Augen, ihr Mund und ihr Kinn dort, wo sie bei der Frau sind
+        - Die alte Frau
+        - Das Mädchen, unverändert
+      correct: 0
+
+  - id: gewicht-b
+    title: Wenn b null ist
+    prediction: true
+    prompt: |
+      Was passiert mit dem Morph, wenn man in Gleichung (4) b = 0 setzt?
+    check:
+      type: choice
+      options:
+        - Jede Linie zählt für jedes Pixel gleich, und alles wird ein Mittel aller Linien
+        - Nur die nächste Linie zählt
+        - Nichts ändert sich, b ist nur für lange Linien wichtig
+      correct: 0
+
+  - id: shader-linie
+    title: Eine Linie auf dem Grafikchip
+    prompt: |
+      Schreib in `morphing/morph.frag` die Funktionen `uv`, `sourcePoint` und
+      `distanceToLine` in GLSL, so wie in deinem Programm. `vec2` rechnet
+      selbst mit Vektoren: `x - p`, `dot(a, b)`, `length(d)`.
+    file: morphing/morph.frag
+    check:
+      type: files
+      path: morphing/morph.frag
+      expect:
+        format: text
+        compile: glsl
+        contains:
+          - { pattern: '\bdot\s*\(.*\bperpendicular\s*\(', say: 'In `uv` finde ich v noch nicht: das Skalarprodukt mit `perpendicular(d)`.' }
+          - { pattern: '/\s*dot\s*\(', say: 'In `uv` wird u noch nicht durch `dot(d, d)` geteilt, das Quadrat der Länge.' }
+          - { pattern: '\bperpendicular\s*\([^)]*\)\s*/\s*length\s*\(', say: 'In `sourcePoint` fehlt noch der senkrechte Vektor geteilt durch seine Länge.' }
+          - { pattern: '\babs\s*\(', say: 'In `distanceToLine` fehlt noch der Betrag von v, `abs`.' }
+    feedback:
+      - when: { problem: missing }
+        say: 'Ich finde `/workspace/morphing/morph.frag` nicht. Hast du die Dateien in `~/morphing` geholt?'
+
+  - id: shader-morph
+    title: Der Morph auf dem Grafikchip
+    prompt: |
+      Schreib in `morphing/morph.frag` die Funktion `warpPoint`: die Schleife
+      über alle 57 Linienpaare, wie in deinem Programm. Die Linien im Bild, das
+      entsteht, sind `mix(linesA[i], linesB[i], t)`, ein `vec4` mit P in `xy`
+      und Q in `zw`. Wenn es stimmt, verwandelt `morph.html` die Gesichter
+      ineinander, hin und zurück.
+    file: morphing/morph.frag
+    check:
+      type: files
+      path: morphing/morph.frag
+      expect:
+        format: text
+        compile: glsl
+        contains:
+          - { pattern: '\bfor\s*\(\s*int\b', say: 'In `warpPoint` fehlt noch die Schleife über die Linien: `for (int i = 0; i < 57; i++)`.' }
+          - { pattern: '\bmix\s*\(\s*linesA\s*\[', say: 'Die Linien zum Zeitpunkt t, `mix(linesA[i], linesB[i], t)`, finde ich noch nicht.' }
+          - { pattern: '\bpow\s*\(', say: 'Das Gewicht aus Gleichung (4) braucht `pow`.' }
+          - { pattern: '/\s*weightsum\b', say: 'Am Ende teilst du die Summe der Verschiebungen durch `weightsum`; das finde ich noch nicht.' }
+    feedback:
+      - when: { problem: missing }
+        say: 'Ich finde `/workspace/morphing/morph.frag` nicht. Hast du die Dateien in `~/morphing` geholt?'
+
+  - id: geister
+    title: Geister
+    prompt: |
+      Schau dir den Morph bei `t = 0.5` neben dem Hals an. Beier und Neely
+      schreiben, manchmal tauche ein »ghost« eines Teils des Bilds an einer
+      Stelle auf, wo er nicht hingehört. Wo siehst du einen, woher kommt er,
+      und wie würdest du ihn loswerden?
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Ich sehe einen Geist", "Er kommt daher, dass", "Loswerden könnte ich ihn,"]
+    examples:
+      - |
+        Ich sehe einen Geist links neben dem Hals, einen blassen Rest vom
+        Pferdeschwanz des Mädchens. Er kommt daher, dass die alte Frau dort
+        keine Haare hat, nur Hintergrund, und beim Überblenden bleibt die
+        Hälfte davon übrig. Loswerden könnte ich ihn, indem ich mit einer Linie
+        den Pferdeschwanz hinter den Hals ziehe.
+      - |
+        Ich sehe einen Geist am Kragen: zwei Säume übereinander. Er kommt daher,
+        dass dort keine Linie liegt und die Linien weiter weg den Kragen nicht
+        genau an dieselbe Stelle bringen. Loswerden könnte ich ihn, wenn ich
+        eine Linie auf den Saum lege.
+
+  - id: steckbrief
+    title: Steckbrief
+    prompt: |
+      Fass das Paper in vier Sätzen zusammen: das Problem, die Idee, das
+      Ergebnis und eine Grenze, die du beim Nachbauen gefunden hast.
+    check:
+      type: reflection
+      min_words: 40
+    sentence_starters: ["Das Problem war, dass", "Die Idee von Beier und Neely ist,", "Dabei kommt heraus, dass", "Eine Grenze ist,"]
+    examples:
+      - |
+        Das Problem war, dass Überblenden zwei Gesichter nur übereinanderlegt.
+        Die Idee von Beier und Neely ist, Linien auf Augen, Nase und Mund in
+        beiden Bildern zu legen und jedes Bild so zu verbiegen, dass die
+        Linien aufeinanderliegen, bevor man überblendet. Dabei kommt heraus,
+        dass in der Mitte ein Gesicht entsteht, das keines der beiden ist.
+        Eine Grenze ist, dass Teile, die nur ein Bild hat, wie Geister
+        durchscheinen.
+      - |
+        Das Problem war, ein Gesicht glaubhaft in ein anderes zu verwandeln.
+        Die Idee von Beier und Neely ist, dass jede Linie ihre Umgebung
+        mitzieht, je näher, desto stärker. Dabei kommt heraus, dass nur die
+        gezogenen Linien genau sitzen und alles dazwischen sich weich anpasst.
+        Eine Grenze ist, dass jede Linie für jedes Pixel gerechnet wird, und
+        das dauert.
+
+  - id: polar
+    title: Mitte, Richtung, Länge
+    extra: true
+    file: morphing/morph.js
+    prompt: |
+      Die zweite Art des Papers, Linien zu bewegen: Mitte, Richtung und Länge
+      jede für sich mischen. Schreib `interpolateLinePolar(line0, line1, t)` für eine
+      Linie: Die Mitte geht geradlinig, der Winkel (mit `atan2`) und die Länge
+      gleichmäßig. Ersetz im Runner kurz `interpolateLines` durch eine Schleife
+      damit und vergleich die Bilder bei `t = 0.5`.
+    check:
+      type: javascript
+      file: morphing/morph.js
+      cases:
+        - call: 'interpolateLinePolar([[-1, 0], [1, 0]], [[0, -1], [0, 1]], 0.5).map((x) => x.map((x) => Math.round(x * 1000) / 1000 + 0))'
+          expect: '[[-0.707, -0.707], [0.707, 0.707]]'
+        - call: 'interpolateLinePolar([[0, 0], [4, 0]], [[0, 0], [8, 0]], 0.5).map((x) => x.map((x) => Math.round(x * 1000) / 1000 + 0))'
+          expect: '[[0.0, 0.0], [6.0, 0.0]]'
+    ruby:
+      file: morphing/morph.rb
+      prompt: |
+        Die zweite Art des Papers, Linien zu bewegen: Mitte, Richtung und Länge
+        jede für sich mischen. Schreib `interpolate_line_polar(line0, line1, t)` für eine
+        Linie: Die Mitte geht geradlinig, der Winkel (mit `atan2`) und die Länge
+        gleichmäßig. Ersetz im Runner kurz `interpolate_lines` durch eine Schleife
+        damit und vergleich die Bilder bei `t = 0.5`.
+      check:
+        type: ruby
+        file: morphing/morph.rb
+        cases:
+          - call: 'interpolate_line_polar([[-1, 0], [1, 0]], [[0, -1], [0, 1]], 0.5).map { |x| x.map { |x| x.round(3) } }'
+            expect: '[[-0.707, -0.707], [0.707, 0.707]]'
+          - call: 'interpolate_line_polar([[0, 0], [4, 0]], [[0, 0], [8, 0]], 0.5).map { |x| x.map { |x| x.round(3) } }'
+            expect: '[[0.0, 0.0], [6.0, 0.0]]'
+    python:
+      file: morphing/morph.py
+      prompt: |
+        Die zweite Art des Papers, Linien zu bewegen: Mitte, Richtung und Länge
+        jede für sich mischen. Schreib `interpolate_line_polar(line0, line1, t)` für eine
+        Linie: Die Mitte geht geradlinig, der Winkel (mit `atan2`) und die Länge
+        gleichmäßig. Ersetz im Runner kurz `interpolate_lines` durch eine Schleife
+        damit und vergleich die Bilder bei `t = 0.5`.
+      check:
+        type: python
+        file: morphing/morph.py
+        cases:
+          - call: '[[round(x, 3) for x in x] for x in interpolate_line_polar([[-1, 0], [1, 0]], [[0, -1], [0, 1]], 0.5)]'
+            expect: '[[-0.707, -0.707], [0.707, 0.707]]'
+          - call: '[[round(x, 3) for x in x] for x in interpolate_line_polar([[0, 0], [4, 0]], [[0, 0], [8, 0]], 0.5)]'
+            expect: '[[0.0, 0.0], [6.0, 0.0]]'
+    dart:
+      file: morphing/morph.dart
+      prompt: |
+        Die zweite Art des Papers, Linien zu bewegen: Mitte, Richtung und Länge
+        jede für sich mischen. Schreib `interpolateLinePolar(line0, line1, t)` für eine
+        Linie: Die Mitte geht geradlinig, der Winkel (mit `atan2`) und die Länge
+        gleichmäßig. Ersetz im Runner kurz `interpolateLines` durch eine Schleife
+        damit und vergleich die Bilder bei `t = 0.5`.
+      check:
+        type: dart
+        file: morphing/morph.dart
+        cases:
+          - call: 'interpolateLinePolar([[-1, 0], [1, 0]], [[0, -1], [0, 1]], 0.5).map((x) => x.map((x) => (x * 1000).round() / 1000).toList()).toList()'
+            expect: '[[-0.707, -0.707], [0.707, 0.707]]'
+          - call: 'interpolateLinePolar([[0, 0], [4, 0]], [[0, 0], [8, 0]], 0.5).map((x) => x.map((x) => (x * 1000).round() / 1000).toList()).toList()'
+            expect: '[[0.0, 0.0], [6.0, 0.0]]'
