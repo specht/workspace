@@ -1198,8 +1198,8 @@ tasks:
     sentence_starters: ["Das Problem war, dass", "Heckberts Idee ist,", "Dabei kommt heraus, dass", "Eine Grenze ist,"]
     examples:
       - |
-        Das Problem war, dass Frame Buffer 1982 nur 256 Farben zugleich
-        zeigen konnten. Heckberts Idee ist, die Palette nach dem Foto zu
+        Das Problem war, dass viele Frame Buffer 1982 nur 8 Bit je Pixel
+        speicherten, also 256 Farben zugleich. Heckberts Idee ist, die Palette nach dem Foto zu
         wählen, so dass jede Farbe ungefähr gleich viele Pixel vertritt.
         Dabei kommt heraus, dass Fotos mit 256 oder weniger Farben fast wie
         das Original aussehen. Eine Grenze ist, dass ein langsamer

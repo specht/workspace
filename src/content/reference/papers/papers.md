@@ -20,7 +20,7 @@ Ein Paper ist ein wissenschaftlicher Aufsatz: Darin beschreiben Forschende ein n
 
 In der Informatik erscheinen die meisten wichtigen Paper auf **Konferenzen**: Einmal im Jahr treffen sich die Forschenden eines Gebiets, stellen ihre Arbeiten in Vorträgen vor, und alle angenommenen Paper erscheinen gesammelt in einem Band, den **Proceedings**. Andere Paper erscheinen in **Zeitschriften** (englisch *Journal*), die mehrmals im Jahr herauskommen.
 
-Für Computergrafik ist die wichtigste Konferenz die **SIGGRAPH**, die Konferenz der Fachgruppe für Computergrafik der ACM (Association for Computing Machinery), seit 1974. Ihre Paper erschienen bis 2001 in der Zeitschrift *Computer Graphics*, seit 2002 in *ACM Transactions on Graphics*. Darum steht unter einem Paper von 1992 »Computer Graphics, 26, 2, July 1992«: Band 26, Heft 2, Juli 1992.
+Für Computergrafik ist die wichtigste Konferenz die **SIGGRAPH**, die Konferenz der Fachgruppe für Computergrafik der ACM (Association for Computing Machinery), seit 1974. Ihre Paper erschienen bis 1992 als ein Heft der Zeitschrift *Computer Graphics*, von 1993 bis 2001 in einem eigenen Band und seit 2002 in der Zeitschrift *ACM Transactions on Graphics*. Darum steht unter einem Paper von 1992 »Computer Graphics, 26, 2, July 1992«: Band 26, Heft 2, Juli 1992.
 
 ### Peer Review
 
@@ -52,7 +52,7 @@ Fast alle Paper haben dieselben Teile, oft unter genau diesen englischen Übersc
 </table>
 </div>
 
-Die **Bilder** (englisch *Figures*) tragen in der Computergrafik oft mehr als der Text: Jedes hat eine Unterschrift, die sagt, was man sieht. Ältere Paper sind mit der Schreibmaschine oder frühen Satzprogrammen gesetzt, zweispaltig und eng; neuere setzen fast alle mit [LaTeX](/reference/latex).
+Die **Bilder** (englisch *Figures*) tragen in der Computergrafik oft mehr als der Text: Jedes hat eine Unterschrift, die sagt, was man sieht. Ältere Paper sind mit der Schreibmaschine oder frühen Satzprogrammen gesetzt, zweispaltig und eng; die meisten neueren in Mathematik und Informatik sind mit [LaTeX](/reference/latex) gesetzt.
 
 ## In drei Durchgängen lesen
 

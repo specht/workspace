@@ -28,7 +28,7 @@ Das erste Paper des Journal Clubs: Lernende lesen Paul Heckberts »Color Image Q
 
 - **Dithering mit drei Gewichten:** Heckberts Pseudocode auf Seite 303 verteilt den Fehler zu 3/8 nach rechts, zu 3/8 nach unten und zu 1/4 schräg nach unten, und er nennt es Floyd-Steinberg. Die vier Gewichte, die heute in Lehrbüchern stehen (7/16, 3/16, 5/16, 1/16), stehen nicht im Paper; die Aufgabe »Die Gewichte aus dem Lehrbuch« lässt beide vergleichen. Ein guter Anlass für die Frage, wem man glaubt: dem Paper, dem Lehrbuch oder dem eigenen Versuch.
 - **Welche Box als nächste:** Das Paper sagt nur, der Schritt werde »recursively applied until K boxes are generated«. Die Aufgabe legt sich fest (die Box mit den meisten Farben), damit die Prüfung ein Ergebnis kennt; die Reflexion danach fragt nach anderen Regeln. Die Prüfung von <code>medianCut</code> benutzt nur Beispiele, bei denen jede vernünftige Regel dasselbe ergibt.
-- **Phase 1:** Heckbert rundet jede Zahl vorher auf 5 Bit, auch für den Median Cut. Die Seite tut das nur für den Popularity Algorithm, wo es nötig ist: Ohne Runden käme in einem Foto fast jede Farbe nur einmal vor.
+- **Phase 1:** Heckbert rundet jede Zahl vorher auf 5 Bit, um Speicher zu sparen, auch für den Median Cut. Die Seite tut das nur für den Popularity Algorithm, wo es nötig ist: Ohne Runden käme in einem Foto fast jede Farbe nur einmal vor.
 - **Die Grenze bei 0 und 255:** steht nicht im Paper. Heckbert ahnt das Problem (die Farben müssten innerhalb der Palette mischbar sein); mit 4 Farben zeigen die Schlieren es deutlich. Die Prüfung von »Dithering« nimmt eine Lösung mit und ohne Grenze an, »Die Schlieren« nur die mit.
 
 #### Die Bilder

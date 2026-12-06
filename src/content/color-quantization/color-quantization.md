@@ -20,7 +20,7 @@ reference: [papers, farbraeume, workspace]
 # Ein Foto in 16 Farben
 
 <p class='abstract'>
-1982 konnten die meisten Bildschirme nur 256 Farben zugleich zeigen, ein Foto hat Zehntausende. Welche nimmt man? Ein Student fand eine Antwort, und dieselbe Frage stellt sich bis heute bei jedem GIF. Du liest sein Paper im Original und baust nach, was darin steht: den Abstand zweier Farben, die häufigsten Farben, den Median Cut und das Dithering, bis eine Straße voller Leuchtschilder und ein Polarlicht mit 16 Farben fast wie das Foto aussehen.
+1982 speicherten viele Bildspeicher für jedes Pixel nur 8 Bit: 256 Farben zugleich, und ein Foto hat Zehntausende. Welche nimmt man? Ein Student fand eine Antwort, und dieselbe Frage stellt sich bis heute bei jedem GIF. Du liest sein Paper im Original und baust nach, was darin steht: den Abstand zweier Farben, die häufigsten Farben, den Median Cut und das Dithering, bis eine Straße voller Leuchtschilder und ein Polarlicht mit 16 Farben fast wie das Foto aussehen.
 </p>
 
 <img class='full' src='teaser.webp' alt='Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen.'>
@@ -34,12 +34,14 @@ Schilder rot, gelb und weiß, und du kannst ihre Schrift lesen. Wie wählt man
 diese 16 Farben aus Zehntausenden, und wie werden aus 16 Farben die vielen
 Töne der Nacht?
 
-Diese Frage war 1982 keine Spielerei. Ein **Frame Buffer**, der Bildspeicher der Grafikkarte,
-speicherte für jedes Pixel eine Nummer von 0 bis 255, und eine
-Tabelle mit 256 Farben, die **Palette** (bei Heckbert *colormap*), sagte, welche
-Farbe zu welcher Nummer gehört. Mehr Speicher war teuer. Wer ein Foto zeigen
-wollte, musste also 256 Farben auswählen, und jedes Pixel bekam die Nummer
-einer davon. Dasselbe tut heute jedes GIF, und jedes Bild im Stil alter
+Diese Frage war 1982 keine Spielerei. Der Monitor selbst konnte jede Farbe
+zeigen, er bekam ein analoges Signal. Knapp war der Speicher, aus dem das Bild
+kam: der **Frame Buffer**. Viele speicherten für jedes Pixel nur eine Nummer
+mit 8 Bit, von 0 bis 255, und eine Tabelle, die **Palette** (bei Heckbert
+*colormap*), sagte, welche Farbe zu welcher Nummer gehört. Für 24 Bit je
+Pixel, eine ganze Farbe, hätte es dreimal so viel Speicher gebraucht, und der
+war teuer. Wer ein Foto zeigen wollte, musste also 256 Farben auswählen, und
+jedes Pixel bekam die Nummer einer davon. Dasselbe tut heute jedes GIF, und jedes Bild im Stil alter
 Spiele mit wenigen Farben.
 
 Bevor du liest, wie es geht: Was meinst du?
@@ -256,10 +258,13 @@ es in seinem dritten Bild.
 
 ### Die häufigsten Farben
 
-Heckberts erster Versuch ist der einfachste: die Farben zählen und die
-häufigsten nehmen, den **Popularity Algorithm**. Damit Farben, die sich kaum unterscheiden, zusammen gezählt
-werden, rundet er vorher jede der drei Zahlen ab: In Phase 1 nimmt er von
-jeder nur 5 der 8 Bit. Lies dazu »Phase 1« und »The Popularity Algorithm«.
+Das erste Verfahren im Paper ist das einfachste: die Farben zählen und die
+häufigsten nehmen. Dieser **Popularity Algorithm** stammt nicht von Heckbert;
+er nennt die Erfinder: Tom Boyle und Andy Lippman am MIT und Ephraim Cohen am
+New York Institute of Technology, unabhängig voneinander 1978. Damit die Tabelle
+der Farben nicht zu groß wird, nimmt Heckbert in Phase 1 von jeder der drei
+Zahlen nur 5 der 8 Bit. Nebenbei werden so Farben, die sich kaum
+unterscheiden, zusammen gezählt. Lies dazu »Phase 1« und »The Popularity Algorithm«.
 
 _task(grob)
 
@@ -269,8 +274,9 @@ _task(was-fehlt)
 
 <!-- after: was-fehlt -->
 Genau das schreibt Heckbert: Der Popularity Algorithm arbeite bei vielen
-Bildern gut, versage aber bei Bildern mit vielen verschiedenen Farben, weil
-er Farben in dünn besetzten Gegenden des Farbraums übergeht. Hier ist die
+Bildern gut, versage aber bei Bildern mit vielen verschiedenen Farben und
+wenn man wenige Farben verlangt, weniger als etwa 50; er übergehe oft Farben
+in dünn besetzten Gegenden des Farbraums. Hier ist die
 Nacht die dicht besetzte Gegend: Sie bekommt viele fast gleiche dunkle Töne,
 und die Schilder gehen leer aus.
 <!-- /after -->
@@ -373,8 +379,9 @@ Dithering.
 Heckbert schlägt selbst vor, was man verbessern könnte: einen Abstand, der
 sich nach dem Auge richtet statt nach den drei Zahlen, etwa in einem
 Farbraum wie Lab, in dem gleiche Abstände gleich verschieden aussehen. Und er beschreibt
-schon im Paper, wie man eine fertige Palette verbessert: jede Farbe zum
-Mittelwert der Pixel machen, die ihr am nächsten liegen, und das so lange
+im Paper ein Verfahren, das eine fertige Palette verbessert, von Stuart Lloyd
+(1957), erweitert von Robert Gray, John Kieffer und Yoseph Linde: jede Farbe
+zum Mittelwert der Pixel machen, die ihr am nächsten liegen, und das so lange
 wiederholen, bis sich nichts mehr ändert. Dasselbe Verfahren heißt heute
 *k-means* und ist eines der ersten, das man in Kursen über maschinelles
 Lernen kennenlernt.
