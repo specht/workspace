@@ -138,10 +138,38 @@ European, white beard), a woman of about 30 (West African), a boy of about
 16 (South Asian), a woman of about 80 (Mediterranean, bun), a man of about
 25 (Latin American, stubble), a woman of about 45 (Middle Eastern), a man
 of about 40 (East African, shaved head), a girl of about 12 (Northern
-European, freckles), a man of about 55 (Southeast Asian). Six were done on
-6 December 2026 (`portrait-01.png` to `portrait-06.png`, not yet in the
-repository); eyes at 40 to 43 % of the height, chins at 72 to 74 %. They
-also serve the teasers of Heckbert and image quilting.
+European, freckles), a man of about 55 (Southeast Asian). All ten done on
+6 December 2026, in `src/static/journal-club/portraits/portrait-01.jpg` to
+`-10.jpg` (JPEG, quality 92, in the order of the list); eyes at 39 to 43 %
+of the height, chins at 70 to 74 %. They also serve the teasers of
+Heckbert and image quilting.
+
+### The morph teaser (decided with the maintainer, 6 December 2026)
+
+- **The portraits are not changed before the morph**; the lines do the
+  matching. Pre-aligned photos would let a plain cross-fade nearly work,
+  and the point of the paper would be lost. Only the layout of the card
+  crops and scales each panel, so that the eyes and the bottom of the
+  collar sit at the same height in all three.
+- **A pair with a big difference**, as in the video: the girl of 15
+  (01) and the woman of 80 (05). Two bald, bearded men morphed cleanly but
+  were not impressive.
+- **Lines along every contour of either picture**: the outline of the
+  hair with the bun (its partners on the girl’s head, so that her hair
+  grows into a half bun instead of the bun fading in), the hairline, the
+  upper and lower lids, the collar and the seam below its rib, the back of
+  the collar above the shoulders. 57 pairs, measured on close-ups and
+  partly from the colours (skin against shirt).
+- **What lines cannot do:** the girl’s ponytail has nothing in the other
+  picture to be bent into; lines can only narrow it and tuck it behind the
+  neck, half of it stays visible halfway. A limit for »Wo das Paper
+  schweigt«, with the choice of the pair and the care at strong edges.
+- `src/scripts/journal-club/morph-teaser.py` makes the card, with
+  `--compare` the halfway picture only cross-faded beside bent and
+  cross-faded (two pairs of eyes, two mouths against one face: for the
+  page, after »Vor dem Lesen«), with `--lines` the lines on both portraits;
+  the pairs, each with a name, in `morph-lines.json` beside it. The
+  constants are a = 4, b = 2, p = 0.5.
 
 ## Technical
 
