@@ -1,0 +1,185 @@
+# Plan: Journal Club, a series of papers to read and build
+
+Students read a classic paper of computer graphics in the original and
+build what it presents, guided step by step at first, less from paper to
+paper. The idea came from Beier and Neely's paper on morphing (SIGGRAPH
+1992), which the maintainer found after a video on the morphs in »Black or
+White«: something students can relate to, historical, and a glimpse of
+scientific publishing. Discussed with the maintainer on 6 December 2026.
+
+## State (6 December 2026)
+
+Planned, nothing built. A demo page with all eight papers, each with a
+small live implementation (Claude artifact, private to the maintainer),
+shows what students would build; its code is a starting point for the
+teasers and widgets. Portraits for the morphing paper are being generated
+(»Portraits« below).
+
+## Decided (the maintainer, 6 December 2026)
+
+- **A section of its own, »Journal Club«, at the end of the catalog**
+  (after »Software entwerfen«): it leans towards university more than
+  school. The description may say so: this is how people work there.
+- **Chronological order.** It fits the difficulty well, and it tells a
+  story: each paper needs more computing power than the one before, and
+  ideas build on each other (the minimal cut of image quilting before the
+  seams of seam carving).
+- **Start easy, but every paper exciting**, each with a teaser picture.
+- **No activity »own choice« at the end.** A Journal Club session in class
+  (a paper chosen, rebuilt, presented with a live demo, discussed) is an
+  idea for the teacher note of the last paper.
+- **Photos, not drawings, for morphing**: generated portraits (below).
+
+## The papers
+
+All are free to read. ACM has been fully open access since 1 January 2026
+(its backfile up to 2000 was opened earlier); `dl.acm.org` answers 403 to
+`curl`, so the maintainer checks the links in a browser.
+
+| # | Year | Paper | Free copy | New reading skill | Teaser |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1982 | Paul Heckbert, »Color Image Quantization for Frame Buffer Display«, Computer Graphics 16(3), SIGGRAPH ’82 | ACM, [10.1145/965145.801294](https://doi.org/10.1145/965145.801294) | Anatomy of a paper, the three passes | A photo in 16 colours with its palette as a strip, dithered beside undithered |
+| 2 | 1985 | Ken Perlin, »An Image Synthesizer«, Computer Graphics 19(3), SIGGRAPH ’85 | ACM, [10.1145/325165.325247](https://doi.org/10.1145/325165.325247) | Finding the part you need: the paper is about a whole language for pictures | A landscape from a noise heightmap, clouds and marble as insets |
+| 3 | 1987 | Craig W. Reynolds, »Flocks, Herds, and Schools: A Distributed Behavioral Model«, Computer Graphics 21(4), SIGGRAPH ’87 | ACM, [10.1145/37402.37406](https://doi.org/10.1145/37402.37406); the author’s [HTML with figures](https://www.red3d.com/cwr/papers/1987/boids.html) | An algorithm from prose: the three rules are text, not pseudocode | A real starling murmuration (free licence) beside a frame of the simulation with trails |
+| 4 | 1992 | Thaddeus Beier, Shawn Neely, »Feature-Based Image Metamorphosis«, Computer Graphics 26(2), SIGGRAPH ’92 | ACM, [10.1145/133994.134003](https://doi.org/10.1145/133994.134003) | From formula to code: notation, parameters, the paper’s pseudocode | A strip of the portraits morphing into each other |
+| 5 | 1996 | John C. Hart, »Sphere Tracing: A Geometric Method for the Antialiased Ray Tracing of Implicit Surfaces«, The Visual Computer 12(10) | Springer is not free; the author’s manuscript of July 1994, uploaded by him to [ResearchGate](https://www.researchgate.net/publication/2792108) | Reading notation; a preprint is not the published version | A scene with soft shadows and shapes melting into each other |
+| 6 | 2001 | Alexei A. Efros, William T. Freeman, »Image Quilting for Texture Synthesis and Transfer«, SIGGRAPH 2001 | ACM, [10.1145/383259.383296](https://doi.org/10.1145/383259.383296); the author’s [PDF](https://people.eecs.berkeley.edu/~efros/research/quilting/quilting.pdf) | Reproducing a figure (the portrait in rice, texture transfer) | A portrait made of pebbles or beans |
+| 7 | 2003 | Patrick Pérez, Michel Gangnet, Andrew Blake, »Poisson Image Editing«, ACM Transactions on Graphics 22(3), SIGGRAPH 2003 | ACM, [10.1145/882262.882269](https://doi.org/10.1145/882262.882269) | Hard maths with tips: gradients, a system of equations, iteration | Pasted directly with a visible frame beside seamless |
+| 8 | 2007 | Shai Avidan, Ariel Shamir, »Seam Carving for Content-Aware Image Resizing«, ACM Transactions on Graphics 26(3), SIGGRAPH 2007 | ACM, [10.1145/1276377.1276390](https://doi.org/10.1145/1276377.1276390) | Reading on their own, little guidance | A wide photo and its narrowed version, the seams in red between them |
+
+- **Heckbert instead of Floyd and Steinberg.** Floyd and Steinberg’s
+  »An Adaptive Algorithm for Spatial Greyscale« (Proceedings of the SID
+  17(2), 1976) was the first choice, but no free copy exists. Heckbert’s
+  paper recommends their dithering and describes it (page 302, »The
+  dithering technique we recommend is due to Floyd and Steinberg«), so
+  students build it anyway, after median cut (a palette of K colours from
+  a photo), the nearest colour of the palette, and the redrawn picture.
+  Heckbert first described median cut in his bachelor’s thesis (1980), as
+  the paper says itself: a paper that grew from a student’s work.
+- **Hart is the only optional paper**: it needs the GLSL activity
+  (`requires:`), so a course without shaders skips it without a gap.
+- **Later candidates:** Turner Whitted, »An Improved Illumination Model
+  for Shaded Display« (1980), the original of recursive ray tracing, as a
+  reading companion to `raytracing`.
+
+## The arc of every activity
+
+The same eight parts each time; the guidance gets thinner from paper to
+paper.
+
+1. **Der Fund:** the result first (a video, a picture), then the question
+   how it is done.
+2. **Vor dem Lesen:** a prediction: how would you solve it?
+3. **Erster Durchgang** (about ten minutes): abstract, figures,
+   conclusion. Which problem, which idea, which result?
+4. **Zweiter Durchgang:** the method, with tasks; what gives an answer
+   away comes after the task.
+5. **Nachbauen:** »Jetzt bist du dran«, small functions first, tips in
+   steps, checks of behaviour.
+6. **Wo das Paper schweigt:** decisions the paper leaves open (the border
+   of the picture, the parameters); students decide and give reasons.
+7. **Was danach kam:** who built on it, where it runs today (GIF,
+   Photoshop, OpenCV, Shadertoy), how often it is cited.
+8. **Steckbrief:** problem, idea, result, limitation in four sentences.
+
+Discussion questions for the session in class (the paper’s limits; would
+it be accepted today?) go into the teacher note.
+
+Every activity has person boxes for the authors and the paper as a box
+with its venue; the paper is read in English, with a short glossary.
+
+## The Handbuch page »Ein Paper lesen«
+
+Every activity links to it: the parts of a paper; the three passes after
+S. Keshav, »How to Read a Paper« (ACM SIGCOMM Computer Communication
+Review 37(3), 2007, [10.1145/1273445.1273458](https://doi.org/10.1145/1273445.1273458);
+two pages, read alongside the first paper); conferences and journals,
+peer review, what SIGGRAPH is; finding papers (ACM Digital Library, arXiv,
+Google Scholar and »Zitiert von«); citing; reading English technical
+texts.
+
+## Portraits
+
+Generated with ChatGPT, so that no personality rights stand in the way of
+morphing anyone into anyone; the page says they are generated. Students’
+own photos only in their own Workspace and only of people who agree,
+never in examples or checks; the teacher note says so. The checks test
+the mapping on small test pictures, not on photos.
+
+The prompt (one picture per message, all in one chat):
+
+```text
+Photorealistic studio portrait for an image morphing exercise. Square image, 1024 × 1024 pixels.
+
+Framing, identical for a whole series:
+- Strictly frontal view, head straight, looking directly into the camera, not tilted or turned.
+- Head and top of the shoulders. The face fills about 40 % of the image width.
+- The pupils lie on a horizontal line at 42 % of the image height from the top, centred horizontally.
+- The chin ends at about 72 % of the image height.
+
+Expression: neutral, mouth closed, a faint relaxed smile at most.
+Light: soft, even studio light from the front, no hard shadows, no rim light.
+Background: plain mid-grey (#8a8d91), no gradient, no texture.
+Clothing: a plain round-neck top in one solid colour.
+No glasses, no hat, no jewellery, no make-up effects. Hair must not cover the eyes, eyebrows or the outline of the face.
+No text, no watermark, no frame. Not a real or famous person.
+
+Person: [DESCRIPTION]
+```
+
+Every further message: »Same series: exactly the same framing, eye
+height, face size, light, grey background and expression as the previous
+portrait. Only the person changes. Person: …«
+
+Ten people: a girl of about 15 (East Asian), a man of about 70 (Northern
+European, white beard), a woman of about 30 (West African), a boy of about
+16 (South Asian), a woman of about 80 (Mediterranean, bun), a man of about
+25 (Latin American, stubble), a woman of about 45 (Middle Eastern), a man
+of about 40 (East African, shaved head), a girl of about 12 (Northern
+European, freckles), a man of about 55 (Southeast Asian). Six were done on
+6 December 2026 (`portrait-01.png` to `portrait-06.png`, not yet in the
+repository); eyes at 40 to 43 % of the height, chins at 72 to 74 %. They
+also serve the teasers of Heckbert and image quilting.
+
+## Technical
+
+- **JavaScript with a canvas** (proposed; the maintainer agreed to plan
+  with it): a small page in the student’s Workspace, like the WebGL
+  activity; pictures at once, animated boids, and the way into GLSL for
+  Beier–Neely’s last step and for Hart. The cards check JavaScript
+  functions. Ruby has no comfortable picture library; Python with numpy
+  and Pillow would do for the picture papers but leaves boids still and
+  the shader out.
+- **Cards and series row:** a `series:` in `sections.yaml` shows one card
+  (the first member’s) and a row of all members over each page. The
+  series wants all eight cards with their teasers *and* the row: a change
+  in the code, not yet looked at.
+- **Teasers from our own implementations**, rendered at full size by the
+  code of the page, never pictures from the papers; 16:9 like every card.
+  Still needed besides the portraits: a wide photo with clear subjects
+  for seam carving (people on a beach or in a schoolyard, lots of sky;
+  generated or the maintainer’s), and a murmuration photo with a free
+  licence (Wikimedia Commons) for Reynolds.
+- Every activity: `curriculum:` (docs/lehrplan.md), `topics:`, a teacher
+  note, `task-examples.yaml`; the /lehrplan graph is laid out again when
+  the section enters the catalog.
+
+## Steps
+
+1. The Handbuch page »Ein Paper lesen«.
+2. Heckbert as the first activity, on this branch, for the maintainer to
+   see the form on the development site.
+3. Perlin as the second; only then the section into the catalog (a
+   section with one card looks unfinished; until then the pages are
+   reachable by their address only).
+4. The rest in order; Beier–Neely once the portraits are complete.
+
+## Open
+
+- The German titles of the activities and the section (»Journal Club«
+  is the working name and the term used at universities).
+- Whether Heckbert’s median cut is light enough for the first paper, or
+  whether the first activity builds only the nearest colour and the
+  dithering and leaves median cut for »Üben und knobeln«.
+- How much of each paper is quoted on the page (short quotes with the
+  source are allowed; the paper itself is linked, not hosted).

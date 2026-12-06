@@ -71,6 +71,10 @@ address from `credentials.rb` and the code `123456`.
 - [docs/plan-barrierefreiheit.md](docs/plan-barrierefreiheit.md): an activity planned, not built: a
   website full of barriers that students use as others do, then fix chapter by chapter (alt texts,
   labels, buttons, contrast as a function of their own, structure, focus), with the new checks it needs
+- [docs/plan-journal-club.md](docs/plan-journal-club.md): the section »Journal Club«, planned, not built:
+  eight classic graphics papers (Heckbert 1982 to seam carving 2007) read in the original and built in
+  JavaScript, guidance thinning from paper to paper; access to each paper, the arc of an activity, the
+  generated portraits for morphing, the decisions
 - [docs/plan-telefonspiel.md](docs/plan-telefonspiel.md): the Telefonspiel, a game behind a real phone
   number: the old Hackschule's version and why it was flaky, the decisions (Asterisk with any SIP trunk,
   several languages, one number for many games and calls), the protocol, the steps
