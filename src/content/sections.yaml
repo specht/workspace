@@ -336,6 +336,7 @@
     selbstständiger. So arbeitet man an der Universität.
   entries:
     - color-quantization
+    - perlin-noise
 
 - key: terminal
   label: Terminal & Git
