@@ -78,10 +78,11 @@ _task(phasen)
 
 _task(bits)
 
-Heckberts vier Phasen sind auch die Kapitel dieser Seite. Du baust sie aber
-nicht in der Reihenfolge der Nummern, sondern so, dass du nach jedem Schritt
-etwas siehst: zuerst Phase 3 und 4 mit einer festen Palette, dann Phase 1 und
-2, die die Palette aus dem Foto wählen.
+Du baust Heckberts vier Phasen nicht in seiner Reihenfolge, sondern so, dass
+du nach jedem Schritt ein Bild siehst: zuerst die nächste Farbe und das neu
+gezeichnete Bild (seine Phasen 3 und 4), mit einer festen Palette aus acht
+Farben; dann eine Palette aus dem Foto (Phasen 1 und 2); zuletzt das
+Dithering, mit dem Heckbert Phase 4 verbessert.
 
 ## Einrichten
 
@@ -224,7 +225,7 @@ Die beiden Fotos stammen von Wikimedia Commons: eine Straße im Viertel
 Kabukichō in Tokio (Basile Morin, 2019, CC BY-SA 4.0) und ein Polarlicht über
 dem Strand von Norderney (Stephan Sprinz, 2024, CC BY 4.0).
 
-## Phase 3 und 4: die nächste Farbe
+## Die nächste Farbe
 
 ### Der Abstand zweier Farben
 
@@ -254,7 +255,7 @@ Menschen versinken im Schwarz, und das Polarlicht wird zu wenigen grellen
 Flächen. Heckbert nennt das »uniform quantization« und zeigt
 es in seinem dritten Bild.
 
-## Phase 1 und 2: eine Palette aus dem Foto
+## Eine Palette aus dem Foto
 
 ### Die häufigsten Farben
 
@@ -330,7 +331,7 @@ zur nächsten Farbe. Mehr Farben machen die Streifen schmaler, aber sie
 verschwinden nicht.
 <!-- /after -->
 
-## Phase 4 mit Dithering
+## Dithering
 
 Die Streifen im Polarlicht entstehen, weil jedes Pixel für sich die nächste
 Farbe nimmt. Heckbert empfiehlt dagegen ein Verfahren von
