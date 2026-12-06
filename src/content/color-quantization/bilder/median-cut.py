@@ -26,6 +26,10 @@ from PIL import Image  # noqa: E402
 
 OUT = os.path.dirname(HERE)
 TEXT, NOTE, LINE = '#1f2937', '#6b7280', '#d1d5db'
+# a halo around every point, the same in both modes (render-svg.rb keeps
+# them): white, with a thin grey rim, so that dark points show on the dark
+# page and light points on the white one
+HALO, RIM = '#fdfdfd', '#9aa3ae'
 W, H = 300, 330
 X0, Y0, S = 44, 14, 236      # the plot: from (X0, Y0) to (X0 + S, Y0 + S)
 
@@ -66,7 +70,13 @@ def drawing(rounds):
     el.append(f'<text x="{X0 - 14}" y="{Y0 + S / 2}" text-anchor="middle" font-size="14" fill="{NOTE}" transform="rotate(-90 {X0 - 14} {Y0 + S / 2})">Grün →</text>')
     for c in points:
         x, y = px(c)
-        el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="rgb({c[0]},{c[1]},{c[2]})" stroke="{TEXT}" stroke-width="0.5" stroke-opacity="0.45"/>')
+        el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.9" fill="{RIM}"/>')
+    for c in points:
+        x, y = px(c)
+        el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.3" fill="{HALO}"/>')
+    for c in points:
+        x, y = px(c)
+        el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.4" fill="rgb({c[0]},{c[1]},{c[2]})"/>')
     for b in boxes:
         x1, y1 = px((min(p[0] for p in b), max(p[1] for p in b), 0))
         x2, y2 = px((max(p[0] for p in b), min(p[1] for p in b), 0))
@@ -74,7 +84,8 @@ def drawing(rounds):
     for b in boxes:
         a = average(b)
         x, y = px(a)
-        el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="rgb({a[0]},{a[1]},{a[2]})" stroke="{TEXT}" stroke-width="2"/>')
+        el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="11.5" fill="{HALO}" stroke="{TEXT}" stroke-width="1.6"/>')
+        el.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="rgb({a[0]},{a[1]},{a[2]})"/>')
     label = {0: '1 Box', 1: '2 Boxen', 2: '4 Boxen'}[rounds]
     el.append(f'<text x="{W / 2}" y="{H - 8}" text-anchor="middle" font-size="15" font-weight="600" fill="{TEXT}">{label}</text>')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
