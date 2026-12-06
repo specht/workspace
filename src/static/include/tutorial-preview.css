@@ -393,6 +393,15 @@
     font-size: 0.85rem;
 }
 
+/* A drawing is transparent; enlarged on the dark backdrop it gets the
+   page's ground (tutorial-preview.js, is-drawing), white or dark with the theme */
+.tutorial-preview-lightbox img.is-drawing {
+    box-sizing: border-box;
+    padding: 0.75rem;
+    border-radius: 6px;
+    background: var(--bs-body-bg);
+}
+
 /* One finger swipes to the next picture (tutorial-preview.js), two zoom */
 .tutorial-preview-lightbox.is-gallery.has-steps {
     touch-action: pinch-zoom;

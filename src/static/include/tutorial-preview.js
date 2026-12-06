@@ -374,6 +374,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // invert-dark: black on white turns into the page colours in the
         // dark theme, large as small
         if (source.classList.contains('invert-dark')) image.classList.add('invert-dark');
+        // a drawing (SVG) is transparent: on the dark backdrop it gets the
+        // page's ground, so that its lines and labels read as on the page
+        if (source.classList.contains('drawing')) image.classList.add('is-drawing');
         image.addEventListener('load', () => fit(image));
 
         const close = source.classList.contains('inspect');
