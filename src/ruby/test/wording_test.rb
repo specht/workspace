@@ -135,6 +135,12 @@ class WordingTest < Minitest::Test
         assert_empty hits(/Kammeffekt|Kamm-Effekt/)
     end
 
+    # a box of colours (median cut) or a bounding box is a Box, as German
+    # developers say; »Schachtelung« (nesting) is another word
+    def test_box_not_schachtel
+        assert_empty hits(/\bSchachteln?\b/)
+    end
+
     # the server opens links to other sites in a new tab (ExternalLinks)
     # The paragraph right after <div class='hint …'> is HTML: Markdown in it
     # stays as it is, and backticks show up on the page. Code there is <code>.
