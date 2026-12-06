@@ -29,6 +29,8 @@ teasers and widgets. Portraits for the morphing paper are being generated
   (a paper chosen, rebuilt, presented with a live demo, discussed) is an
   idea for the teacher note of the last paper.
 - **Photos, not drawings, for morphing**: generated portraits (below).
+- **The first activity builds median cut**, not only the nearest colour
+  and the dithering: the whole of Heckbert’s algorithm, guided closely.
 
 ## The papers
 
@@ -178,8 +180,5 @@ also serve the teasers of Heckbert and image quilting.
 
 - The German titles of the activities and the section (»Journal Club«
   is the working name and the term used at universities).
-- Whether Heckbert’s median cut is light enough for the first paper, or
-  whether the first activity builds only the nearest colour and the
-  dithering and leaves median cut for »Üben und knobeln«.
 - How much of each paper is quoted on the page (short quotes with the
   source are allowed; the paper itself is linked, not hosted).
