@@ -1,0 +1,75 @@
+# Beispiele für die Prüfungen in tasks.yaml (docs/aufgaben.md, »Beispiele
+# für die Prüfungen«): Die fertige Datei (stufen/quantize.js) muss jede
+# Prüfung bestehen, die Datei vom Anfang (src/static/color-quantization)
+# muss an jeder scheitern.
+format: 1
+activity: color-quantization
+examples:
+  abstand:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  naechste:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  neu-zeichnen:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  grob:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  popularitaet:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  laengste-seite:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  teilen:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  mittelwert:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  median-cut:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  dither:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+      - files: { colors/quantize.js: stufen/quantize-unclamped.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  klemmen:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+      - files: { colors/quantize.js: stufen/quantize-unclamped.js }
+        say: das dritte Pixel weiß
+  lehrbuch:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }
+  verbessern:
+    pass:
+      - files: { colors/quantize.js: stufen/quantize.js }
+    fail:
+      - files: { colors/quantize.js: ../../static/color-quantization/quantize.js }

@@ -9,13 +9,70 @@ scientific publishing. Discussed with the maintainer on 6 December 2026.
 
 ## State (6 December 2026)
 
-The Handbuch page »Ein Paper lesen« is built (`reference/papers`, in its
-own section before »Personen«), with three drawings of the passes
-(`bilder/durchgaenge.py`); no activity yet. A demo page with all eight papers, each with a
-small live implementation (Claude artifact, private to the maintainer),
-shows what students would build; its code is a starting point for the
-teasers and widgets. Portraits for the morphing paper are being generated
-(»Portraits« below).
+Built on the branch `journal-club`:
+
+- the Handbuch page »Ein Paper lesen« (`reference/papers`, in its own
+  section before »Personen«), with three drawings of the passes
+  (`bilder/durchgaenge.py`);
+- the first activity, »Ein Foto in 16 Farben« (`color-quantization`,
+  Heckbert 1982), and the section »Journal Club« with it in the catalog,
+  after »Software entwerfen«. The section entered the catalog with one card
+  because an activity outside the catalog is not served at all (404), so
+  the maintainer could not look at it otherwise; whether it goes into
+  `main` with one card or two is the maintainer's decision.
+
+A demo page with all eight papers, each with a small live implementation
+(Claude artifact, private to the maintainer), shows what students would
+build; its code is a starting point for the teasers and widgets.
+
+### »Ein Foto in 16 Farben« (color-quantization)
+
+- The starter (`src/static/color-quantization`, fetched with `wget`): a
+  viewer page that is not changed (`index.html`, `viewer.js`: the original
+  beside the result, a choice of palette, the number of colours, dithering,
+  the palette as a strip and the time), `quantize.js` with ten empty
+  functions, and `photo.png`, the ten portraits side by side, 800 × 400
+  (`bilder/photo.py`). Its grey background takes most of the picture and
+  the tops in ten colours little: where the Popularity Algorithm fails.
+- The functions follow the paper's phases: `distance` (Heckbert's squared
+  distance), `nearest`, `redraw` (phases 3 and 4 with eight fixed colours
+  first, so that something shows at once), `coarse` and `popularity`
+  (phases 1 and 2), `longestSide`, `split`, `average`, `medianCut`, then
+  `dither`. Extras: `ditherClassic` (the four weights of the textbooks) and
+  `improve` (one step of the fixed point algorithm in the paper, k-means).
+  `stufen/quantize.js` is the finished file, `stufen/quantize-unclamped.js`
+  the stage before »Die Schlieren«; `task-examples.yaml` runs every check
+  against both and the starter (44 examples, all as expected in the
+  Workspace image; the Ruby container's node 20 skips JavaScript checks).
+- **Heckbert's dithering is not the textbook Floyd–Steinberg:** his
+  pseudocode (p. 303) passes the error 3/8 right, 3/8 down, 1/4 diagonally;
+  the four weights 7/16, 3/16, 5/16, 1/16 are not in the paper. Students
+  build his; the extra compares.
+- **Where the paper is silent**, decided for the checks and asked in the
+  reflections: which box is split next (the one with the most colours;
+  `medianCut` is checked only on data where every sensible rule agrees),
+  ties (the first colour of the palette), odd numbers (the lower half one
+  colour fewer), the border of the image (lost).
+- **The streaks:** without a limit, the error grows where the palette
+  cannot mix a colour (no blue for the tops) and runs through the picture,
+  worst with 4 colours. Heckbert names the problem as open (p. 303). The
+  task »Die Schlieren« asks for every value to stay between 0 and 255;
+  `dither` accepts both versions, »Die Schlieren« only the clamped one (a
+  row of pure red with black and white: unclamped, the third pixel turns
+  white).
+- What the photo shows: median cut keeps the faces at 16 colours but loses
+  the tops too (every colour stands for the same number of pixels); they
+  come back mostly at 128, all at 256.
+- The teaser (`bilder/teaser.py`, numpy, following `stufen/quantize.js`
+  rule for rule): portrait 09 close around the face, the left half as it
+  is, the right in 16 colours, dithered, the palette below. Close, because
+  the grey background would otherwise take half the palette.
+- The median cut drawing (`bilder/median-cut.py`): 600 colours of the photo
+  in red and blue, in 1, 2 and 4 boxes; the points keep their colours,
+  written as `rgb(…)`, which `render-svg.rb` leaves alone.
+- Terms: Box, not »Schachtel« (the maintainer, 6 December 2026: »use
+  english terms where appropriate«), Frame Buffer, Popularity Algorithm;
+  in the checklist and `wording_test.rb`.
 
 ## Decided (the maintainer, 6 December 2026)
 
@@ -59,7 +116,8 @@ All are free to read. ACM has been fully open access since 1 January 2026
   students build it anyway, after median cut (a palette of K colours from
   a photo), the nearest colour of the palette, and the redrawn picture.
   Heckbert first described median cut in his bachelor’s thesis (1980), as
-  the paper says itself: a paper that grew from a student’s work.
+  the paper says itself: a paper that grew from a student’s work. His
+  dithering is not quite theirs (see »Ein Foto in 16 Farben« above).
 - **Hart is the only optional paper**: it needs the GLSL activity
   (`requires:`), so a course without shaders skips it without a gap.
 - **Later candidates:** Turner Whitted, »An Improved Illumination Model
@@ -198,12 +256,10 @@ Heckbert and image quilting.
 
 ## Steps
 
-1. Heckbert as the first activity, on this branch, for the maintainer to
-   see the form on the development site.
-2. Perlin as the second; only then the section into the catalog (a
-   section with one card looks unfinished; until then the pages are
-   reachable by their address only).
-3. The rest in order; Beier–Neely once the portraits are complete.
+1. The maintainer looks at »Ein Foto in 16 Farben« on the development
+   site; the form of the series follows from what changes there.
+2. Perlin as the second activity.
+3. The rest in order.
 
 ## Open
 

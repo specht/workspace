@@ -1,0 +1,281 @@
+<div class='meta'>
+image: teaser.webp
+image_alt: "Ein Mädchen mit roten Haaren und Sommersprossen, Nahaufnahme des Gesichts. Die linke Hälfte ist das Foto, die rechte dasselbe Gesicht aus 16 Farben, die als feine Punkte nebeneinander stehen; unten rechts die 16 Farben als kleine Quadrate, Grau-, Braun- und Hauttöne."
+kind: projekt
+language: JavaScript
+duration: 4 Doppelstunden
+curriculum: "Oberstufe: Vertiefung Computergrafik (Farbpaletten, Median Cut, Dithering), Algorithmen und Datenstrukturen (Sortieren, Teilen am Median)"
+topics: [digitale-bilder, bildalgorithmen, darstellung]
+requires: [kata-lists]
+reference: [papers, farbraeume, workspace]
+</div>
+
+<div
+    class="autotoc-secondary-trigger"
+    data-title="Auf dieser Seite"
+    data-levels="h2,h3">
+</div>
+
+# Ein Foto in 16 Farben
+
+<p class='abstract'>
+1982 konnten die meisten Bildschirme nur 256 Farben zugleich zeigen, ein Foto hat Zehntausende. Welche nimmt man? Ein Student fand eine Antwort, und dieselbe Frage stellt sich bis heute bei jedem GIF. Du liest sein Paper im Original und baust nach, was darin steht: den Abstand zweier Farben, die häufigsten Farben, den Median Cut und das Dithering, bis zehn Gesichter mit 16 Farben fast wie das Foto aussehen.
+</p>
+
+<img class='full' src='teaser.webp' alt='Ein Mädchen mit roten Haaren und Sommersprossen, Nahaufnahme des Gesichts. Die linke Hälfte ist das Foto, die rechte dasselbe Gesicht aus 16 Farben, die als feine Punkte nebeneinander stehen; unten rechts die 16 Farben als kleine Quadrate.'>
+
+## Der Fund
+
+Die rechte Hälfte des Gesichts oben hat genau 16 Farben, die Quadrate unten
+rechts. Trotzdem siehst du die Sommersprossen, die Augenbrauen, den Schatten
+unter der Nase. Wie wählt man diese 16 Farben aus Zehntausenden, und wie
+werden aus 16 Farben die vielen Töne der Haut?
+
+Diese Frage war 1982 keine Spielerei. Ein **Frame Buffer**, der Bildspeicher der Grafikkarte,
+speicherte für jedes Pixel eine Nummer von 0 bis 255, und eine
+Tabelle mit 256 Farben, die **Palette** (bei Heckbert *colormap*), sagte, welche
+Farbe zu welcher Nummer gehört. Mehr Speicher war teuer. Wer ein Foto zeigen
+wollte, musste also 256 Farben auswählen, und jedes Pixel bekam die Nummer
+einer davon. Dasselbe tut heute jedes GIF, und jedes Bild im Stil alter
+Spiele mit wenigen Farben.
+
+Bevor du liest, wie es geht: Was meinst du?
+
+_task(vorhersage)
+
+<!-- after: vorhersage -->
+Die dritte Antwort ist die Idee des Papers, das du gleich liest. Gleichmäßig
+verteilte Farben verschwenden viele Plätze der Palette an Farben, die im Foto
+gar nicht vorkommen. Die häufigsten Farben klingen gut, aber in einem Foto
+mit viel Hintergrund sind das lauter fast gleiche Grautöne. Ob das stimmt,
+probierst du selbst aus.
+<!-- /after -->
+
+## Das Paper
+
+<div class='book'>
+<i class='bi bi-file-earmark-text'></i>
+<p><strong>Color Image Quantization for Frame Buffer Display</strong>, Paul Heckbert, Computer Graphics 16(3), SIGGRAPH ’82, 1982. Wie man aus den Farben eines Fotos eine Palette von 256 oder weniger Farben wählt, wie man jedes Pixel auf die nächste davon abbildet und wie Dithering die Stufen glättet: <a href='https://doi.org/10.1145/965145.801294'>frei bei der ACM</a>.</p>
+</div>
+
+Paul Heckbert schrieb das Paper am Computer Graphics Lab des New York
+Institute of Technology. Den Kern, den **Median Cut**, hatte er schon zwei
+Jahre vorher erfunden, als Student am Massachusetts Institute of Technology
+(MIT): Das Paper zitiert dafür seine Abschlussarbeit von 1980, und im Dank am
+Ende schreibt er, das meiste habe er als *undergraduate* am MIT gemacht.
+
+Öffne das Paper und lies es zuerst so, wie die Seite
+[Ein Paper lesen](/reference/papers#der-erste-durchgang-ueberfliegen) es für
+den ersten Durchgang vorschlägt: Titel, Abstract, Introduction, die
+Überschriften, die Bilder, den Schluss.
+
+_task(phasen)
+
+_task(bits)
+
+Heckberts vier Phasen sind auch die Kapitel dieser Seite. Du baust sie aber
+nicht in der Reihenfolge der Nummern, sondern so, dass du nach jedem Schritt
+etwas siehst: zuerst Phase 3 und 4 mit einer festen Palette, dann Phase 1 und
+2, die die Palette aus dem Foto wählen.
+
+## Einrichten
+
+Leg im Terminal einen Ordner an und hol das Foto, eine Seite, die es anzeigt,
+und die Datei, in die du schreibst:
+
+```bash_copy
+mkdir -p ~/colors
+cd ~/colors
+wget ${web_root}/color-quantization/index.html ${web_root}/color-quantization/viewer.js \
+     ${web_root}/color-quantization/quantize.js ${web_root}/color-quantization/photo.png
+```
+
+Das Foto zeigt zehn Gesichter. Die Menschen darauf gibt es nicht: Die Bilder
+hat ein Programm erzeugt. In `quantize.js` stehen zehn leere Funktionen;
+`index.html` ruft sie auf und zeigt neben dem Foto, was sie daraus machen.
+Eine Farbe ist dabei ein Array aus drei Zahlen von 0 bis 255, Rot, Grün und
+Blau, und ein Bild eine Liste von Farben, Zeile für Zeile:
+
+```javascript
+const orange = [255, 128, 0];
+const bild = [[255, 128, 0], [0, 0, 0], [20, 20, 20], [255, 255, 255]];   // zwei Zeilen mit je zwei Pixeln
+```
+
+_include(workspace#live-server)
+
+Öffne `index.html` so in der Vorschau. Die Seite meldet noch, dass
+`redraw` nichts zurückgibt; das ändert sich gleich.
+
+## Phase 3 und 4: die nächste Farbe
+
+### Der Abstand zweier Farben
+
+Wenn ein Pixel eine Farbe bekommen soll, die nicht in der Palette steht,
+nimmt man die, die ihr am nächsten liegt. Dafür braucht man einen Abstand
+zweier Farben. Heckbert definiert ihn unter »Measuring Quantization Error«.
+Lies den Abschnitt und schreib ihn als Funktion.
+
+_task(abstand)
+
+_task(wurzel)
+
+### Die nächste Farbe und das ganze Bild
+
+Mit dem Abstand findest du zu jeder Farbe die nächste aus der Palette. Heckbert
+nennt das in Phase 3 eine Abbildung von jeder Farbe auf ihren Vertreter, \\(p(x)\\),
+und in Phase 4 zeichnet er damit das Bild neu.
+
+_task(naechste)
+
+_task(neu-zeichnen)
+
+Die feste Palette aus acht Farben, die Ecken des Farbwürfels (Schwarz, Weiß,
+Rot, Grün, Blau, Gelb, Magenta, Cyan), zeigt, warum man die Palette nach dem
+Foto wählen muss: Fast alle Gesichter werden Gelb oder Rot, und das Grau des
+Hintergrunds wird Weiß. Heckbert nennt das »uniform quantization« und zeigt
+es in seinem dritten Bild.
+
+## Phase 1 und 2: eine Palette aus dem Foto
+
+### Die häufigsten Farben
+
+Heckberts erster Versuch ist der einfachste: die Farben zählen und die
+häufigsten nehmen, den **Popularity Algorithm**. Damit Farben, die sich kaum unterscheiden, zusammen gezählt
+werden, rundet er vorher jede der drei Zahlen ab: In Phase 1 nimmt er von
+jeder nur 5 der 8 Bit. Lies dazu »Phase 1« und »The Popularity Algorithm«.
+
+_task(grob)
+
+_task(popularitaet)
+
+_task(was-fehlt)
+
+<!-- after: was-fehlt -->
+Genau das schreibt Heckbert: Der Popularity Algorithm arbeite bei vielen
+Bildern gut, versage aber bei Bildern mit vielen verschiedenen Farben, weil
+er Farben in dünn besetzten Gegenden des Farbraums übergeht. Hier ist der
+Hintergrund die dicht besetzte Gegend: Er bekommt mehrere fast gleiche
+Grautöne, und die T-Shirts gehen leer aus.
+<!-- /after -->
+
+### Median Cut
+
+Heckberts zweiter Algorithmus denkt sich die Farben als Punkte in einem
+Würfel: Rot, Grün und Blau sind die drei Richtungen. Er packt alle Punkte in
+eine Box und teilt sie immer wieder in zwei, so dass in beiden Hälften
+gleich viele Punkte liegen. Jede Box bekommt am Ende eine Farbe der
+Palette: den Mittelwert ihrer Punkte. So vertritt jede Farbe ungefähr gleich
+viele Pixel des Fotos. Lies »The Median Cut Algorithm«.
+
+_task(richtung)
+
+<div class='gallery columns-3'>
+<figure>
+<img class='drawing' src='median-cut-1.svg' alt='600 Farben aus dem Foto als farbige Punkte, Rot nach rechts, Blau nach oben. Sie bilden einen schrägen Streifen von Schwarz unten links über Braun zu hellen Hauttönen oben rechts, darüber eine Wolke grauer Punkte, abseits ein paar dunkelblaue. Eine Box umfasst alle; ihr Mittelwert ist ein mittleres Braun.'>
+<figcaption>Alle Farben in einer Box: Ihr Mittelwert wäre die einzige Farbe.</figcaption>
+</figure>
+<figure>
+<img class='drawing' src='median-cut-2.svg' alt='Dieselben Punkte, jetzt in zwei Boxen: eine links unten mit den dunklen Farben, eine rechts oben mit den hellen, getrennt in der Richtung Rot. Jede hat ihren Mittelwert, ein dunkles und ein helles Braun.'>
+<figcaption>In Rot liegen die Punkte am weitesten auseinander: Dort teilt der erste Schnitt, am Median.</figcaption>
+</figure>
+<figure>
+<img class='drawing' src='median-cut-3.svg' alt='Dieselben Punkte in vier Boxen mit vier Mittelwerten: fast Schwarz, ein Grau, ein mittleres Braun und ein heller Hautton. Die dunkelblauen Punkte liegen in der großen Box mit den dunklen Farben.'>
+<figcaption>Jede Hälfte wird wieder geteilt. Die wenigen blauen Punkte gehen in einer großen Box auf.</figcaption>
+</figure>
+</div>
+
+Die Zeichnung zeigt nur zwei der drei Zahlen, Rot und Blau, damit sich die
+Boxen nicht überdecken; dein Programm teilt in allen drei. Du baust den
+Median Cut in vier Funktionen: die Richtung, das Teilen, die Farbe einer
+Box und das Ganze.
+
+_task(laengste-seite)
+
+_task(teilen)
+
+_task(mittelwert)
+
+_task(median-cut)
+
+_task(warum-hemden)
+
+<!-- after: warum-hemden -->
+Erst bei 128 Farben bekommen die meisten T-Shirts ihre Farbe zurück, bei 256
+alle. Median Cut ist gerecht zu den Pixeln, nicht zu den Farben: Eine kleine
+bunte Fläche bekommt nur dann eine eigene Farbe, wenn sie genug Pixel hat,
+um eine Box zu füllen.
+<!-- /after -->
+
+## Phase 4 mit Dithering
+
+Mit 16 Farben sieht man auf Wangen und Stirn Stufen: Flächen einer Farbe,
+dann ein Sprung zur nächsten. Heckbert empfiehlt dagegen ein Verfahren von
+Robert Floyd und Louis Steinberg (1975): Der Fehler, den jedes Pixel macht,
+weil seine Farbe nicht genau in der Palette steht, wird auf die Nachbarn
+verteilt, die noch kommen. Ist ein Pixel zu dunkel geraten, werden die
+nächsten etwas heller, und aus der Nähe betrachtet mischt das Auge die
+Punkte zur richtigen Farbe. Das heißt **Dithering**.
+
+Heckbert zeigt den Ablauf auf Seite 303 als Pseudocode. Lies ihn genau: Wohin
+geht welcher Teil des Fehlers?
+
+_task(dither)
+
+Schalte auf der Seite »Dithering« ein, bei 16 Farben mit Median Cut. Die
+Stufen auf der Haut verschwinden, und an ihrer Stelle stehen feine Punkte.
+
+## Wo das Paper schweigt
+
+Ein Paper beschreibt ein Verfahren nie ganz. Beim Nachbauen musstest du
+mehrmals selbst entscheiden: was bei zwei gleich nahen Farben passiert, wie
+die Hälften bei einer ungeraden Zahl verteilt werden, was über den Rand des
+Bildes fällt. Zwei Stellen sind wichtiger.
+
+### Welche Box als nächste?
+
+_task(welche-schachtel)
+
+### Die Schlieren
+
+Heckbert ahnt selbst, wo Dithering an seine Grenze kommt: Es funktioniere nur,
+wenn sich jede Farbe des Fotos aus Farben der Palette mischen lässt, und wie
+man das sicherstellt, verdiene weitere Forschung. Mit 4 Farben siehst du, was
+sonst passiert.
+
+_task(klemmen)
+
+## Was danach kam
+
+Fünf Jahre nach dem Paper, 1987, brachte der Onlinedienst CompuServe das
+Bildformat **GIF** heraus: höchstens 256 Farben je Bild, mit einer eigenen
+Palette für jedes. Wer ein Foto als GIF speichert, braucht seitdem genau das,
+was Heckbert beschreibt: eine Palette aus dem Foto und, wenn sie nicht reicht,
+Dithering.
+
+Heckbert schlägt selbst vor, was man verbessern könnte: einen Abstand, der
+sich nach dem Auge richtet statt nach den drei Zahlen, etwa in einem
+Farbraum wie Lab, in dem gleiche Abstände gleich verschieden aussehen. Und er beschreibt
+schon im Paper, wie man eine fertige Palette verbessert: jede Farbe zum
+Mittelwert der Pixel machen, die ihr am nächsten liegen, und das so lange
+wiederholen, bis sich nichts mehr ändert. Dasselbe Verfahren heißt heute
+*k-means* und ist eines der ersten, das man in Kursen über maschinelles
+Lernen kennenlernt.
+
+_task(steckbrief)
+
+## Üben und knobeln
+
+_task(lehrbuch)
+
+_task(verbessern)
+
+## Wie geht es weiter?
+
+Du hast ein Paper von der ersten Zeile bis zum letzten Pseudocode gelesen
+und nachgebaut. Wenn du wissen willst, warum das Auge Grün so viel heller
+sieht als Blau und wie ein Abstand aussieht, der sich nach dem Auge richtet,
+steht das auf der Handbuch-Seite [Farbräume](/reference/farbraeume#cielab):
+Probier dein `distance` doch einmal in Lab statt in RGB. Und wenn dir
+das Dithering gefallen hat: Mit einer Palette von vier Grüntönen und
+Heckberts Gewichten sehen deine Gesichter aus wie Fotos einer alten
+Spielkonsole mit Kamera.

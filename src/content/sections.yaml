@@ -321,6 +321,22 @@
     - textadventure
     - class-quiz
 
+# Journal Club (docs/plan-journal-club.md): berühmte Paper der
+# Computergrafik im Original lesen und nachbauen, in der Reihenfolge ihres
+# Erscheinens, von Paper zu Paper mit weniger Anleitung; eher Universität
+# als Schule, darum am Ende der Themen.
+
+- key: journal-club
+  label: Journal Club
+  short: Lies berühmte Paper der Computergrafik im Original und bau nach, was darin steht.
+  icon: /images/books.png
+  description: |
+    Lies berühmte Paper der Computergrafik im Original und bau nach, was
+    darin steht: zuerst Schritt für Schritt angeleitet, von Paper zu Paper
+    selbstständiger. So arbeitet man an der Universität.
+  entries:
+    - color-quantization
+
 - key: terminal
   label: Terminal & Git
   short: Arbeite mit Dateien, Programmen und Git im Terminal.

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Foto in 16 Farben</title>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 1.5em; background: #f4f5f7; color: #1f2937; }
+    h1 { font-size: 1.3em; margin: 0 0 0.8em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; align-items: center; margin-bottom: 1em; }
+    .controls label { display: flex; gap: 0.5em; align-items: center; }
+    .pictures { display: flex; flex-wrap: wrap; gap: 1em; }
+    figure { margin: 0; }
+    figcaption { font-size: 0.9em; color: #4b5563; margin-top: 0.3em; }
+    canvas { display: block; max-width: 100%; image-rendering: pixelated; background: #fff; }
+    #palette { display: flex; flex-wrap: wrap; gap: 2px; margin: 1em 0 0.4em; max-width: 800px; }
+    #palette span { width: 22px; height: 22px; border: 1px solid #0002; }
+    #status { font-size: 0.95em; min-height: 1.4em; }
+    #status.problem { color: #b91c1c; }
+</style>
+</head>
+<body>
+<h1>Ein Foto in 16 Farben</h1>
+
+<div class="controls">
+    <label for="method">Palette
+        <select id="method">
+            <option value="fixed">acht feste Farben</option>
+            <option value="popularity">Popularity Algorithm: die häufigsten Farben</option>
+            <option value="medianCut">Median Cut</option>
+        </select>
+    </label>
+    <label for="k">Farben <input type="range" id="k" min="1" max="8" value="4"> <output id="k-out">16</output></label>
+    <label for="dither"><input type="checkbox" id="dither"> Dithering</label>
+</div>
+
+<div class="pictures">
+    <figure><canvas id="original"></canvas><figcaption>Das Original</figcaption></figure>
+    <figure><canvas id="result"></canvas><figcaption id="result-caption">Mit der Palette</figcaption></figure>
+</div>
+
+<div id="palette"></div>
+<p id="status"></p>
+
+<script src="quantize.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

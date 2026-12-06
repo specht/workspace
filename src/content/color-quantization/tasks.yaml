@@ -1,0 +1,483 @@
+# Aufgaben zu »Ein Foto in 16 Farben« (Journal Club 1: Heckbert 1982).
+# Format: docs/aufgaben.md; Beispiele für die Prüfungen in task-examples.yaml.
+format: 1
+activity: color-quantization
+tasks:
+  - id: vorhersage
+    title: Welche 16 Farben?
+    prediction: true
+    prompt: |
+      Ein Foto hat Zehntausende verschiedene Farben, dein Bildschirm kann nur
+      16 zugleich zeigen. Welche 16 Farben ergeben das beste Bild?
+    check:
+      type: choice
+      options:
+        - 16 Farben, gleichmäßig über alle Farben verteilt, die es gibt
+        - Die 16 Farben, die im Foto am häufigsten vorkommen
+        - 16 Farben, von denen jede ungefähr gleich viele Pixel des Fotos vertritt
+      correct: 2
+    feedback:
+      - when: { picked: 0 }
+        say: Gleichmäßig verteilt heißt auch, dass viele Farben im Foto gar nicht vorkommen und verschwendet sind.
+      - when: { picked: 1 }
+        say: Die häufigsten Farben liegen oft dicht beieinander, etwa viele Grautöne des Hintergrunds; seltene Farben gehen verloren.
+
+  - id: phasen
+    title: In wie vielen Phasen?
+    prompt: |
+      Lies den Abstract. In wie viele Phasen teilt Heckbert die Aufgabe?
+    check:
+      type: number
+      expect: 4
+
+  - id: bits
+    title: Wie viele Bit je Pixel?
+    prompt: |
+      Lies die Introduction. Wie viele Bit je Pixel braucht ein Frame Buffer
+      nach Heckbert mindestens, damit ein Farbbild ohne sichtbare Stufen
+      erscheint?
+    check:
+      type: number
+      expect: 15
+      unit: Bit
+
+  - id: abstand
+    title: Der Abstand zweier Farben
+    file: colors/quantize.js
+    prompt: |
+      Schreib in `colors/quantize.js` die Funktion `distance(a, b)`: den
+      Abstand zweier Farben, so wie Heckbert ihn unter »Measuring
+      Quantization Error« misst.
+    hint:
+      - |
+        Heckbert schreibt den Abstand als \\(d(x, y)\\). Welche drei Zahlen
+        einer Farbe vergleicht er, und was macht er mit jedem Unterschied?
+      - |
+        Für jede der drei Zahlen: Unterschied bilden, ins Quadrat nehmen,
+        alles zusammenzählen. Eine Wurzel zieht er nicht.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - distance([0, 0, 0], [3, 4, 0]): 25
+        - call: distance([10, 20, 30], [10, 20, 30])
+          expect: 0
+          say: Eine Farbe hat zu sich selbst den Abstand 0.
+        - distance([1, 2, 3], [4, 6, 15]): 169
+        - call: distance([255, 0, 0], [0, 0, 255])
+          expect: 130050
+          say: Rot und Blau unterscheiden sich in zwei der drei Zahlen um 255.
+
+  - id: wurzel
+    title: Warum keine Wurzel?
+    prompt: |
+      Der Abstand zweier Punkte wäre die Wurzel aus dieser Summe. Heckbert
+      zieht sie nicht. Warum kann er sie weglassen, wenn er nur die nächste
+      Farbe sucht?
+    check:
+      type: reflection
+      min_words: 15
+    sentence_starters: ["Ist ein Abstand kleiner, dann", "Weglassen kann er sie, weil"]
+    examples:
+      - |
+        Wenn ein Abstand kleiner ist als ein anderer, dann ist auch sein
+        Quadrat kleiner. Zum Vergleichen genügt also das Quadrat, und die
+        Wurzel kostet nur Rechenzeit.
+      - |
+        Er will nur wissen, welche Farbe am nächsten liegt, nicht wie weit
+        sie weg ist. Die Reihenfolge der Abstände bleibt ohne Wurzel dieselbe.
+
+  - id: naechste
+    title: Die nächste Farbe
+    file: colors/quantize.js
+    prompt: |
+      Schreib die Funktion `nearest(color, palette)`: die Farbe aus der Liste
+      `palette`, die `color` am nächsten liegt. Das ist Heckberts Phase 3.
+      Liegen zwei gleich nah, nimm die, die in der Liste zuerst kommt.
+    hint:
+      - |
+        Geh die Palette durch und merk dir die beste Farbe bisher. Wann ist
+        eine Farbe besser als die beste bisher?
+      - |
+        Fang mit `let best = palette[0];` an. Ersetze `best` nur, wenn der
+        Abstand echt kleiner ist (`<`, nicht `<=`), dann bleibt bei gleichem
+        Abstand die erste.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - nearest([200, 30, 30], [[0, 0, 0], [255, 0, 0], [255, 255, 255]]): '[255, 0, 0]'
+        - nearest([100, 100, 100], [[0, 0, 0], [255, 0, 0], [255, 255, 255]]): '[0, 0, 0]'
+        - nearest([180, 180, 180], [[0, 0, 0], [255, 0, 0], [255, 255, 255]]): '[255, 255, 255]'
+        - call: nearest([128, 0, 0], [[0, 0, 0], [256, 0, 0]])
+          expect: '[0, 0, 0]'
+          say: Beide liegen 128 entfernt; dann gilt die, die zuerst kommt.
+
+  - id: neu-zeichnen
+    title: Das Bild neu zeichnen
+    file: colors/quantize.js
+    prompt: |
+      Schreib die Funktion `redraw(pixels, palette)`: eine neue Liste, in der
+      jedes Pixel durch die nächste Farbe der Palette ersetzt ist (Phase 4).
+      Lade danach `index.html` neu: Mit »acht feste Farben« zeigt die Seite
+      jetzt dein erstes Bild.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - redraw([[10, 10, 10], [250, 240, 250]], [[0, 0, 0], [255, 255, 255]]): '[[0, 0, 0], [255, 255, 255]]'
+        - redraw([[200, 30, 30], [20, 20, 20], [210, 0, 10]], [[0, 0, 0], [255, 0, 0]]): '[[255, 0, 0], [0, 0, 0], [255, 0, 0]]'
+        - call: redraw([], [[0, 0, 0]])
+          expect: '[]'
+          say: Ein Bild ohne Pixel bleibt ein Bild ohne Pixel.
+
+  - id: grob
+    title: 5 Bit je Farbe
+    file: colors/quantize.js
+    prompt: |
+      In Phase 1 nimmt Heckbert von jeder der drei Zahlen nur 5 der 8 Bit.
+      Schreib die Funktion `coarse(color)`: die Farbe, in der jede Zahl auf
+      ein Vielfaches von 8 abgerundet ist, aus 255 wird 248, aus 7 wird 0.
+    hint:
+      - |
+        Wie viele Werte gibt es mit 5 Bit, und wie viele Werte von 0 bis 255
+        fallen dann auf jeden davon?
+      - |
+        Zieh von jeder Zahl den Rest beim Teilen durch 8 ab: `v - v % 8`.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - coarse([255, 129, 7]): '[248, 128, 0]'
+        - call: coarse([8, 16, 24])
+          expect: '[8, 16, 24]'
+          say: Ein Vielfaches von 8 bleibt, wie es ist.
+
+  - id: popularitaet
+    title: Die häufigsten Farben
+    file: colors/quantize.js
+    prompt: |
+      Schreib die Funktion `popularity(pixels, k)`: Heckberts
+      Popularity Algorithm. Zähl, wie oft jede grobe Farbe (`coarse`)
+      vorkommt, und gib die `k` häufigsten zurück, als grobe Farben. Die
+      Reihenfolge der Palette ist egal.
+    hint:
+      - |
+        Du brauchst zu jeder groben Farbe eine Zahl: wie oft sie vorkam. In
+        JavaScript bildet eine `Map` Schlüssel auf Werte ab. Ein Array
+        taugt als Schlüssel nicht: Zwei Arrays mit gleichem Inhalt sind
+        verschiedene Schlüssel.
+      - |
+        Mach aus jeder groben Farbe einen Text, `coarse(color).join(',')`,
+        und zähl in einer `Map`. Danach die Einträge nach ihrer Zahl
+        sortieren, die ersten `k` nehmen und den Text mit `split(',')` und
+        `map(Number)` wieder zur Farbe machen.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - call: popularity([[250, 1, 1], [251, 2, 3], [0, 0, 250], [0, 0, 251], [0, 0, 252], [100, 100, 100]], 1)
+          expect: '[[0, 0, 248]]'
+          say: Dreimal fast dasselbe Blau, grob gerundet dreimal genau dasselbe.
+        - call: popularity([[250, 1, 1], [251, 2, 3], [0, 0, 250], [0, 0, 251], [0, 0, 252], [100, 100, 100]], 2).map(String).sort()
+          expect: '["0,0,248", "248,0,0"]'
+        - call: popularity([[250, 0, 0], [250, 0, 0], [250, 0, 0], [0, 0, 250], [0, 0, 250], [0, 250, 0]], 2).map(String).sort()
+          expect: '["0,0,248", "248,0,0"]'
+
+  - id: was-fehlt
+    title: Was fehlt?
+    prompt: |
+      Wähl auf der Seite »Popularity Algorithm« und 16 Farben. Was ist im Bild
+      verloren gegangen?
+    check:
+      type: choice
+      options:
+        - Die Farben der T-Shirts
+        - Das Grau des Hintergrunds
+        - Die Hauttöne
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Der Hintergrund ist das, was am häufigsten vorkommt; er bekommt sogar mehrere Farben.
+
+  - id: richtung
+    title: In welche Richtung teilen?
+    prompt: |
+      Lies »The Median Cut Algorithm«. In welcher Richtung teilt Heckbert
+      eine Box?
+    check:
+      type: choice
+      options:
+        - Entlang der Seite, auf der die Farben am weitesten auseinanderliegen
+        - Immer nacheinander Rot, Grün, Blau
+        - Entlang der Farbe, die am häufigsten vorkommt
+      correct: 0
+
+  - id: laengste-seite
+    title: Die längste Seite
+    file: colors/quantize.js
+    prompt: |
+      Schreib die Funktion `longestSide(colors)`: `0`, `1` oder `2`, je
+      nachdem, ob die Farben der Liste in Rot, Grün oder Blau am weitesten
+      auseinanderliegen (der größte Wert minus der kleinste).
+    hint:
+      - |
+        Für jede der drei Zahlen: Wie groß ist sie mindestens, wie groß
+        höchstens? Der Unterschied ist die Länge der Box in dieser
+        Richtung.
+      - |
+        Die Liste kann 320 000 Farben lang sein. `Math.max(...werte)` bricht
+        bei so vielen ab; nimm eine Schleife, die sich das Kleinste und das
+        Größte bisher merkt.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - longestSide([[10, 10, 10], [200, 20, 30], [50, 60, 40]]): 0
+        - longestSide([[10, 0, 10], [20, 200, 15]]): 1
+        - longestSide([[0, 0, 0], [10, 90, 20], [5, 30, 250]]): 2
+        - call: 'longestSide(Array.from({ length: 300000 }, (_, i) => [i % 256, 0, 0]))'
+          expect: 0
+          say: Bei 300 000 Farben bricht `Math.max(...werte)` ab; eine Schleife nicht.
+
+  - id: teilen
+    title: Eine Box teilen
+    file: colors/quantize.js
+    prompt: |
+      Schreib die Funktion `split(colors)`: Sortier eine Kopie der Liste
+      entlang der längsten Seite und teil sie am Median in zwei Hälften. Gib
+      beide Hälften als Liste zurück, `[untere, obere]`. Bei einer
+      ungeraden Zahl bekommt die untere Hälfte eine Farbe weniger.
+    hint:
+      - |
+        `[...colors]` ist eine Kopie, `sort((a, b) => a[c] - b[c])` sortiert
+        nach der Zahl mit dem Index `c`.
+      - |
+        Der Median liegt bei `Math.floor(colors.length / 2)`; `slice` gibt
+        dir die beiden Teile.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - split([[5, 0, 0], [1, 0, 0], [4, 0, 0], [2, 0, 0]]): '[[[1, 0, 0], [2, 0, 0]], [[4, 0, 0], [5, 0, 0]]]'
+        - call: split([[0, 9, 0], [0, 1, 0], [0, 5, 0]])
+          expect: '[[[0, 1, 0]], [[0, 5, 0], [0, 9, 0]]]'
+          say: Hier liegen die Farben in Grün am weitesten auseinander, und bei drei Farben bekommt die untere Hälfte eine.
+        - call: const c = [[3, 0, 0], [1, 0, 0]]; split(c); c
+          expect: '[[3, 0, 0], [1, 0, 0]]'
+          say: Sortier eine Kopie; die Liste, die du bekommst, bleibt, wie sie war.
+
+  - id: mittelwert
+    title: Die Farbe einer Box
+    file: colors/quantize.js
+    prompt: |
+      Schreib die Funktion `average(colors)`: der Mittelwert der Farben, jede
+      der drei Zahlen mit `Math.round` gerundet. So bestimmt Heckbert die
+      Farbe, die eine Box vertritt.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - average([[0, 0, 0], [10, 20, 30]]): '[5, 10, 15]'
+        - average([[1, 2, 3], [2, 3, 4], [4, 5, 6]]): '[2, 3, 4]'
+        - average([[255, 0, 0]]): '[255, 0, 0]'
+
+  - id: median-cut
+    title: Median Cut
+    file: colors/quantize.js
+    prompt: |
+      Schreib die Funktion `medianCut(pixels, k)`: Fang mit einer Box
+      an, die alle Pixel enthält. Teil so lange eine Box, bis es `k`
+      sind, und gib von jeder den Mittelwert zurück. Welche Box du als
+      nächste teilst, sagt das Paper nicht genau; nimm die mit den meisten
+      Farben. Die Reihenfolge der Palette ist egal.
+    hint:
+      - |
+        Halte eine Liste von Boxen, `let boxes = [pixels];`. Solange sie
+        weniger als `k` enthält: die größte suchen, mit `split` teilen, sie
+        durch ihre beiden Hälften ersetzen.
+      - |
+        `boxes.splice(i, 1, a, b)` ersetzt die Box mit dem Index `i`
+        durch `a` und `b`. Am Ende `boxes.map(average)`. Hat die größte
+        Box nur noch eine Farbe, gibt es nichts mehr zu teilen.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - call: medianCut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 1)
+          expect: '[[107, 10, 81]]'
+          say: Mit einer Farbe ist die Palette der Mittelwert aller Pixel.
+        - call: medianCut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 2).map(String).sort()
+          expect: '["11,10,81", "203,10,81"]'
+          say: In Rot liegen die Farben am weitesten auseinander; dort teilt der erste Schnitt.
+        - call: medianCut([[10, 10, 10], [14, 10, 10], [200, 10, 10], [206, 10, 10], [10, 10, 150], [10, 10, 154], [200, 10, 150], [206, 10, 154]], 4).map(String).sort()
+          expect: '["10,10,152", "12,10,10", "203,10,10", "203,10,152"]'
+          say: Vier Gruppen aus je zwei Pixeln ergeben vier Farben, jede der Mittelwert ihrer Gruppe.
+        - call: 'medianCut(Array.from({ length: 16 }, (_, i) => [i * 16, 255 - i * 16, (i * 37) % 256]), 8).length'
+          expect: 8
+
+  - id: warum-hemden
+    title: Wo sind die T-Shirts?
+    prompt: |
+      Wähl »Median Cut« und 16 Farben. Die Gesichter sehen viel besser aus
+      als mit dem Popularity Algorithm, aber die T-Shirts fehlen noch immer. Woran
+      liegt das?
+    check:
+      type: choice
+      options:
+        - Jede Farbe der Palette vertritt ungefähr gleich viele Pixel, und die T-Shirts haben wenige Pixel
+        - Median Cut wählt nur Farben, die zwischen Schwarz und Weiß liegen
+        - Die T-Shirts liegen am unteren Rand, und der zählt beim Teilen nicht mit
+      correct: 0
+
+  - id: dither
+    title: Dithering
+    file: colors/quantize.js
+    prompt: |
+      Schreib die Funktion `dither(pixels, width, palette)`, so wie Heckbert
+      sie auf Seite 303 in Pseudocode zeigt: Geh die Pixel Zeile für Zeile
+      durch, nimm für jedes die nächste Farbe und verteil den Fehler auf die
+      Nachbarn, die noch kommen. Was über den Rand des Bildes fällt,
+      verfällt. Gib die gewählten Farben zurück; die Liste `pixels` selbst
+      bleibt, wie sie war.
+    hint:
+      - |
+        Im Pseudocode ist \\(c_{i,j}\\) das Pixel in Zeile \\(i\\) und Spalte
+        \\(j\\). Welcher Index in deiner Liste gehört dazu, wenn eine Zeile
+        `width` Pixel hat? Und wohin zeigen die drei Pfeile neben den Zeilen?
+      - |
+        Das Pixel in Zeile `y` und Spalte `x` hat den Index `y * width + x`.
+        Der Fehler ist das Pixel minus die gewählte Farbe, für jede der drei
+        Zahlen.
+      - |
+        Arbeite auf einer Kopie, `pixels.map((c) => [...c])`, denn die
+        Nachbarn ändern sich, bevor du zu ihnen kommst. Prüf vor jedem
+        Nachbarn, ob er noch im Bild liegt (`x + 1 < width`, `y + 1 < height`).
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - call: dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])
+          expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
+          say: Mittleres Grau mit Schwarz und Weiß wird ein Schachbrett.
+        - call: dither([[100, 100, 100], [100, 100, 100], [100, 100, 100]], 3, [[0, 0, 0], [255, 255, 255]])
+          expect: '[[0, 0, 0], [255, 255, 255], [0, 0, 0]]'
+          say: Nach dem ersten Pixel geht 3/8 des Fehlers nach rechts.
+        - call: dither([[64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64], [64, 64, 64]], 3, [[0, 0, 0], [255, 255, 255]])
+          expect: '[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [255, 255, 255], [0, 0, 0]]'
+          say: Ein Teil des Fehlers geht nach unten und schräg nach unten in die zweite Zeile.
+        - call: const p = [[100, 100, 100], [100, 100, 100]]; dither(p, 2, [[0, 0, 0], [255, 255, 255]]); p
+          expect: '[[100, 100, 100], [100, 100, 100]]'
+          say: Arbeite auf einer Kopie; die Liste `pixels` bleibt, wie sie war.
+
+  - id: welche-schachtel
+    title: Welche Box als nächste?
+    prompt: |
+      Heckbert schreibt nur, der Schritt werde »rekursiv« wiederholt, bis es
+      K Boxen sind. Du hast immer die Box mit den meisten Farben
+      geteilt. Nenn eine andere Regel und sag, was sie im Bild ändern würde.
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Man könnte auch die Box teilen, die", "Im Bild hieße das, dass"]
+    examples:
+      - |
+        Man könnte auch die Box teilen, die in einer Richtung am
+        längsten ist. Im Bild würde das bedeuten, dass auch seltene Farben
+        wie die T-Shirts eine eigene Farbe bekommen, weil eine Box mit
+        wenigen, aber sehr verschiedenen Farben auch geteilt wird.
+      - |
+        Man könnte jede Box in jeder Runde teilen, wie bei einer
+        Rekursion. Dann geht das nur für Zweierpotenzen auf, und im Bild
+        bekommen große, einfarbige Flächen genauso viele Farben wie bunte.
+
+  - id: klemmen
+    title: Die Schlieren
+    file: colors/quantize.js
+    prompt: |
+      Wähl »Median Cut«, 4 Farben und Dithering. Von den T-Shirts laufen
+      Schlieren durchs Bild: Die Palette hat kein Blau, also bleibt der
+      Fehler im Blau groß, wandert weiter und wächst. Ändere `dither` so,
+      dass jeder Wert nach dem Verteilen zwischen 0 und 255 bleibt.
+    hint:
+      - |
+        Ein Wert über 255 kann von keiner Farbe der Palette getroffen werden.
+        Was soll aus 300 werden, was aus −40?
+      - |
+        `Math.min(255, Math.max(0, wert))` hält einen Wert zwischen 0 und 255.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - call: dither([[255, 0, 0], [255, 0, 0], [255, 0, 0], [255, 0, 0]], 4, [[0, 0, 0], [255, 255, 255]])
+          expect: '[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]]'
+          say: Ohne Grenze wächst das Rot von Pixel zu Pixel über 255, bis das dritte Pixel weiß wird. Mit Grenze bleibt Rot neben Schwarz und Weiß immer am nächsten an Schwarz.
+        - call: dither([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]])
+          expect: '[[255, 255, 255], [0, 0, 0], [0, 0, 0], [255, 255, 255]]'
+          say: Wo nichts über den Rand geht, bleibt alles wie vorher.
+
+  - id: steckbrief
+    title: Steckbrief
+    prompt: |
+      Fass das Paper in vier Sätzen zusammen: das Problem, die Idee, das
+      Ergebnis und eine Grenze, die du beim Nachbauen gefunden hast.
+    check:
+      type: reflection
+      min_words: 40
+    sentence_starters: ["Das Problem war, dass", "Heckberts Idee ist,", "Dabei kommt heraus, dass", "Eine Grenze ist,"]
+    examples:
+      - |
+        Das Problem war, dass Frame Buffer 1982 nur 256 Farben zugleich
+        zeigen konnten. Heckberts Idee ist, die Palette nach dem Foto zu
+        wählen, so dass jede Farbe ungefähr gleich viele Pixel vertritt.
+        Dabei kommt heraus, dass Fotos mit 256 oder weniger Farben fast wie
+        das Original aussehen. Eine Grenze ist, dass kleine bunte Flächen
+        wie die T-Shirts bei wenigen Farben trotzdem verloren gehen.
+      - |
+        Das Problem war, ein Farbfoto mit wenigen Farben zu zeigen. Heckberts
+        Idee ist, den Farbraum immer wieder am Median zu teilen und jede
+        Box durch ihren Mittelwert zu vertreten. Dabei kommt heraus,
+        dass die Gesichter mit 16 Farben gut erkennbar bleiben, mit
+        Dithering noch besser. Eine Grenze ist, dass Dithering Schlieren
+        macht, wenn die Palette eine Farbe nicht mischen kann.
+
+  - id: lehrbuch
+    title: Die Gewichte aus dem Lehrbuch
+    extra: true
+    file: colors/quantize.js
+    prompt: |
+      Heute steht Floyd-Steinberg-Dithering mit vier Gewichten in den
+      Lehrbüchern: 7/16 nach rechts, 3/16 nach links unten, 5/16 nach unten
+      und 1/16 nach rechts unten. Schreib `ditherClassic(pixels, width,
+      palette)` mit diesen Gewichten, sonst wie dein `dither` mit Grenze,
+      und vergleich auf der Seite, wenn du `dither` kurz durch
+      `ditherClassic` ersetzt.
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - call: ditherClassic([[100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100], [100, 100, 100]], 3, [[0, 0, 0], [255, 255, 255]]).map((c) => c[0])
+          expect: '[0, 255, 0, 0, 255, 0]'
+          say: Heckberts drei Gewichte ergeben hier `[0, 255, 0, 255, 0, 0]`; die vier aus dem Lehrbuch ein anderes Muster.
+        - call: ditherClassic([[128, 128, 128], [128, 128, 128], [128, 128, 128], [128, 128, 128]], 2, [[0, 0, 0], [255, 255, 255]]).map((c) => c[0])
+          expect: '[255, 0, 0, 255]'
+
+  - id: verbessern
+    title: Eine Palette verbessern
+    extra: true
+    file: colors/quantize.js
+    prompt: |
+      Unter »A Fixed Point Algorithm for Improving a Quantizer« beschreibt
+      Heckbert, wie man eine Palette verbessert. Schreib `improve(pixels,
+      palette)`, einen Schritt davon: Jede Farbe der Palette wird zum
+      Mittelwert (`average`) der Pixel, die ihr am nächsten liegen; eine
+      Farbe, der kein Pixel am nächsten liegt, bleibt. Wie oft musst du den
+      Schritt wiederholen, bis sich nichts mehr ändert?
+    check:
+      type: javascript
+      file: colors/quantize.js
+      cases:
+        - improve([[0, 0, 0], [10, 10, 10], [200, 200, 200], [220, 220, 220]], [[50, 50, 50], [150, 150, 150]]): '[[5, 5, 5], [210, 210, 210]]'
+        - call: improve([[0, 0, 0], [20, 20, 20]], [[10, 10, 10], [250, 250, 250]])
+          expect: '[[10, 10, 10], [250, 250, 250]]'
+          say: Der zweiten Farbe liegt kein Pixel am nächsten; sie bleibt.
