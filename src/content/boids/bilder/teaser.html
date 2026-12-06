@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="utf-8"><title>Boids, Titelbild</title>
+<style>html, body { margin: 0; background: #10141f; } canvas { display: block; }</style></head>
+<body>
+<canvas id="sky" width="1600" height="900"></canvas>
+<script src="../stufen/boids.js"></script>
+<script>
+// Das Titelbild von »Ein Schwarm aus drei Regeln«: ein einziger Schwarm aus 90
+// Boids nach den Regeln von stufen/boids.js, aus der Nähe. Er folgt einem
+// Ziel, Reynolds' »migratory urge«, als vierter und schwächster Wunsch: erst
+// nach rechts, dann dreht es nach oben, und der Schwarm fliegt eine Kurve. Die
+// Spuren zeigen die letzten 170 Schritte, die ganze Kurve.
+let s = 1987;
+const r = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+let flock = Array.from({ length: 90 }, () => {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 7;
+    return { pos: [1000 + Math.cos(a) * d, 1000 + Math.sin(a) * d], vel: [0.45, (r() - 0.5) * 0.1] };
+});
+const trails = flock.map(() => []);
+const STEPS = 420, TURN = 170, TRAIL = 170;
+for (let t = 0; t < STEPS; t++) {
+    // das Ziel liegt weit voraus: erst geradeaus nach rechts, in den letzten
+    // TURN Schritten dreht es nach oben (die Boids starten bei 1000, 1000,
+    // weit weg vom Rand, an dem step sie umklappt)
+    const c = flock.reduce((m, b) => add(m, scale(b.pos, 1 / flock.length)), [0, 0]);
+    const angle = t < STEPS - TURN ? 0 : -1.25 * (t - (STEPS - TURN)) / TURN;
+    const goal = add(c, [Math.cos(angle) * 200, Math.sin(angle) * 200]);
+    flock = flock.map((boid) => {
+        const near = neighbors(boid, flock, 9);
+        const wishes = [separation(boid, near), alignment(boid, near), cohesion(boid, near), sub(goal, boid.pos)];
+        const strength = [1, 1, 0.5, 0.35];
+        const requests = wishes.map((w, k) => scale(truncate(w, 1), 0.04 * strength[k]));
+        return step(boid, combine(requests, 0.05), 0.6, 1e9, 1e9);
+    });
+    flock.forEach((b, i) => { trails[i].push(b.pos); if (trails[i].length > TRAIL) trails[i].shift(); });
+}
+// die Kamera: auf die Mitte der Spuren, so groß, dass der Schwarm mit seinen Spuren das Bild füllt
+const all = trails.flat();
+const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+const S = Math.min(1600 * 0.86 / (maxX - minX), 900 * 0.82 / (maxY - minY));
+const ox = 800 - (minX + maxX) / 2 * S, oy = 450 - (minY + maxY) / 2 * S;
+const g = document.getElementById('sky').getContext('2d');
+g.fillStyle = '#10141f';
+g.fillRect(0, 0, 1600, 900);
+g.lineCap = 'round';
+trails.forEach((tr, i) => {
+    for (let k = 1; k < tr.length; k++) {
+        g.lineWidth = 1 + 2 * k / tr.length;
+        g.strokeStyle = `rgba(${i % 9 === 0 ? '242,193,78' : '140,170,230'},${(k / tr.length) ** 1.5 * 0.8})`;
+        g.beginPath();
+        g.moveTo(ox + tr[k - 1][0] * S, oy + tr[k - 1][1] * S);
+        g.lineTo(ox + tr[k][0] * S, oy + tr[k][1] * S);
+        g.stroke();
+    }
+});
+const size = Math.max(10, S * 1.1);
+flock.forEach((b, i) => {
+    const a = Math.atan2(b.vel[1], b.vel[0]), x = ox + b.pos[0] * S, y = oy + b.pos[1] * S, c = Math.cos(a), si = Math.sin(a);
+    g.fillStyle = i % 9 === 0 ? '#f2c14e' : '#eef3fc';
+    g.beginPath();
+    g.moveTo(x + c * size, y + si * size);
+    g.lineTo(x - c * size * 0.6 - si * size * 0.5, y - si * size * 0.6 + c * size * 0.5);
+    g.lineTo(x - c * size * 0.6 + si * size * 0.5, y - si * size * 0.6 - c * size * 0.5);
+    g.closePath();
+    g.fill();
+});
+document.title = 'fertig';
+</script>
+</body>
+</html>

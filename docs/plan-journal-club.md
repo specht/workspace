@@ -98,7 +98,8 @@ build; its code is a starting point for the teasers and widgets.
 
 - **A section of its own, »Journal Club«, at the end of the catalog**
   (after »Software entwerfen«): it leans towards university more than
-  school. The description may say so: this is how people work there.
+  school. (»So arbeitet man an der Universität« in the description was
+  taken out again: too cheesy, the maintainer, 7 December 2026.)
 - **Chronological order.** It fits the difficulty well, and it tells a
   story: each paper needs more computing power than the one before, and
   ideas build on each other (the minimal cut of image quilting before the
@@ -228,6 +229,50 @@ Read from the paper itself (the maintainer downloaded it):
   octaves and marble in GLSL; the activity links it. Its sentence that
   Perlin put »directions instead of numbers« on the corners was corrected:
   the 1985 paper puts both.
+
+## Reynolds (1987), the third activity (built, 7 December 2026)
+
+Slug `boids`, JavaScript with a canvas only: the paper is about motion, so
+it stays out of the still-picture rule (Ruby, Python, Dart), and a shader
+does not fit (each boid needs its neighbours). Read from the paper (the
+maintainer downloaded it):
+
+- **The rules**, »in order of decreasing precedence«: Collision Avoidance,
+  Velocity Matching, Flock Centering, in prose only; »nearby« is a zone
+  around the boid, its sensitivity falling with distance; an early linear
+  weighting gave a »bouncy« flock, the inverse square a natural one
+  (Partridge's fish). A central force made a scattered flock converge on
+  its centroid at once: flocking needs a localized view.
+- **Arbitration:** a weighted average works »pretty well« but opposite
+  requests cancel; Reynolds uses prioritized acceleration allocation:
+  requests in order of priority into an accumulator until the sum of their
+  magnitudes exceeds the maximum acceleration, the last one trimmed. The
+  algorithm from prose that students build.
+- **Our version, 2D,** in body lengths (the paper's unit): `neighbors`,
+  `separation` (each neighbour pushes away with 1/d²), `alignment`
+  (average velocity of the neighbours minus the own), `cohesion` (their
+  centroid minus the own position), `truncate`, `combine` (Reynolds'
+  allocation), `step` (velocity, speed limit, position, wrap around the
+  edges: the paper's flocks fly in open space or a confined region; where
+  the screen ends is ours to decide). The viewer animates the flock with
+  sliders for the three strengths, a switch between Reynolds' allocation
+  and a weighted average, the neighbourhood radius, and the global centre
+  instead of the local one.
+- **History, checked:** Reynolds at the Symbolics Graphics Division; 80
+  boids, about 95 s a frame on a Lisp Machine, a ten-second test about
+  eight hours; the first version in the ten days before SIGGRAPH '86;
+  boids »exactly equivalent« to the 3D turtles of Logo (a link to the
+  turtle activities). »Batman Returns« (1992) the first film, with
+  modified versions of the original software, bats and penguins; »The
+  Lion King« (1994) a wildebeest stampede (Reynolds' page). No award on
+  his page: none on ours.
+- **Built:** »Ein Schwarm aus drei Regeln« (`boids`), in the catalog after
+  Perlin. 17 tasks, 8 code tasks (`bilder/make_tasks.py`), 30 examples, all
+  as expected. A text-only person box for Reynolds (no free photo on
+  Commons), every sentence with a source. The teaser (`bilder/teaser.html`,
+  rendered by `bilder/teaser.cjs` from e2e/) shows one flock up close
+  turning a curve, led by a moving goal (Reynolds' »migratory urge«) as a
+  fourth, weakest wish: the maintainer asked for one flock rather than four.
 
 ## The arc of every activity
 
@@ -361,8 +406,8 @@ licence.
 
 1. The maintainer looks at »Ein Foto in 16 Farben« on the development
    site; the form of the series follows from what changes there.
-2. Perlin built; the maintainer looks at it.
-3. Reynolds (Boids, 1987) next: animated, so JavaScript with a canvas.
+2. Perlin and Reynolds built; the maintainer looks at them.
+3. Beier–Neely (morphing, 1992) next, with the portraits.
 
 ## Open
 

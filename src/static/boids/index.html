@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boids</title>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 1.2em; background: #f4f5f7; color: #1f2937; }
+    h1 { font-size: 1.3em; margin: 0 0 0.6em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6em 1.4em; align-items: center; margin-bottom: 0.8em; font-size: 0.95em; }
+    .controls label { display: flex; gap: 0.4em; align-items: center; }
+    .controls output { font-family: monospace; min-width: 2.5em; }
+    canvas { display: block; width: 100%; max-width: 1200px; height: auto; background: #10141f; border-radius: 4px; }
+    #status { font-size: 0.95em; min-height: 1.4em; }
+    #status.problem { color: #b91c1c; }
+</style>
+</head>
+<body>
+<h1>Boids</h1>
+<div class="controls">
+    <label for="separation">Collision Avoidance <input type="range" id="separation" min="0" max="2" step="0.1" value="1"><output for="separation">1.0</output></label>
+    <label for="alignment">Velocity Matching <input type="range" id="alignment" min="0" max="2" step="0.1" value="1"><output for="alignment">1.0</output></label>
+    <label for="cohesion">Flock Centering <input type="range" id="cohesion" min="0" max="2" step="0.1" value="1"><output for="cohesion">1.0</output></label>
+    <label for="radius">Nachbarschaft <input type="range" id="radius" min="2" max="30" step="1" value="8"><output for="radius">8</output></label>
+    <label for="mode">Wünsche verrechnen
+        <select id="mode">
+            <option value="combine">combine (Reynolds)</option>
+            <option value="average">gewichteter Mittelwert</option>
+        </select>
+    </label>
+    <label for="global"><input type="checkbox" id="global"> Mitte des ganzen Schwarms</label>
+    <button type="button" id="restart">Neu starten</button>
+    <button type="button" id="pause">Anhalten</button>
+</div>
+<canvas id="sky" width="1200" height="675"></canvas>
+<p id="status"></p>
+<script src="boids.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

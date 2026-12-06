@@ -1111,6 +1111,16 @@ Hinter <code>grep</code>, Git, dem Web und dem kürzesten Weg im Navi stehen Men
 </div>
 <!-- /part -->
 
+<!-- year: 1953 -->
+<!-- part: reynolds -->
+### Craig Reynolds
+
+<div class='person'>
+<p><strong>Craig Reynolds</strong> (geboren 1953), amerikanischer Informatiker. 1986 programmierte er bei der Symbolics Graphics Division einen Schwarm aus einfachen Figuren, die er Boids nannte: Jede richtet sich nur nach ihren nächsten Nachbarn. Sein Paper darüber erschien 1987 auf der SIGGRAPH.</p>
+<p>1992 flogen Schwärme von Fledermäusen durch den Film <em>Batman Returns</em>, und Pinguine marschierten durch Gotham City, gemacht mit abgewandelten Fassungen seiner Software.</p>
+</div>
+<!-- /part -->
+
 <!-- year: 1954 -->
 <!-- part: wall -->
 ### Larry Wall

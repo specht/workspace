@@ -1,0 +1,46 @@
+# Beispiele für die Prüfungen in tasks.yaml (docs/aufgaben.md, »Beispiele
+# für die Prüfungen«): stufen/boids.js muss jede bestehen, die Vorlage
+# (src/static/boids/boids.js) an jeder scheitern.
+format: 1
+activity: boids
+examples:
+  nachbarn:
+    pass:
+      - files: { boids/boids.js: stufen/boids.js }
+    fail:
+      - files: { boids/boids.js: ../../static/boids/boids.js }
+  abstand:
+    pass:
+      - files: { boids/boids.js: stufen/boids.js }
+    fail:
+      - files: { boids/boids.js: ../../static/boids/boids.js }
+  gleichschritt:
+    pass:
+      - files: { boids/boids.js: stufen/boids.js }
+    fail:
+      - files: { boids/boids.js: ../../static/boids/boids.js }
+  mitte:
+    pass:
+      - files: { boids/boids.js: stufen/boids.js }
+    fail:
+      - files: { boids/boids.js: ../../static/boids/boids.js }
+  kuerzen:
+    pass:
+      - files: { boids/boids.js: stufen/boids.js }
+    fail:
+      - files: { boids/boids.js: ../../static/boids/boids.js }
+  verteilen:
+    pass:
+      - files: { boids/boids.js: stufen/boids.js }
+    fail:
+      - files: { boids/boids.js: ../../static/boids/boids.js }
+  schritt:
+    pass:
+      - files: { boids/boids.js: stufen/boids.js }
+    fail:
+      - files: { boids/boids.js: ../../static/boids/boids.js }
+  flucht:
+    pass:
+      - files: { boids/boids.js: stufen/boids.js }
+    fail:
+      - files: { boids/boids.js: ../../static/boids/boids.js }

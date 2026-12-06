@@ -4578,3 +4578,27 @@ carter:
         quote: "legible when printed small or on low-resolution screens"
       - url: https://en.wikipedia.org/wiki/Verdana
         quote: "was designed to be readable at small sizes on the low-resolution computer screens of the period"
+
+reynolds:
+  - text: (geboren 1953), amerikanischer Informatiker
+    sources:
+      - url: https://en.wikipedia.org/wiki/Craig_Reynolds_(computer_graphics)
+        quote: "Craig W. Reynolds (born March 15, 1953) is an American software engineer and artificial life and computer graphics expert"
+  - text: 1986 programmierte er bei der Symbolics Graphics Division einen Schwarm aus einfachen Figuren, die er Boids nannte
+    sources:
+      - url: https://www.red3d.com/cwr/boids/
+        quote: "In 1986 I made a computer model of coordinated animal motion such as bird flocks and fish schools. … I called the generic simulated flocking creatures boids."
+      - url: https://doi.org/10.1145/37402.37406
+        quote: "Craig W. Reynolds, Symbolics Graphics Division"
+  - text: Jede richtet sich nur nach ihren nächsten Nachbarn
+    sources:
+      - url: https://doi.org/10.1145/37402.37406
+        quote: "Each simulated bird is implemented as an independent actor that navigates according to its local perception of the dynamic environment"
+  - text: Sein Paper darüber erschien 1987 auf der SIGGRAPH
+    sources:
+      - url: https://doi.org/10.1145/37402.37406
+        quote: "Computer Graphics, Volume 21, Number 4, July 1987 … SIGGRAPH '87, Anaheim, July 27-31, 1987"
+  - text: 1992 flogen Schwärme von Fledermäusen durch den Film Batman Returns, und Pinguine marschierten durch Gotham City, gemacht mit abgewandelten Fassungen seiner Software
+    sources:
+      - url: https://www.red3d.com/cwr/boids/
+        quote: "The 1992 Tim Burton film Batman Returns was the first. It contained computer simulated bat swarms and penguin flocks which were created with modified versions of the original boids software developed at Symbolics. … animation of an \"army\" of penguins marching through the streets of Gotham City."

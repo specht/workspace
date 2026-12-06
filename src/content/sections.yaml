@@ -333,10 +333,11 @@
   description: |
     Lies berühmte Paper der Computergrafik im Original und bau nach, was
     darin steht: zuerst Schritt für Schritt angeleitet, von Paper zu Paper
-    selbstständiger. So arbeitet man an der Universität.
+    selbstständiger.
   entries:
     - color-quantization
     - perlin-noise
+    - boids
 
 - key: terminal
   label: Terminal & Git
