@@ -105,6 +105,9 @@ build; its code is a starting point for the teasers and widgets.
   ideas build on each other (the minimal cut of image quilting before the
   seams of seam carving).
 - **Start easy, but every paper exciting**, each with a teaser picture.
+- **No paper overlay on the card** (tried and dropped, 7 December 2026): the
+  top of the first page laid on the teaser read as a white rectangle, not as
+  a paper, and was too small on a phone. The teasers stay pictures only.
 - **No activity »own choice« at the end.** A Journal Club session in class
   (a paper chosen, rebuilt, presented with a live demo, discussed) is an
   idea for the teacher note of the last paper.
