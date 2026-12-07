@@ -35,7 +35,7 @@ dort, wo sie hingehören, das Haar ist halb schwarz, halb grau, und das
 Oberteil hat eine Farbe zwischen Türkis und Lila.
 
 <div class='history' id='history-black-or-white'>
-<p><strong>Michael Jackson, »Black or White«</strong>, 1991. Am Ende des Videos tanzen Menschen verschiedener Herkunft und verwandeln sich, einer in den nächsten. Die Verwandlungen machte die Firma Pacific Data Images mit dem Verfahren von Beier und Neely, nicht zwischen Fotos, sondern zwischen gefilmten Szenen. Für jede Linie musste das in vielen Bildern beider Szenen geschehen. Schau dir das Ende des <a href='https://www.youtube.com/watch?v=F2AitTPI5U0'>Videos</a> an.</p>
+<p><strong>Michael Jackson, »Black or White«</strong>, 1991. Am Ende des Videos tanzen Menschen verschiedener Herkunft und verwandeln sich, einer in den nächsten. Die Verwandlungen machte die Firma Pacific Data Images mit dem Verfahren von Beier und Neely, nicht zwischen Fotos, sondern zwischen gefilmten Szenen. Für jede Linie musste das in vielen Bildern beider Szenen geschehen. Schau dir die <a href='https://www.youtube.com/watch?v=F2AitTPI5U0&t=327s'>Verwandlungen im Video</a> an.</p>
 </div>
 
 Der einfachste Weg von einem Bild zum anderen ist das Überblenden: jedes

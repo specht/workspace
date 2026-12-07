@@ -558,6 +558,6 @@ black-or-white:
     sources:
       - url: https://doi.org/10.1145/133994.134003
         quote: "the animator might have to draw a line down the nose in each of 10 key frames in both sequences, requiring 20 individual line segments"
-  - text: Schau dir das Ende des Videos an
-    none: eine Einladung zum Anschauen; der Link ist das offizielle Video auf dem Kanal michaeljacksonVEVO
+  - text: Schau dir die Verwandlungen im Video an
+    none: eine Einladung zum Anschauen; der Link ist das offizielle Video auf dem Kanal michaeljacksonVEVO, bei 5:27, wo die Verwandlungen beginnen (die Stelle hat der Maintainer angegeben)
 
