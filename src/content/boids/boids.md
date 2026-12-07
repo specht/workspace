@@ -92,6 +92,7 @@ wget ${web_root}/boids/boids.js \
 `scale` und `length`. Darunter stehen die Funktionen, die du schreibst. Ein
 Boid ist ein Objekt mit seiner Lage und seiner Geschwindigkeit:
 
+<!-- page-code: own -->
 ```javascript
 const boid = { pos: [10, 20], vel: [0.5, 0] };   // bei (10, 20), fliegt nach rechts
 ```

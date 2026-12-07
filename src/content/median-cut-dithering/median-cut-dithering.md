@@ -112,6 +112,7 @@ schreibt; es bleibt in deinem Workspace. Eine Farbe ist ein Array aus drei
 Zahlen von 0 bis 255, Rot, Grün und Blau, und ein Bild eine Liste von Farben,
 Zeile für Zeile:
 
+<!-- page-code: own -->
 ```ruby
 orange = [255, 128, 0]
 bild = [[255, 128, 0], [0, 0, 0], [20, 20, 20], [255, 255, 255]]   # zwei Zeilen mit je zwei Pixeln
@@ -146,6 +147,7 @@ herauskommt, in `result.png`. Eine Farbe ist eine Liste aus drei Zahlen von
 0 bis 255, Rot, Grün und Blau, und ein Bild eine Liste von Farben, Zeile für
 Zeile:
 
+<!-- page-code: own -->
 ```python
 orange = [255, 128, 0]
 bild = [[255, 128, 0], [0, 0, 0], [20, 20, 20], [255, 255, 255]]   # zwei Zeilen mit je zwei Pixeln
@@ -183,6 +185,7 @@ speichert, was herauskommt, in `result.png`. Dafür braucht es das Paket
 eine Liste aus drei Zahlen von 0 bis 255, Rot, Grün und Blau, und ein Bild
 eine Liste von Farben, Zeile für Zeile:
 
+<!-- page-code: own -->
 ```dart
 final orange = [255, 128, 0];
 final bild = [[255, 128, 0], [0, 0, 0], [20, 20, 20], [255, 255, 255]];   // zwei Zeilen mit je zwei Pixeln
@@ -215,6 +218,7 @@ Foto, Palette, Zahl der Farben und Dithering wählst du dort. Eine Farbe ist
 ein Array aus drei Zahlen von 0 bis 255, Rot, Grün und Blau, und ein Bild
 eine Liste von Farben, Zeile für Zeile:
 
+<!-- page-code: own -->
 ```javascript
 const orange = [255, 128, 0];
 const bild = [[255, 128, 0], [0, 0, 0], [20, 20, 20], [255, 255, 255]];   // zwei Zeilen mit je zwei Pixeln
