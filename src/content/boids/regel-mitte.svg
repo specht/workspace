@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" font-family="IBM Plex Sans, DejaVu Sans, sans-serif">
+  <style id='embedded-fonts'>@font-face{font-family:'IBM Plex Sans';font-weight:400;font-style:normal;src:url(data:font/woff2;base64,d09GMgABAAAAAAVMAA4AAAAACqQAAAT3AAMAgwAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgyIcNgZgAGwREAqIbIcLATYCJANACyIABCAFgnoHIBuoCFGUMM7DAL44MMYY6eCPiK6sKMK3Ie5GpUFLKRx/l7kIv7spHv7z7/v2qbqtqpajLw/kDFbayN4bM501maAYzpTN/Xud+lpLpRAbZXPYjAqq98OMU2ltpmylFXfgGdieP/fuE0ypcCJTiAjq6n+AcJI1lWrEZep36gKtgN482AO/yH4pjVqjVqg10YAFA1Jqt3iAwsFQApSYGybmqMpYt5iYr2thf6TAICAJyYgQKI7VCjv40MRUoJ/T1VwLoguay2pAfmlRaz2YYdD+L9CJQUykvIxLzmuuB/qZAoK+cSMh9Eu+0+DXaBTFXEr7q/1tU/HL6Dt2sjUZDDmZ7R9f+13HGJk87TfOAdR0/Aa9hmQhq0JC1vOPnNJvwMIb1GfNw5YHCGS4R8anpL4jJVVAFTAE3W3zJh0Tt1IPqcNOBI6S14zTGWMXkGpP7knZokTgQxxxIEVgf4TuPNgOW5qICSAgNekFYoWrSMiYRBOYhDkRGOeNJlnhtjJV6jVr092KFShFKvcprV/Bve4xj3jAve5xR4H99JD1K0bhrUbAKMAKYALERSDeBTTPwR0SOiHyK4anx4nlLdhu08PN9Mjk7K2x4aFOzZUnntL5YvGvNRav0lm2mO//tftK1dnd/sX7CEMnC+sZNdUnzWBcCw9MLWJRTuj+EUz6os1zdzwrraw9q/N9k9T2rX98h9T9bX5+eOkBWXhrVzrmwXNO+aq41bjl2pTj61Uu2nlXOk9Eby6wFgYteNX48f7bHY6TE1uGmu27OON1R0pefEfD1NSiZ3R0WAyTVcNKVL42pfZUznoL6RFfVXutVDs1conaNRDVC7PSOeVeMw1vVTzXtGAuJoWDnHSvccFgDDl3yA3l2BOz0281paeeVE9pzgs2ose59Rzv5aOtDQ58ZCQVrU7OTomNq6aayhWah+boT/Y/cTl6Mr8iJ5lpIH01bJZO5p9W7fogChBVQeobpMSkiVFqKSVUu5glZvMKGfrdSKsiC7BU9NzgpFJdmS4q1cnw1DkDLkNIvQf4u6nThHoXOwIAgF9QTeXay+zcV7+lS9cG8zKdsekxRWFZ6xPFNtiHRRVUljimOjFKiinRWzRqYHjoyZDLAKfOk1FwFQh0U6UKjSRRbDYRJQAeSaVMEurs7ByNqCWYG1s1IZDFRuonR6ussa+56VWZvOssN1d88k+6ZLhToUe55fkJyDTTFvxM4wwpR9DbS6/09/CvpIultk6EIUibC1NDdMZHLsCfx+gsHBRti5UK8+FR2D1RVRoppQvohbELTWRTZxUJy7CmYvr/FSgvBak9KXbSy9LviusQdDPJPmPYkIKE3gRc33oezSHtCk9Mvmh81IE/7qi9SAa8bZprN1T07/v/4gIIZMvK0A0PyyN7/3Oj5l/hh8cVZwDwy15/27Dav9On6UcMSCBo4v+/yFuw+KRPBdjbaHxnha+kaRHpYGnxn2iZJ09rJXeX5pdEb1xxRs/A0k+G4jMr8xZ56U2nuYJRUVUHsK36nIwmmgGcDCgW5m38ZNi1/Gx3w/zGJhf8HtPePmSvdX5xaNCoS7MqFSq1IshJyWgR4thRCE9r87BGIWpTy4GuKHvLjrVMJpc1tytTKiq+HKlVphM3S1GkXotkZSq0qVWkmUIUOUM3aqZYc58T2YatMY8Y9vRrg622SoN6RNVxVPLTME3tUXsDAAAA) format('woff2')}</style>
+<circle cx="150" cy="150" r="105" fill="none" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="190" y1="172" x2="207.6" y2="133.6" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="178" y1="112" x2="207.6" y2="133.6" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="232" y1="190" x2="207.6" y2="133.6" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="238" y1="122" x2="207.6" y2="133.6" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="200" y1="72" x2="207.6" y2="133.6" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 3"/>
+<polygon points="212.7,69.5 193.8,80.5 190.9,66.5" fill="#2b5fb4"/>
+<polygon points="249.4,115.7 234.7,132.0 227.7,119.5" fill="#2b5fb4"/>
+<polygon points="244.9,191.3 223.5,196.3 225.0,182.1" fill="#2b5fb4"/>
+<polygon points="190.5,108.3 172.6,121.1 168.5,107.4" fill="#2b5fb4"/>
+<polygon points="201.6,166.2 186.2,181.9 179.8,169.1" fill="#2b5fb4"/>
+<polygon points="152.2,164.8 140.5,142.3 156.8,139.9" fill="#d97706"/>
+<circle cx="207.6" cy="133.6" r="5" fill="none" stroke="#16a34a" stroke-width="2"/>
+<line x1="200.6" y1="133.6" x2="214.6" y2="133.6" stroke="#16a34a" stroke-width="2"/>
+<line x1="207.6" y1="126.6" x2="207.6" y2="140.6" stroke="#16a34a" stroke-width="2"/>
+<line x1="150.0" y1="150.0" x2="187.4" y2="139.3" stroke="#16a34a" stroke-width="3"/><polygon points="199.0,136.1 185.8,133.6 189.1,145.1" fill="#16a34a"/>
+<text x="150.0" y="292" font-size="15" text-anchor="middle" fill="#1f2937">zur Mitte der Nachbarn</text>
+</svg>

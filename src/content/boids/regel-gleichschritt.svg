@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" font-family="IBM Plex Sans, DejaVu Sans, sans-serif">
+<circle cx="150" cy="150" r="105" fill="none" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="6 5"/>
+<polygon points="222.7,65.5 203.8,76.5 200.9,62.5" fill="#2b5fb4"/>
+<polygon points="161.4,73.7 146.7,90.0 139.7,77.5" fill="#2b5fb4"/>
+<polygon points="254.9,169.3 233.5,174.3 235.0,160.1" fill="#2b5fb4"/>
+<polygon points="117.5,188.3 99.6,201.1 95.5,187.4" fill="#2b5fb4"/>
+<polygon points="211.6,216.2 196.2,231.9 189.8,219.1" fill="#2b5fb4"/>
+<polygon points="152.2,164.8 140.5,142.3 156.8,139.9" fill="#d97706"/>
+<line x1="150.0" y1="150.0" x2="158.7" y2="208.1" stroke="#d97706" stroke-width="2"/><polygon points="160.5,220.0 164.7,207.2 152.8,209.0" fill="#d97706"/>
+<line x1="150.0" y1="150.0" x2="204.2" y2="135.0" stroke="#2b5fb4" stroke-width="2"/><polygon points="215.8,131.8 202.6,129.2 205.8,140.8" fill="#2b5fb4"/>
+<line x1="160.5" y1="220.0" x2="209.4" y2="142.0" stroke="#16a34a" stroke-width="3"/><polygon points="215.8,131.8 204.3,138.8 214.5,145.2" fill="#16a34a"/>
+<text x="150.0" y="292" font-size="15" text-anchor="middle" fill="#1f2937">so fliegen wie die Nachbarn</text>
+</svg>

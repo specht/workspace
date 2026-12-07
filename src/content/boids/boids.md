@@ -65,6 +65,15 @@ Behaviors« und »Simulated Perception«.
 
 _task(achtzig)
 
+<!-- after: achtzig -->
+Jeder Boid muss jeden anderen ansehen, ob er nah genug ist. Reynolds nennt das
+»O(N²)«: Doppelt so viele Boids brauchen viermal so viele Vergleiche. Was er
+dagegen vorschlägt, steht unter »Üben und knobeln«.
+<!-- /after -->
+
+Im zweiten Durchgang geht es um die drei Regeln. Reynolds beschreibt sie in
+Sätzen, ohne eine Formel. Bevor du sie programmierst, übersetz sie selbst.
+
 _task(regeln)
 
 ## Einrichten
@@ -118,9 +127,26 @@ Abstand ab. Zuerst nahm Reynolds den Abstand linear, und der Schwarm federte
 hin und her. Mit dem Quadrat des Abstands wurde er ruhiger, und das passte zu
 den Messungen, die Brian Partridge an Fischschwärmen gemacht hatte.
 
+Für Collision Avoidance schiebt jeder Nachbar den Boid von sich weg, ein naher
+stärker als ein ferner. Der Wunsch ist die Summe aller Schübe.
+
+<img class='drawing' src='regel-abstand.svg' alt='Ein oranges Dreieck, der Boid, in der Mitte eines gestrichelten Kreises, seiner Nachbarschaft. Fünf blaue Dreiecke, seine Nachbarn, liegen ringsum verteilt, gestrichelte Linien verbinden sie mit ihm. Ein grüner Pfeil zeigt vom Boid nach links oben, weg von den Nachbarn: die Summe ihrer Schübe.'>
+
 _task(abstand)
 
+Velocity Matching schaut nicht auf die Lage der Nachbarn, sondern auf ihre
+Geschwindigkeit. Der Wunsch ist der Unterschied zwischen dem Mittelwert ihrer
+Geschwindigkeiten und der eigenen: der Pfeil, den der Boid zu seiner
+Geschwindigkeit hinzufügen müsste, um so zu fliegen wie seine Nachbarn.
+
+<img class='drawing' src='regel-gleichschritt.svg' alt='Derselbe Boid mit fünf Nachbarn. Die Nachbarn fliegen alle ungefähr nach rechts, der Boid nach unten. Ein oranger Pfeil zeigt seine Geschwindigkeit nach unten, ein blauer den Mittelwert der Geschwindigkeiten der Nachbarn nach rechts. Ein grüner Pfeil führt von der Spitze des orangen zur Spitze des blauen: der Wunsch.'>
+
 _task(gleichschritt)
+
+Flock Centering schaut wieder auf die Lage. Anders als Collision Avoidance zieht
+es den Boid aber zu den Nachbarn hin, zu ihrer Mitte.
+
+<img class='drawing' src='regel-mitte.svg' alt='Der Boid im Kreis seiner Nachbarschaft, die fünf Nachbarn liegen alle rechts von ihm. Gestrichelte Linien führen von ihnen zu einem grünen Kreuz, ihrer Mitte. Ein grüner Pfeil zeigt vom Boid zu diesem Kreuz.'>
 
 _task(mitte)
 
@@ -155,9 +181,28 @@ die sich teilen und wieder vereinen. Probier, was die Regeln einzeln tun.
 
 _task(ohne-abstand)
 
+<!-- after: ohne-abstand -->
+<div class='gallery'>
+<figure>
+<img src='schwarm.webp' alt='Der Himmel nach 900 Schritten mit allen drei Regeln: fünf Schwärme aus hellen Dreiecken, in jedem liegen die Boids mit kleinen Lücken nebeneinander.'>
+<figcaption>Alle drei Regeln, nach 900 Schritten</figcaption>
+</figure>
+<figure>
+<img src='ohne-abstand.webp' alt='Derselbe Himmel nach 900 Schritten ohne Collision Avoidance: nur noch zehn einzelne Dreiecke, weit verstreut. Unter jedem fliegen viele Boids genau übereinander.'>
+<figcaption>Ohne Collision Avoidance: Von 150 Boids sieht man zehn.</figcaption>
+</figure>
+</div>
+
+Die anderen beiden Regeln ziehen die Boids zueinander, und nichts hält sie
+mehr auseinander. Schieb Collision Avoidance wieder auf 1 und probier Flock
+Centering.
+<!-- /after -->
+
 _task(ganze-mitte)
 
 <!-- after: ganze-mitte -->
+<img class='full' src='ganze-mitte.webp' alt='Der Himmel nach 900 Schritten mit Flock Centering zur Mitte des ganzen Schwarms: alle 150 Boids in einer einzigen runden Gruppe rechts unten, alle in dieselbe Richtung.'>
+
 Genau das passierte Reynolds mit einer frühen Fassung: Zieht jeder Boid zur
 Mitte aller, laufen auch weit verstreute Boids alle zugleich auf einen Punkt
 zu. Ein Schwarm, schreibt er, entsteht nur aus »a limited, localized view of
@@ -193,7 +238,13 @@ _task(steckbrief)
 
 ## Üben und knobeln
 
+Bis jetzt hat jeder Boid drei Wünsche. Ein vierter kommt vor allen anderen:
+weg von einem Raubvogel.
+
 _task(flucht)
+
+Zum Schluss die Rechenzeit: `neighbors` vergleicht noch immer jeden Boid mit
+allen anderen, 22.350 Mal für jedes Bild.
 
 _task(faecher)
 
