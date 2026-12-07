@@ -6,7 +6,7 @@ Wikimedia Commons, CC BY-SA 4.0), the left half as it is, the right half in
 value kept between 0 and 255). No strip of the palette: in a night photo
 half of it are dark tones that look alike on a card.
 
-    src/content/color-quantization/bilder/teaser.py [COLOURS]
+    src/content/median-cut-dithering/bilder/teaser.py [COLOURS]
 
 writes teaser.webp into the activity's folder. The algorithms follow
 stufen/quantize.js rule for rule (the box with the most colours is split,

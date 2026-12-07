@@ -9,7 +9,7 @@ Das zweite Paper des Journal Clubs: Lernende lesen Ken Perlins »An Image Synthe
 <li>eine Funktion für jedes Pixel in einen Shader übertragen,</li>
 <li>Entscheidungen benennen, die das Paper offen lässt.</li>
 </ul></td></tr>
-<tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/color-quantization'>Median Cut und Dithering</a>, für das Lesen in Durchgängen und die Arbeit mit Runner und Bild. Eine der vier Sprachen mit Funktionen, Schleifen und Listen; Ableitungen von Polynomen für die Kurve (die Tipps rechnen den Weg vor). Für den Shader genügt, was die Seite sagt; wer die Aktivität <a href='/glsl'>GLSL</a> kennt, ist schneller.</td></tr>
+<tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/median-cut-dithering'>Median Cut und Dithering</a>, für das Lesen in Durchgängen und die Arbeit mit Runner und Bild. Eine der vier Sprachen mit Funktionen, Schleifen und Listen; Ableitungen von Polynomen für die Kurve (die Tipps rechnen den Weg vor). Für den Shader genügt, was die Seite sagt; wer die Aktivität <a href='/glsl'>GLSL</a> kennt, ist schneller.</td></tr>
 <tr><th>Sprache</th><td>Ruby oder Python stellst du auf der <a href='/klasse'>Klassenseite</a> unter »Sprachen der Klasse« ein, auch Dart oder JavaScript an die erste Stelle. Eine Aufgabe, in einer Sprache gelöst, gilt in jeder. Der Shader ist für alle GLSL.</td></tr>
 <tr><th>Ablauf</th><td><ul>
 <li><b>1. Doppelstunde:</b> der Fund, die Vorhersage, der erste Durchgang (drei Eigenschaften, Reihenfolge), Einrichten, <code>fade</code> aus den vier Bedingungen, <code>lerp</code>, <code>corner</code>.</li>

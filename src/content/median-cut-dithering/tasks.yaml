@@ -1,7 +1,7 @@
 # Aufgaben zu »Median Cut und Dithering« (Journal Club 1: Heckbert 1982).
 # Format: docs/aufgaben.md; Beispiele für die Prüfungen in task-examples.yaml.
 format: 1
-activity: color-quantization
+activity: median-cut-dithering
 tasks:
   - id: vorhersage
     title: Welche 16 Farben?

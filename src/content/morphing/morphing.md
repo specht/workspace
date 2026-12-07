@@ -7,7 +7,7 @@ language: Ruby / Python / Dart / JS / GLSL
 duration: 4 Doppelstunden
 curriculum: "Oberstufe: Vertiefung Computergrafik (Bildverzerrung, Morphing, Shader)"
 topics: [computergrafik, bildalgorithmen]
-requires: [color-quantization]
+requires: [median-cut-dithering]
 reference: [papers, vektoren, glsl, workspace]
 </div>
 

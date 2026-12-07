@@ -6,7 +6,7 @@ language: JS
 duration: 3 Doppelstunden
 curriculum: "Oberstufe: objektorientierte Programmierung (Objekte mit Zustand, Simulation), Vertiefung Computergrafik (Animation, Schwarmverhalten)"
 topics: [computergrafik, objektorientierung]
-requires: [color-quantization]
+requires: [median-cut-dithering]
 reference: [papers, vektoren, workspace]
 </div>
 

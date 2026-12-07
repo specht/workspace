@@ -8,7 +8,7 @@
 - grob.svg: Phase 1, values rounded down to a multiple of 8 on a number line
 - teilen.svg: a box split at the median: colours sorted by red, halved
 
-    src/content/color-quantization/bilder/zeichnungen.py
+    src/content/median-cut-dithering/bilder/zeichnungen.py
 
 writes them into the activity's folder; then src/scripts/render-svg.rb for
 each. Colours of the content are rgb(…), the same in both modes.

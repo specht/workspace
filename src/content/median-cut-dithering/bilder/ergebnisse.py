@@ -5,7 +5,7 @@ the Popularity Algorithm and with median cut (16 colours each), the aurora
 with median cut (16 colours, the bands) and with dithering. Each 600 pixels
 wide, as WebP into the activity's folder.
 
-    src/content/color-quantization/bilder/ergebnisse.py
+    src/content/median-cut-dithering/bilder/ergebnisse.py
 """
 import os
 import sys
@@ -27,7 +27,7 @@ FIXED = np.array([[0, 0, 0], [255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0
 
 
 def load(name):
-    im = Image.open(os.path.join(REPO, 'src/static/color-quantization', name)).convert('RGB')
+    im = Image.open(os.path.join(REPO, 'src/static/median-cut-dithering', name)).convert('RGB')
     return np.asarray(im.resize((600, round(im.height * 600 / im.width)), Image.LANCZOS)).astype(np.int64)
 
 

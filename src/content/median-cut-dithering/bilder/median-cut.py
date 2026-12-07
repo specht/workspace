@@ -4,7 +4,7 @@ the right and green upwards, in boxes after 0, 1 and 2 rounds of cutting.
 Only two of the three numbers, so that the boxes do not overlap; the page
 says so.
 
-    src/content/color-quantization/bilder/median-cut.py
+    src/content/median-cut-dithering/bilder/median-cut.py
 
 writes median-cut-1.svg to median-cut-3.svg into the activity's folder; then
 src/scripts/render-svg.rb embeds the fonts and writes the dark versions.
@@ -33,7 +33,7 @@ HALO, RIM = '#fdfdfd', '#9aa3ae'
 W, H = 300, 330
 X0, Y0, S = 44, 14, 236      # the plot: from (X0, Y0) to (X0 + S, Y0 + S)
 
-photo = Image.open(os.path.join(REPO, 'src/static/color-quantization/street.png')).convert('RGB')
+photo = Image.open(os.path.join(REPO, 'src/static/median-cut-dithering/street.png')).convert('RGB')
 data = list(photo.getdata())
 points = data[::len(data) // 600][:600]
 

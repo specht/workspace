@@ -14,7 +14,7 @@ Built on the branch `journal-club`:
 - the Handbuch page »Ein Paper lesen« (`reference/papers`, in its own
   section before »Personen«), with three drawings of the passes
   (`bilder/durchgaenge.py`);
-- the first activity, »Median Cut und Dithering« (`color-quantization`,
+- the first activity, »Median Cut und Dithering« (`median-cut-dithering`,
   Heckbert 1982), and the section »Journal Club« with it in the catalog,
   after »Software entwerfen«. The section entered the catalog with one card
   because an activity outside the catalog is not served at all (404), so
@@ -25,7 +25,7 @@ A demo page with all eight papers, each with a small live implementation
 (Claude artifact, private to the maintainer), shows what students would
 build; its code is a starting point for the teasers and widgets.
 
-### »Median Cut und Dithering« (color-quantization)
+### »Median Cut und Dithering« (median-cut-dithering)
 
 - **Four languages** (Ruby, Python, Dart, JavaScript; `languages:` in the
   meta block, the base tasks in JavaScript with `ruby:`, `python:`, `dart:`
@@ -35,7 +35,7 @@ build; its code is a starting point for the teasers and widgets.
   dithering took 82 s in Ruby and 116 s in Python, now about 20 and 28 s
   (16 colours: 2 to 3 s); Dart takes 4.5 s on the whole photo. 128 examples
   in `task-examples.yaml`, all as expected in the Workspace image.
-- The starter (`src/static/color-quantization`, fetched with `wget`): a
+- The starter (`src/static/median-cut-dithering`, fetched with `wget`): a
   viewer page that is not changed (`index.html`, `viewer.js`: the original
   beside the result, a choice of palette, the number of colours, dithering,
   the palette as a strip and the time), `quantize.js` with ten empty

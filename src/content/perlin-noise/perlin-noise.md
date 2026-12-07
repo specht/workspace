@@ -7,7 +7,7 @@ language: Ruby / Python / Dart / JS / GLSL
 duration: 4 Doppelstunden
 curriculum: "Oberstufe: Vertiefung Computergrafik (prozedurale Texturen, Rauschen nach Perlin, Shader)"
 topics: [computergrafik, bildalgorithmen]
-requires: [color-quantization]
+requires: [median-cut-dithering]
 reference: [papers, prozedurale-texturen, glsl, workspace]
 </div>
 

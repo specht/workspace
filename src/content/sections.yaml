@@ -335,7 +335,7 @@
     darin steht: zuerst Schritt für Schritt angeleitet, von Paper zu Paper
     selbstständiger.
   entries:
-    - color-quantization
+    - median-cut-dithering
     - perlin-noise
     - boids
     - morphing

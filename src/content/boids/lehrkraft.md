@@ -9,7 +9,7 @@ Das dritte Paper des Journal Clubs: Lernende lesen Craig Reynolds' »Flocks, Her
 <li>den Aufwand von \(N^2\) Vergleichen einschätzen,</li>
 <li>Entscheidungen benennen, die das Paper offen lässt (alle Zahlen, der Rand).</li>
 </ul></td></tr>
-<tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/color-quantization'>Median Cut und Dithering</a>, für das Lesen in Durchgängen. JavaScript mit Funktionen, Objekten, Arrays und <code>filter</code>; Vektoren als Pfeile mit Länge und Richtung (die Handbuch-Seite <a href='/reference/vektoren'>Vektoren</a>).</td></tr>
+<tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/median-cut-dithering'>Median Cut und Dithering</a>, für das Lesen in Durchgängen. JavaScript mit Funktionen, Objekten, Arrays und <code>filter</code>; Vektoren als Pfeile mit Länge und Richtung (die Handbuch-Seite <a href='/reference/vektoren'>Vektoren</a>).</td></tr>
 <tr><th>Sprache</th><td>Nur JavaScript: Das Paper handelt von Bewegung, und die läuft im Browser. Ruby, Python und Dart gibt es hier nicht; ein Shader passt auch nicht, denn jeder Boid braucht seine Nachbarn.</td></tr>
 <tr><th>Ablauf</th><td><ul>
 <li><b>1. Doppelstunde:</b> der Fund, die Vorhersage, der erste Durchgang, die Zahl der Vergleiche, die drei Regeln als eigene Vorschrift; Einrichten, <code>neighbors</code>.</li>

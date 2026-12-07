@@ -98,10 +98,10 @@ denen du arbeitest:
 ```bash_copy
 mkdir -p ~/colors
 cd ~/colors
-wget ${web_root}/color-quantization/street.png \
-     ${web_root}/color-quantization/aurora.png \
-     ${web_root}/color-quantization/quantize.rb \
-     ${web_root}/color-quantization/run.rb
+wget ${web_root}/median-cut-dithering/street.png \
+     ${web_root}/median-cut-dithering/aurora.png \
+     ${web_root}/median-cut-dithering/quantize.rb \
+     ${web_root}/median-cut-dithering/run.rb
 gem install chunky_png
 ```
 
@@ -134,10 +134,10 @@ du die ersten Funktionen geschrieben hast, bricht `run.rb` noch ab.
 ```bash_copy
 mkdir -p ~/colors
 cd ~/colors
-wget ${web_root}/color-quantization/street.png \
-     ${web_root}/color-quantization/aurora.png \
-     ${web_root}/color-quantization/quantize.py \
-     ${web_root}/color-quantization/run.py
+wget ${web_root}/median-cut-dithering/street.png \
+     ${web_root}/median-cut-dithering/aurora.png \
+     ${web_root}/median-cut-dithering/quantize.py \
+     ${web_root}/median-cut-dithering/run.py
 ```
 
 In `quantize.py` stehen zehn leere Funktionen; die schreibst du. `run.py`
@@ -168,11 +168,11 @@ du die ersten Funktionen geschrieben hast, bricht `run.py` noch ab.
 ```bash_copy
 mkdir -p ~/colors
 cd ~/colors
-wget ${web_root}/color-quantization/street.png \
-     ${web_root}/color-quantization/aurora.png \
-     ${web_root}/color-quantization/quantize.dart \
-     ${web_root}/color-quantization/run.dart \
-     ${web_root}/color-quantization/pubspec.yaml
+wget ${web_root}/median-cut-dithering/street.png \
+     ${web_root}/median-cut-dithering/aurora.png \
+     ${web_root}/median-cut-dithering/quantize.dart \
+     ${web_root}/median-cut-dithering/run.dart \
+     ${web_root}/median-cut-dithering/pubspec.yaml
 dart pub get
 ```
 
@@ -202,11 +202,11 @@ du die ersten Funktionen geschrieben hast, bricht `run.dart` noch ab.
 ```bash_copy
 mkdir -p ~/colors
 cd ~/colors
-wget ${web_root}/color-quantization/street.png \
-     ${web_root}/color-quantization/aurora.png \
-     ${web_root}/color-quantization/quantize.js \
-     ${web_root}/color-quantization/index.html \
-     ${web_root}/color-quantization/viewer.js
+wget ${web_root}/median-cut-dithering/street.png \
+     ${web_root}/median-cut-dithering/aurora.png \
+     ${web_root}/median-cut-dithering/quantize.js \
+     ${web_root}/median-cut-dithering/index.html \
+     ${web_root}/median-cut-dithering/viewer.js
 ```
 
 In `quantize.js` stehen zehn leere Funktionen; die schreibst du.

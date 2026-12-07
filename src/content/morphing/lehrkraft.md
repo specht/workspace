@@ -9,7 +9,7 @@ Das vierte Paper des Journal Clubs: Lernende lesen Thaddeus Beiers und Shawn Nee
 <li>eine Rechnung für jedes Pixel in einen Fragment-Shader übertragen,</li>
 <li>Geister im Morph erkennen und mit Linien beheben.</li>
 </ul></td></tr>
-<tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/color-quantization'>Median Cut und Dithering</a>. Vektoren mit Skalarprodukt und Länge (Handbuch <a href='/reference/vektoren'>Vektoren</a>). Eine der vier Sprachen mit Funktionen und Listen von Listen.</td></tr>
+<tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/median-cut-dithering'>Median Cut und Dithering</a>. Vektoren mit Skalarprodukt und Länge (Handbuch <a href='/reference/vektoren'>Vektoren</a>). Eine der vier Sprachen mit Funktionen und Listen von Listen.</td></tr>
 <tr><th>Sprache</th><td>Ruby oder Python stellst du auf der <a href='/klasse'>Klassenseite</a> ein, auch Dart oder JS an die erste Stelle. Eine Aufgabe, in einer Sprache gelöst, gilt in jeder. Der Shader ist für alle GLSL.</td></tr>
 <tr><th>Ablauf</th><td><ul>
 <li><b>1. Doppelstunde:</b> der Fund, Überblenden gegen Morph, der erste Durchgang, vorwärts oder rückwärts, Einrichten, <code>uv</code>, <code>sourcePoint</code>.</li>
