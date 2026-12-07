@@ -1,6 +1,6 @@
 <div class='meta'>
 image: teaser.webp
-image_alt: "Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen."
+image_alt: "Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen. Unten links liegt der Anfang der ersten Seite von Heckberts Paper von 1982, mit Titel und Autor."
 kind: projekt
 languages: [ruby, python, dart, javascript]
 language: Ruby / Python / Dart / JS
@@ -23,7 +23,7 @@ reference: [papers, farbraeume, workspace]
 1982 speicherten viele Bildspeicher für jedes Pixel nur 8 Bit: 256 Farben zugleich, und ein Foto hat Zehntausende. Welche nimmt man? Ein Student fand eine Antwort, und dieselbe Frage stellt sich bis heute bei jedem GIF. Du liest sein Paper im Original und baust nach, was darin steht: den Abstand zweier Farben, die häufigsten Farben, den Median Cut und das Dithering, bis eine Straße voller Leuchtschilder und ein Polarlicht mit 16 Farben fast wie das Foto aussehen.
 </p>
 
-<img class='full' src='teaser.webp' alt='Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen.'>
+<img class='full' src='teaser.webp' alt='Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen. Unten links liegt der Anfang der ersten Seite von Heckberts Paper von 1982, mit Titel und Autor.'>
 
 <p class='small text-body-secondary'>Foto: Basile Morin, 2019, CC BY-SA 4.0, zugeschnitten, rechts mit 16 Farben (<a href='https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D,_Shinjuku,_Tokyo.jpg'>Wikimedia Commons</a>)</p>
 

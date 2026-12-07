@@ -1,6 +1,6 @@
 <div class='meta'>
 image: teaser.webp
-image_alt: "Drei Porträts nebeneinander vor grauem Grund: links ein Mädchen von etwa 15 Jahren mit schwarzem Pferdeschwanz und türkisem Oberteil, rechts eine Frau von etwa 80 Jahren mit grauem Dutt und lila Oberteil, in der Mitte eine Frau von etwa 50 mit grauschwarzem Haar und blauem Oberteil, die aus beiden gemischt ist."
+image_alt: "Drei Porträts nebeneinander vor grauem Grund: links ein Mädchen von etwa 15 Jahren mit schwarzem Pferdeschwanz und türkisem Oberteil, rechts eine Frau von etwa 80 Jahren mit grauem Dutt und lila Oberteil, in der Mitte eine Frau von etwa 50 mit grauschwarzem Haar und blauem Oberteil, die aus beiden gemischt ist. Unten in der Mitte liegt der Anfang der ersten Seite des Papers von Beier und Neely von 1992, mit Titel und Autoren."
 kind: projekt
 languages: [ruby, python, dart, javascript]
 language: Ruby / Python / Dart / JS / GLSL
@@ -23,7 +23,7 @@ reference: [papers, vektoren, glsl, workspace]
 1991 verwandelte sich am Ende eines Musikvideos ein Gesicht ins nächste, so glatt, dass man kaum sagen konnte, wann das eine aufhört und das andere anfängt. Ein Jahr später beschrieben die beiden Männer hinter dem Verfahren es auf der SIGGRAPH. Du liest ihr Paper, baust ihre Linien nach, verwandelst ein Mädchen in eine alte Frau und lässt das am Ende auf dem Grafikchip hin und her laufen.
 </p>
 
-<img class='full' src='teaser.webp' alt='Drei Porträts nebeneinander vor grauem Grund: links ein Mädchen von etwa 15 Jahren mit schwarzem Pferdeschwanz und türkisem Oberteil, rechts eine Frau von etwa 80 Jahren mit grauem Dutt und lila Oberteil, in der Mitte eine Frau von etwa 50 mit grauschwarzem Haar und blauem Oberteil, die aus beiden gemischt ist.'>
+<img class='full' src='teaser.webp' alt='Drei Porträts nebeneinander vor grauem Grund: links ein Mädchen von etwa 15 Jahren mit schwarzem Pferdeschwanz und türkisem Oberteil, rechts eine Frau von etwa 80 Jahren mit grauem Dutt und lila Oberteil, in der Mitte eine Frau von etwa 50 mit grauschwarzem Haar und blauem Oberteil, die aus beiden gemischt ist. Unten in der Mitte liegt der Anfang der ersten Seite des Papers von Beier und Neely von 1992, mit Titel und Autoren.'>
 
 <p class='small text-body-secondary'>Die beiden Porträts sind mit einem Programm erzeugt; die Menschen darauf gibt es nicht.</p>
 

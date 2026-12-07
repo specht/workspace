@@ -8,7 +8,8 @@ half of it are dark tones that look alike on a card.
 
     src/content/color-quantization/bilder/teaser.py [COLOURS]
 
-writes teaser.webp into the activity's folder. The algorithms follow
+writes bilder/teaser-base.webp; then src/scripts/journal-club/paper-on-teaser.py lays the top of the
+paper's first page on it and writes teaser.webp. The algorithms follow
 stufen/quantize.js rule for rule (the box with the most colours is split,
 at floor(n / 2) after a stable sort along the longest side; the average is
 rounded), so that the card shows what students build. The card is an
@@ -89,4 +90,4 @@ if __name__ == '__main__':
     card.paste(quantized.crop((W // 2, 0, W, H)), (W // 2, 0))
     d = ImageDraw.Draw(card)
     d.line([(W // 2, 0), (W // 2, H)], fill=(255, 255, 255), width=4)
-    card.save(os.path.join(os.path.dirname(HERE), 'teaser.webp'), quality=90)
+    card.save(os.path.join(HERE, 'teaser-base.webp'), quality=90)

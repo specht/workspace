@@ -4,6 +4,9 @@ side, 1600 x 900, computed by the formulas of stufen/textures.py (the same
 lattice table, fade, noise, turbulence and colours), vectorised with numpy.
 
     src/content/perlin-noise/bilder/teaser.py
+
+writes bilder/teaser-base.webp; then src/scripts/journal-club/paper-on-teaser.py lays the top of the
+paper's first page on it and writes teaser.webp.
 """
 import os
 import sys
@@ -72,4 +75,4 @@ corona = spline((radius - 1 + turbulence(cx, cy, cpix)) / 1.8, t.CORONA)
 card = np.full((H, W, 3), 255.0)
 for k, panel in enumerate([marble, clouds, corona]):
     card[:, k * (PANEL + GAP):k * (PANEL + GAP) + PANEL] = panel
-Image.fromarray(np.clip(card + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(os.path.dirname(HERE), 'teaser.webp'), quality=90)
+Image.fromarray(np.clip(card + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(HERE, 'teaser-base.webp'), quality=90)
