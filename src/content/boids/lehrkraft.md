@@ -2,12 +2,10 @@ Das dritte Paper des Journal Clubs: Lernende lesen Craig Reynolds' »Flocks, Her
 
 <table class='table'>
 <tr><th>Ziele</th><td>Die Lernenden können danach<ul>
-<li>ein Verfahren, das nur in Worten beschrieben ist, als Vorschrift aufschreiben und programmieren,</li>
-<li>Vektoren für Lage, Geschwindigkeit und Beschleunigung verwenden,</li>
+<li>ein Verfahren, das nur in Worten beschrieben ist, als Vorschrift aufschreiben und mit Vektoren für Lage, Geschwindigkeit und Beschleunigung programmieren,</li>
 <li>erklären, warum aus lokalen Regeln ohne Anführer ein Schwarm entsteht (Emergenz) und warum eine globale Mitte das zerstört,</li>
 <li>zwei Arten, Wünsche zu verrechnen, vergleichen (Mittelwert und Verteilen nach Wichtigkeit),</li>
-<li>den Aufwand von \(N^2\) Vergleichen einschätzen,</li>
-<li>Entscheidungen benennen, die das Paper offen lässt (alle Zahlen, der Rand).</li>
+<li>den Aufwand von \(N^2\) Vergleichen einschätzen.</li>
 </ul></td></tr>
 <tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/median-cut-dithering'>Median Cut und Dithering</a>, für das Lesen in Durchgängen. JavaScript mit Funktionen, Objekten, Arrays und <code>filter</code>; Vektoren als Pfeile mit Länge und Richtung (die Handbuch-Seite <a href='/reference/vektoren'>Vektoren</a>).</td></tr>
 <tr><th>Sprache</th><td>Nur JavaScript: Das Paper handelt von Bewegung, und die läuft im Browser. Ruby, Python und Dart gibt es hier nicht; ein Shader passt auch nicht, denn jeder Boid braucht seine Nachbarn.</td></tr>

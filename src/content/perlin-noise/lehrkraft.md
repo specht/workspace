@@ -3,11 +3,9 @@ Das zweite Paper des Journal Clubs: Lernende lesen Ken Perlins »An Image Synthe
 <table class='table'>
 <tr><th>Ziele</th><td>Die Lernenden können danach<ul>
 <li>in einem Paper die Abschnitte finden, die sie zum Nachbauen brauchen, auch wenn der größte Teil von etwas anderem handelt,</li>
-<li>aus Bedingungen an eine Kurve (Werte und Steigungen an den Enden) ein Polynom bestimmen,</li>
-<li>Noise als Mischung linearer Gleichungen auf einem Gitter erklären und programmieren,</li>
+<li>Noise als Mischung linearer Gleichungen auf einem Gitter erklären und programmieren, mit einer glatten Kurve, die sie aus Werten und Steigungen an den Enden bestimmen,</li>
 <li>Oktaven und Turbulenz unterscheiden und begründen, woher die Kanten der Turbulenz kommen,</li>
-<li>eine Funktion für jedes Pixel in einen Shader übertragen,</li>
-<li>Entscheidungen benennen, die das Paper offen lässt.</li>
+<li>eine Funktion für jedes Pixel in einen Shader übertragen.</li>
 </ul></td></tr>
 <tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/median-cut-dithering'>Median Cut und Dithering</a>, für das Lesen in Durchgängen und die Arbeit mit Runner und Bild. Eine der vier Sprachen mit Funktionen, Schleifen und Listen; Ableitungen von Polynomen für die Kurve (die Tipps rechnen den Weg vor). Für den Shader genügt, was die Seite sagt; wer die Aktivität <a href='/glsl'>GLSL</a> kennt, ist schneller.</td></tr>
 <tr><th>Sprache</th><td>Ruby oder Python stellst du auf der <a href='/klasse'>Klassenseite</a> unter »Sprachen der Klasse« ein, auch Dart oder JavaScript an die erste Stelle. Eine Aufgabe, in einer Sprache gelöst, gilt in jeder. Der Shader ist für alle GLSL.</td></tr>

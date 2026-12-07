@@ -3,11 +3,9 @@ Das vierte Paper des Journal Clubs: Lernende lesen Thaddeus Beiers und Shawn Nee
 <table class='table'>
 <tr><th>Ziele</th><td>Die Lernenden können danach<ul>
 <li>Gleichungen und Pseudocode aus einem Paper in Code übersetzen, mit der Schreibweise des Papers (fette Punkte, gestrichene Größen),</li>
-<li>einen Punkt relativ zu einer Linie beschreiben (Skalarprodukt, senkrechter Vektor) und daraus einen Punkt an einer anderen Linie bestimmen,</li>
-<li>erklären, warum man rückwärts rechnet (für jedes Pixel des Ziels die Stelle im Quellbild),</li>
+<li>einen Punkt relativ zu einer Linie beschreiben (Skalarprodukt, senkrechter Vektor), daraus einen Punkt an einer anderen Linie bestimmen und erklären, warum man dabei rückwärts rechnet,</li>
 <li>Gewichte nach Abstand mitteln und die Rolle der Konstanten a, b und p beschreiben,</li>
-<li>eine Rechnung für jedes Pixel in einen Fragment-Shader übertragen,</li>
-<li>Geister im Morph erkennen und mit Linien beheben.</li>
+<li>eine Rechnung für jedes Pixel in einen Fragment-Shader übertragen.</li>
 </ul></td></tr>
 <tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/median-cut-dithering'>Median Cut und Dithering</a>. Vektoren mit Skalarprodukt und Länge (Handbuch <a href='/reference/vektoren'>Vektoren</a>). Eine der vier Sprachen mit Funktionen und Listen von Listen.</td></tr>
 <tr><th>Sprache</th><td>Ruby oder Python stellst du auf der <a href='/klasse'>Klassenseite</a> ein, auch Dart oder JS an die erste Stelle. Eine Aufgabe, in einer Sprache gelöst, gilt in jeder. Der Shader ist für alle GLSL.</td></tr>

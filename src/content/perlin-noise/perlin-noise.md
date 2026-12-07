@@ -292,6 +292,19 @@ weichem Rand; Perlin zählt die Turbulenz zum Abstand, und die Corona lodert.
 
 _task(corona)
 
+<!-- language: ruby -->
+<!-- stage: stufen/textures.rb as textures.rb -->
+<!-- /language -->
+<!-- language: python -->
+<!-- stage: stufen/textures.py as textures.py -->
+<!-- /language -->
+<!-- language: dart -->
+<!-- stage: stufen/textures.dart as textures.dart -->
+<!-- /language -->
+<!-- language: javascript -->
+<!-- stage: stufen/textures.js as textures.js -->
+<!-- /language -->
+
 ## Auf dem Grafikchip
 
 Perlin lässt seine Corona sogar wandern: In `moving_corona` verschiebt er den
@@ -325,6 +338,8 @@ die Turbulenz, an einer Stelle, die mit der Zeit wandert, bringt die Corona zum
 Lodern.
 
 _task(shader-corona)
+
+<!-- stage: stufen/noise.frag as noise.frag -->
 
 ## Wo das Paper schweigt
 

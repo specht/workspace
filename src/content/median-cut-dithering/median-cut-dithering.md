@@ -404,6 +404,19 @@ Streifen verschwinden, und an ihrer Stelle stehen feine Punkte.
 
 <img class='full' src='aurora-dither.webp' alt='Das Polarlicht mit denselben 16 Farben und Dithering: Die Übergänge im Himmel sind wieder weich, aus der Nähe sieht man feine Punkte in zwei Farben nebeneinander.'>
 
+<!-- language: ruby -->
+<!-- stage: stufen/quantize-unclamped.rb as quantize.rb -->
+<!-- /language -->
+<!-- language: python -->
+<!-- stage: stufen/quantize-unclamped.py as quantize.py -->
+<!-- /language -->
+<!-- language: dart -->
+<!-- stage: stufen/quantize-unclamped.dart as quantize.dart -->
+<!-- /language -->
+<!-- language: javascript -->
+<!-- stage: stufen/quantize-unclamped.js as quantize.js -->
+<!-- /language -->
+
 ## Wo das Paper schweigt
 
 Ein Paper beschreibt ein Verfahren nie ganz. Beim Nachbauen musstest du
@@ -423,6 +436,19 @@ man das sicherstellt, verdiene weitere Forschung. Mit 4 Farben siehst du, was
 sonst passiert.
 
 _task(klemmen)
+
+<!-- language: ruby -->
+<!-- stage: stufen/quantize.rb as quantize.rb -->
+<!-- /language -->
+<!-- language: python -->
+<!-- stage: stufen/quantize.py as quantize.py -->
+<!-- /language -->
+<!-- language: dart -->
+<!-- stage: stufen/quantize.dart as quantize.dart -->
+<!-- /language -->
+<!-- language: javascript -->
+<!-- stage: stufen/quantize.js as quantize.js -->
+<!-- /language -->
 
 ## Was danach kam
 

@@ -307,6 +307,19 @@ Runner nehmen a = 1, b = 2 und p = 0,5. Probier andere Werte, indem du sie
 oben im Runner änderst.
 <!-- /after -->
 
+<!-- language: ruby -->
+<!-- stage: stufen/morph.rb as morph.rb -->
+<!-- /language -->
+<!-- language: python -->
+<!-- stage: stufen/morph.py as morph.py -->
+<!-- /language -->
+<!-- language: dart -->
+<!-- stage: stufen/morph.dart as morph.dart -->
+<!-- /language -->
+<!-- language: javascript -->
+<!-- stage: stufen/morph.js as morph.js -->
+<!-- /language -->
+
 ## Auf dem Grafikchip
 
 Für ein Videobild mit 100 Linien brauchten Beier und Neely auf einer
@@ -332,6 +345,8 @@ Shader rechnet sie jedes Pixel für sich, so wie der Pseudocode, nur für alle
 Pixel zugleich.
 
 _task(shader-morph)
+
+<!-- stage: stufen/morph.frag as morph.frag -->
 
 ## Wo das Paper schweigt
 

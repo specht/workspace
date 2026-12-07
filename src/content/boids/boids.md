@@ -176,6 +176,8 @@ _task(verteilen)
 
 _task(schritt)
 
+<!-- stage: stufen/boids-without-flee.js as boids.js -->
+
 Wenn alles stimmt, entstehen in `index.html` nach ein paar Sekunden Schwärme,
 die sich teilen und wieder vereinen. Probier, was die Regeln einzeln tun.
 
@@ -242,6 +244,8 @@ Bis jetzt hat jeder Boid drei Wünsche. Ein vierter kommt vor allen anderen:
 weg von einem Raubvogel.
 
 _task(flucht)
+
+<!-- stage: stufen/boids.js as boids.js -->
 
 Zum Schluss die Rechenzeit: `neighbors` vergleicht noch immer jeden Boid mit
 allen anderen, 22.350 Mal für jedes Bild.

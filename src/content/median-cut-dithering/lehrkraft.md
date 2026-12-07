@@ -2,8 +2,7 @@ Das erste Paper des Journal Clubs: Lernende lesen Paul Heckberts »Color Image Q
 
 <table class='table'>
 <tr><th>Ziele</th><td>Die Lernenden können danach<ul>
-<li>ein englisches Paper in mehreren Durchgängen lesen und die Stellen finden, die sie zum Nachbauen brauchen,</li>
-<li>eine Formel und einen Pseudocode aus dem Paper in eine Funktion übersetzen,</li>
+<li>ein englisches Paper in mehreren Durchgängen lesen und seine Formeln und seinen Pseudocode in Funktionen übersetzen,</li>
 <li>erklären, wie Median Cut eine Palette wählt und warum dabei kleine bunte Flächen verloren gehen,</li>
 <li>Dithering als Verteilen eines Fehlers beschreiben und begründen, wo es versagt,</li>
 <li>Stellen benennen, an denen das Paper eine Entscheidung offen lässt, und eine eigene begründen.</li>
