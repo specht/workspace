@@ -4602,3 +4602,25 @@ reynolds:
     sources:
       - url: https://www.red3d.com/cwr/boids/
         quote: "The 1992 Tim Burton film Batman Returns was the first. It contained computer simulated bat swarms and penguin flocks which were created with modified versions of the original boids software developed at Symbolics. … animation of an \"army\" of penguins marching through the streets of Gotham City."
+
+blake:
+  - text: (geboren 1956), britischer Informatiker
+    sources:
+      - url: https://en.wikipedia.org/wiki/Andrew_Blake_(computer_scientist)
+        quote: "Andrew Blake (born 12 March 1956) is a British scientist"
+  - text: Er erforschte in Edinburgh und Oxford, wie Computer Bilder verstehen
+    sources:
+      - url: https://en.wikipedia.org/wiki/Andrew_Blake_(computer_scientist)
+        quote: "Until 1987 he was on the faculty of the department of Computer Science at the University of Edinburgh … From 1987 to 1999, he was on the academic staff of the Department of Engineering Science in the University of Oxford … a leading researcher in computer vision"
+  - text: ging 1999 zu Microsoft Research in Cambridge, wo er die Gruppe für Computer Vision gründete
+    sources:
+      - url: https://en.wikipedia.org/wiki/Andrew_Blake_(computer_scientist)
+        quote: "In 1999 he moved to Microsoft Research Cambridge as senior research scientist, where he founded the Computer Vision Group."
+  - text: Dort entstand 2003 mit Patrick Pérez und Michel Gangnet »Poisson Image Editing«
+    sources:
+      - url: https://doi.org/10.1145/882262.882269
+        quote: "Poisson Image Editing … Patrick Pérez, Michel Gangnet, Andrew Blake … Microsoft Research UK"
+  - text: Die Kinect der Xbox erkennt, wie Menschen vor ihr stehen, mit einem Verfahren, das er 2011 mit Kollegen von Microsoft veröffentlichte
+    sources:
+      - url: https://www.microsoft.com/en-us/research/publication/real-time-human-pose-recognition-in-parts-from-a-single-depth-image/
+        quote: "Jamie Shotton, Andrew Fitzgibbon, Andrew Blake, Alex Kipman, Mark Finocchio, Bob Moore, Toby Sharp … CVPR | June 2011 … This video explains the body part recognition algorithm for Kinect published at CVPR 2011."

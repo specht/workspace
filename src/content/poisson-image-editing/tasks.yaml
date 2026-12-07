@@ -1,0 +1,1359 @@
+# Aufgaben zu »Poisson Image Editing« (Journal Club 7: Pérez, Gangnet und Blake 2003).
+# Erzeugt von bilder/make_tasks.py; die Texte dort ändern, nicht hier.
+format: 1
+activity: poisson-image-editing
+tasks:
+  - id: vorhersage
+    title: Ein Ballon im Abendhimmel
+    prediction: true
+    prompt: |
+      Du willst den Ballon aus einem Foto mit blauem Himmel in ein Foto mit
+      einem Himmel im Abendlicht setzen, ohne ihn genau auszuschneiden. Wie
+      wird das am ehesten so, dass man keinen Rand sieht?
+    check:
+      type: choice
+      options:
+        - Nicht die Farben übernehmen, sondern nur, wie sie sich von Pixel zu Pixel ändern, und am Rand die Farben des Abendhimmels behalten
+        - Den Ballon mit einem Rand aus seinem blauen Himmel hineinkopieren und den Rand weichzeichnen
+        - Den Ballon hineinkopieren und alle seine Farben etwas röter machen
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Dann sieht man einen verwaschenen blauen Hof um den Ballon. Der Himmel im Foto ist ein anderer.
+      - when: { picked: 2 }
+        say: Der Abendhimmel ist nicht überall gleich rot. Wo er heller oder dunkler ist, passt eine feste Änderung nicht.
+
+  - id: warum
+    title: Warum der Laplace-Operator?
+    prompt: |
+      Lies die Introduction. Pérez, Gangnet und Blake nennen zwei Gründe für
+      die Poisson-Gleichung. Welche Aussage steht dort?
+    check:
+      type: choice
+      options:
+        - Langsame Änderungen der Helligkeit fallen kaum auf, und eine Funktion ist durch ihre Werte am Rand und ihren Laplace-Operator innen eindeutig bestimmt
+        - Der Laplace-Operator ist schneller zu berechnen als der Gradient
+        - Die Poisson-Gleichung hat man für Bilder erfunden
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Von der Geschwindigkeit des Laplace-Operators steht dort nichts. Lies die beiden Absätze nach »The motivation is twofold«.
+      - when: { picked: 2 }
+        say: Die Poisson-Gleichung ist viel älter. In der Computer Vision, schreiben sie, wird sie schon lange benutzt.
+
+  - id: nachbarn
+    title: Die Nachbarn
+    file: poisson/poisson.js
+    prompt: |
+      Schreib in `poisson/poisson.js` die Funktion `neighbors(x, y, width, height)`:
+      die Nachbarn \\(N\_p\\) des Pixels in Spalte `x` und Zeile `y` eines Bildes
+      mit `width` Spalten und `height` Zeilen, jeden als `[x, y]`, in der
+      Reihenfolge links, rechts, oben, unten. Nachbarn außerhalb des Bildes
+      fallen weg.
+    hint: |
+      Die vier möglichen Nachbarn sind `[x - 1, y]`, `[x + 1, y]`, `[x, y - 1]` und
+      `[x, y + 1]`. Ein Nachbar zählt, wenn seine Spalte von 0 bis `width - 1` und
+      seine Zeile von 0 bis `height - 1` reicht.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'neighbors(2, 3, 5, 6)'
+          expect: '[[1, 3], [3, 3], [2, 2], [2, 4]]'
+        - call: 'neighbors(0, 0, 5, 6)'
+          expect: '[[1, 0], [0, 1]]'
+          say: 'In der Ecke links oben gibt es nur den Nachbarn rechts und den darunter.'
+        - call: 'neighbors(4, 5, 5, 6)'
+          expect: '[[3, 5], [4, 4]]'
+        - call: 'neighbors(0, 2, 1, 4)'
+          expect: '[[0, 1], [0, 3]]'
+          say: 'Ein Bild, das nur eine Spalte breit ist, hat links und rechts keine Nachbarn.'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib in `poisson/poisson.rb` die Funktion `neighbors(x, y, width, height)`:
+        die Nachbarn \\(N\_p\\) des Pixels in Spalte `x` und Zeile `y` eines Bildes
+        mit `width` Spalten und `height` Zeilen, jeden als `[x, y]`, in der
+        Reihenfolge links, rechts, oben, unten. Nachbarn außerhalb des Bildes
+        fallen weg.
+      hint: |
+        Die vier möglichen Nachbarn sind `[x - 1, y]`, `[x + 1, y]`, `[x, y - 1]` und
+        `[x, y + 1]`. Ein Nachbar zählt, wenn seine Spalte von 0 bis `width - 1` und
+        seine Zeile von 0 bis `height - 1` reicht.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 'neighbors(2, 3, 5, 6)'
+            expect: '[[1, 3], [3, 3], [2, 2], [2, 4]]'
+          - call: 'neighbors(0, 0, 5, 6)'
+            expect: '[[1, 0], [0, 1]]'
+            say: 'In der Ecke links oben gibt es nur den Nachbarn rechts und den darunter.'
+          - call: 'neighbors(4, 5, 5, 6)'
+            expect: '[[3, 5], [4, 4]]'
+          - call: 'neighbors(0, 2, 1, 4)'
+            expect: '[[0, 1], [0, 3]]'
+            say: 'Ein Bild, das nur eine Spalte breit ist, hat links und rechts keine Nachbarn.'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib in `poisson/poisson.py` die Funktion `neighbors(x, y, width, height)`:
+        die Nachbarn \\(N\_p\\) des Pixels in Spalte `x` und Zeile `y` eines Bildes
+        mit `width` Spalten und `height` Zeilen, jeden als `[x, y]`, in der
+        Reihenfolge links, rechts, oben, unten. Nachbarn außerhalb des Bildes
+        fallen weg.
+      hint: |
+        Die vier möglichen Nachbarn sind `[x - 1, y]`, `[x + 1, y]`, `[x, y - 1]` und
+        `[x, y + 1]`. Ein Nachbar zählt, wenn seine Spalte von 0 bis `width - 1` und
+        seine Zeile von 0 bis `height - 1` reicht.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 'neighbors(2, 3, 5, 6)'
+            expect: '[[1, 3], [3, 3], [2, 2], [2, 4]]'
+          - call: 'neighbors(0, 0, 5, 6)'
+            expect: '[[1, 0], [0, 1]]'
+            say: 'In der Ecke links oben gibt es nur den Nachbarn rechts und den darunter.'
+          - call: 'neighbors(4, 5, 5, 6)'
+            expect: '[[3, 5], [4, 4]]'
+          - call: 'neighbors(0, 2, 1, 4)'
+            expect: '[[0, 1], [0, 3]]'
+            say: 'Ein Bild, das nur eine Spalte breit ist, hat links und rechts keine Nachbarn.'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib in `poisson/poisson.dart` die Funktion `neighbors(x, y, width, height)`:
+        die Nachbarn \\(N\_p\\) des Pixels in Spalte `x` und Zeile `y` eines Bildes
+        mit `width` Spalten und `height` Zeilen, jeden als `[x, y]`, in der
+        Reihenfolge links, rechts, oben, unten. Nachbarn außerhalb des Bildes
+        fallen weg.
+      hint: |
+        Die vier möglichen Nachbarn sind `[x - 1, y]`, `[x + 1, y]`, `[x, y - 1]` und
+        `[x, y + 1]`. Ein Nachbar zählt, wenn seine Spalte von 0 bis `width - 1` und
+        seine Zeile von 0 bis `height - 1` reicht.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'neighbors(2, 3, 5, 6)'
+            expect: '[[1, 3], [3, 3], [2, 2], [2, 4]]'
+          - call: 'neighbors(0, 0, 5, 6)'
+            expect: '[[1, 0], [0, 1]]'
+            say: 'In der Ecke links oben gibt es nur den Nachbarn rechts und den darunter.'
+          - call: 'neighbors(4, 5, 5, 6)'
+            expect: '[[3, 5], [4, 4]]'
+          - call: 'neighbors(0, 2, 1, 4)'
+            expect: '[[0, 1], [0, 3]]'
+            say: 'Ein Bild, das nur eine Spalte breit ist, hat links und rechts keine Nachbarn.'
+
+  - id: durchgang
+    title: Ein Durchgang
+    file: poisson/poisson.js
+    prompt: |
+      Schreib `sweep(f, mask, b)`, einen Durchgang durch Gleichung (7):
+      Geh die Pixel Zeile für Zeile durch, jede Zeile von links nach rechts.
+      Jedes Pixel mit `mask[y][x]` bekommt einen neuen Wert: `b[y][x]` plus
+      die Werte seiner Nachbarn in `f`, geteilt durch die Zahl der Nachbarn.
+      Schreib ihn gleich in `f`, so dass die Pixel danach schon mit ihm
+      rechnen. Gib zurück, um wie viel sich das Pixel geändert hat, das sich
+      am meisten geändert hat.
+    hint:
+      - |
+        Zwei Schleifen, `y` außen, `x` innen. Pixel, bei denen `mask[y][x]` falsch
+        ist, überspringst du. Merk dir den alten Wert, bevor du den neuen
+        hineinschreibst: Die Änderung ist der Betrag ihres Unterschieds.
+      - |
+        Mit `neighbors(x, y, width, height)` bekommst du die Nachbarn; `f[qy][qx]`
+        ist der Wert des Nachbarn in Spalte `qx` und Zeile `qy`.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0)); f[1]'
+          expect: '[13.0, 10.0, 9.5, 4.625, 8.65625, 8.0]'
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0)); f[3]'
+          expect: '[19.0, 14.125, 7.21875, 8.515625, 7.09765625, 14.0]'
+          say: 'Die Pixel weiter unten rechnen schon mit den neuen Werten der Zeilen darüber.'
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0))'
+          expect: '10.0'
+          say: 'Gib zurück, um wie viel sich das Pixel geändert hat, das sich am meisten geändert hat.'
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0)); f[0]'
+          expect: '[0.0, 7.0, 14.0, 1.0, 8.0, 15.0]'
+          say: 'Pixel außerhalb der Maske bleiben, wie sie sind.'
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 2)); f[2]'
+          expect: '[6.0, 6.125, 9.5625, 7.7109375, 6.7578125, 1.0]'
+          say: 'Zur Summe der Nachbarn kommt `b[y][x]`, bevor du teilst.'
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); sweep(f, box(6, 5, 0, 2, 0, 2), grid(6, 5, 0)); f[2]'
+          expect: '[15.0, 13.0, 0.0, 7.0, 14.0, 1.0]'
+          say: 'Am Rand des Bildes hat ein Pixel nur drei Nachbarn: Teil durch drei.'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib `sweep(f, mask, b)`, einen Durchgang durch Gleichung (7):
+        Geh die Pixel Zeile für Zeile durch, jede Zeile von links nach rechts.
+        Jedes Pixel mit `mask[y][x]` bekommt einen neuen Wert: `b[y][x]` plus
+        die Werte seiner Nachbarn in `f`, geteilt durch die Zahl der Nachbarn.
+        Schreib ihn gleich in `f`, so dass die Pixel danach schon mit ihm
+        rechnen. Gib zurück, um wie viel sich das Pixel geändert hat, das sich
+        am meisten geändert hat.
+      hint:
+        - |
+          Zwei Schleifen, `y` außen, `x` innen. Pixel, bei denen `mask[y][x]` falsch
+          ist, überspringst du. Merk dir den alten Wert, bevor du den neuen
+          hineinschreibst: Die Änderung ist der Betrag ihres Unterschieds.
+        - |
+          Mit `neighbors(x, y, width, height)` bekommst du die Nachbarn; `f[qy][qx]`
+          ist der Wert des Nachbarn in Spalte `qx` und Zeile `qy`.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[1]'
+            expect: '[13.0, 10.0, 9.5, 4.625, 8.65625, 8.0]'
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[3]'
+            expect: '[19.0, 14.125, 7.21875, 8.515625, 7.09765625, 14.0]'
+            say: 'Die Pixel weiter unten rechnen schon mit den neuen Werten der Zeilen darüber.'
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0))'
+            expect: '10.0'
+            say: 'Gib zurück, um wie viel sich das Pixel geändert hat, das sich am meisten geändert hat.'
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[0]'
+            expect: '[0.0, 7.0, 14.0, 1.0, 8.0, 15.0]'
+            say: 'Pixel außerhalb der Maske bleiben, wie sie sind.'
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 2.0)); f[2]'
+            expect: '[6.0, 6.125, 9.5625, 7.7109375, 6.7578125, 1.0]'
+            say: 'Zur Summe der Nachbarn kommt `b[y][x]`, bevor du teilst.'
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; sweep(f, box(6, 5, 0, 2, 0, 2), grid(6, 5, 0.0)); f[2]'
+            expect: '[15.0, 13.0, 0.0, 7.0, 14.0, 1.0]'
+            say: 'Am Rand des Bildes hat ein Pixel nur drei Nachbarn: Teil durch drei.'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib `sweep(f, mask, b)`, einen Durchgang durch Gleichung (7):
+        Geh die Pixel Zeile für Zeile durch, jede Zeile von links nach rechts.
+        Jedes Pixel mit `mask[y][x]` bekommt einen neuen Wert: `b[y][x]` plus
+        die Werte seiner Nachbarn in `f`, geteilt durch die Zahl der Nachbarn.
+        Schreib ihn gleich in `f`, so dass die Pixel danach schon mit ihm
+        rechnen. Gib zurück, um wie viel sich das Pixel geändert hat, das sich
+        am meisten geändert hat.
+      hint:
+        - |
+          Zwei Schleifen, `y` außen, `x` innen. Pixel, bei denen `mask[y][x]` falsch
+          ist, überspringst du. Merk dir den alten Wert, bevor du den neuen
+          hineinschreibst: Die Änderung ist der Betrag ihres Unterschieds.
+        - |
+          Mit `neighbors(x, y, width, height)` bekommst du die Nachbarn; `f[qy][qx]`
+          ist der Wert des Nachbarn in Spalte `qx` und Zeile `qy`.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[1]'
+            expect: '[13.0, 10.0, 9.5, 4.625, 8.65625, 8.0]'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[3]'
+            expect: '[19.0, 14.125, 7.21875, 8.515625, 7.09765625, 14.0]'
+            say: 'Die Pixel weiter unten rechnen schon mit den neuen Werten der Zeilen darüber.'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0))'
+            expect: '10.0'
+            say: 'Gib zurück, um wie viel sich das Pixel geändert hat, das sich am meisten geändert hat.'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[0]'
+            expect: '[0.0, 7.0, 14.0, 1.0, 8.0, 15.0]'
+            say: 'Pixel außerhalb der Maske bleiben, wie sie sind.'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 2.0)); f[2]'
+            expect: '[6.0, 6.125, 9.5625, 7.7109375, 6.7578125, 1.0]'
+            say: 'Zur Summe der Nachbarn kommt `b[y][x]`, bevor du teilst.'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; sweep(f, box(6, 5, 0, 2, 0, 2), grid(6, 5, 0.0)); f[2]'
+            expect: '[15.0, 13.0, 0.0, 7.0, 14.0, 1.0]'
+            say: 'Am Rand des Bildes hat ein Pixel nur drei Nachbarn: Teil durch drei.'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib `sweep(f, mask, b)`, einen Durchgang durch Gleichung (7):
+        Geh die Pixel Zeile für Zeile durch, jede Zeile von links nach rechts.
+        Jedes Pixel mit `mask[y][x]` bekommt einen neuen Wert: `b[y][x]` plus
+        die Werte seiner Nachbarn in `f`, geteilt durch die Zahl der Nachbarn.
+        Schreib ihn gleich in `f`, so dass die Pixel danach schon mit ihm
+        rechnen. Gib zurück, um wie viel sich das Pixel geändert hat, das sich
+        am meisten geändert hat.
+      hint:
+        - |
+          Zwei Schleifen, `y` außen, `x` innen. Pixel, bei denen `mask[y][x]` falsch
+          ist, überspringst du. Merk dir den alten Wert, bevor du den neuen
+          hineinschreibst: Die Änderung ist der Betrag ihres Unterschieds.
+        - |
+          Mit `neighbors(x, y, width, height)` bekommst du die Nachbarn; `f[qy][qx]`
+          ist der Wert des Nachbarn in Spalte `qx` und Zeile `qy`.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[1]'
+            expect: '[13.0, 10.0, 9.5, 4.625, 8.65625, 8.0]'
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[3]'
+            expect: '[19.0, 14.125, 7.21875, 8.515625, 7.09765625, 14.0]'
+            say: 'Die Pixel weiter unten rechnen schon mit den neuen Werten der Zeilen darüber.'
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0))'
+            expect: '10.0'
+            say: 'Gib zurück, um wie viel sich das Pixel geändert hat, das sich am meisten geändert hat.'
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0)); f[0]'
+            expect: '[0.0, 7.0, 14.0, 1.0, 8.0, 15.0]'
+            say: 'Pixel außerhalb der Maske bleiben, wie sie sind.'
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 2.0)); f[2]'
+            expect: '[6.0, 6.125, 9.5625, 7.7109375, 6.7578125, 1.0]'
+            say: 'Zur Summe der Nachbarn kommt `b[y][x]`, bevor du teilst.'
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); sweep(f, box(6, 5, 0, 2, 0, 2), grid(6, 5, 0.0)); f[2]'
+            expect: '[15.0, 13.0, 0.0, 7.0, 14.0, 1.0]'
+            say: 'Am Rand des Bildes hat ein Pixel nur drei Nachbarn: Teil durch drei.'
+
+  - id: loesen
+    title: Bis sich nichts mehr ändert
+    file: poisson/poisson.js
+    prompt: |
+      Schreib `solve(f, mask, b)`: Ruf `sweep` so lange auf, bis die größte
+      Änderung eines Durchgangs kleiner ist als `LIMIT`, aber höchstens
+      `MAX_SWEEPS`-mal. Gib zurück, wie viele Durchgänge es waren.
+    hint: |
+      Ein Zähler, der bei 0 beginnt, und eine Schleife, solange er kleiner ist als
+      `MAX_SWEEPS`: Zähler erhöhen, `sweep` aufrufen, aufhören, wenn das Ergebnis
+      kleiner ist als `LIMIT`.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); solve(f, box(6, 5, 2, 2, 2, 2), grid(6, 5, 0))'
+          expect: '2'
+          say: 'Ein einzelnes Pixel steht nach dem ersten Durchgang fest; der zweite ändert nichts mehr.'
+        - call: 'const f = Array.from({ length: 6 }, (_, y) => Array.from({ length: 7 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0))'
+          expect: '15'
+        - call: 'const f = Array.from({ length: 6 }, (_, y) => Array.from({ length: 7 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0)); Math.round(f[2][3])'
+          expect: '9'
+        - call: 'const f = Array.from({ length: 6 }, (_, y) => Array.from({ length: 7 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0)); Math.round(f[4][1])'
+          expect: '13'
+        - call: 'const f = Array.from({ length: 6 }, (_, y) => Array.from({ length: 7 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 3)); Math.round(f[2][2])'
+          expect: '16'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib `solve(f, mask, b)`: Ruf `sweep` so lange auf, bis die größte
+        Änderung eines Durchgangs kleiner ist als `LIMIT`, aber höchstens
+        `MAX_SWEEPS`-mal. Gib zurück, wie viele Durchgänge es waren.
+      hint: |
+        Ein Zähler, der bei 0 beginnt, und eine Schleife, solange er kleiner ist als
+        `MAX_SWEEPS`: Zähler erhöhen, `sweep` aufrufen, aufhören, wenn das Ergebnis
+        kleiner ist als `LIMIT`.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; solve(f, box(6, 5, 2, 2, 2, 2), grid(6, 5, 0.0))'
+            expect: '2'
+            say: 'Ein einzelnes Pixel steht nach dem ersten Durchgang fest; der zweite ändert nichts mehr.'
+          - call: 'f = Array.new(6) { |y| Array.new(7) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0))'
+            expect: '15'
+          - call: 'f = Array.new(6) { |y| Array.new(7) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0)); f[2][3].round'
+            expect: '9'
+          - call: 'f = Array.new(6) { |y| Array.new(7) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0)); f[4][1].round'
+            expect: '13'
+          - call: 'f = Array.new(6) { |y| Array.new(7) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 3.0)); f[2][2].round'
+            expect: '16'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib `solve(f, mask, b)`: Ruf `sweep` so lange auf, bis die größte
+        Änderung eines Durchgangs kleiner ist als `LIMIT`, aber höchstens
+        `MAX_SWEEPS`-mal. Gib zurück, wie viele Durchgänge es waren.
+      hint: |
+        Ein Zähler, der bei 0 beginnt, und eine Schleife, solange er kleiner ist als
+        `MAX_SWEEPS`: Zähler erhöhen, `sweep` aufrufen, aufhören, wenn das Ergebnis
+        kleiner ist als `LIMIT`.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; solve(f, box(6, 5, 2, 2, 2, 2), grid(6, 5, 0.0))'
+            expect: '2'
+            say: 'Ein einzelnes Pixel steht nach dem ersten Durchgang fest; der zweite ändert nichts mehr.'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(7)] for y in range(6)]; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0))'
+            expect: '15'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(7)] for y in range(6)]; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0)); round(f[2][3])'
+            expect: '9'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(7)] for y in range(6)]; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0)); round(f[4][1])'
+            expect: '13'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(7)] for y in range(6)]; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 3.0)); round(f[2][2])'
+            expect: '16'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib `solve(f, mask, b)`: Ruf `sweep` so lange auf, bis die größte
+        Änderung eines Durchgangs kleiner ist als `limit`, aber höchstens
+        `maxSweeps`-mal. Gib zurück, wie viele Durchgänge es waren.
+      hint: |
+        Ein Zähler, der bei 0 beginnt, und eine Schleife, solange er kleiner ist als
+        `maxSweeps`: Zähler erhöhen, `sweep` aufrufen, aufhören, wenn das Ergebnis
+        kleiner ist als `limit`.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); solve(f, box(6, 5, 2, 2, 2, 2), grid(6, 5, 0.0))'
+            expect: '2'
+            say: 'Ein einzelnes Pixel steht nach dem ersten Durchgang fest; der zweite ändert nichts mehr.'
+          - call: 'final f = List.generate(6, (y) => List.generate(7, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0))'
+            expect: '15'
+          - call: 'final f = List.generate(6, (y) => List.generate(7, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0)); f[2][3].round()'
+            expect: '9'
+          - call: 'final f = List.generate(6, (y) => List.generate(7, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0)); f[4][1].round()'
+            expect: '13'
+          - call: 'final f = List.generate(6, (y) => List.generate(7, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 3.0)); f[2][2].round()'
+            expect: '16'
+
+  - id: fuellen
+    title: Das Loch füllen
+    file: poisson/poisson.js
+    prompt: |
+      Schreib `fill(picture, mask)`, das Loch gefüllt mit der Membran aus
+      Gleichung (2): Für jeden der drei Kanäle mach mit `channel` einen Kanal
+      aus dem Bild und löse ihn mit `solve`, mit einem `b` voller Nullen aus
+      `grid`. Setz die drei Kanäle mit `combine` wieder zu einem Bild
+      zusammen. Danach: Wähl in `index.html` »moon«.
+    hint: |
+      `grid(width, height, 0.0)` legt das `b` voller Nullen an. Die Breite eines
+      Bildes ist die Länge seiner ersten Zeile.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = fill(s, box(12, 10, 1, 1, 5, 5)); [r.length, r[0].length]'
+          expect: '[10, 12]'
+          say: 'Das Bild hat danach dieselbe Größe wie vorher.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = fill(s, box(12, 10, 1, 1, 5, 5)); r[2]'
+          expect: '[[22, 0, 54], [55, 14, 63], [87, 28, 72], [119, 42, 81], [152, 56, 90], [191, 70, 99], [244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135], [136, 140, 144], [173, 154, 153]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = fill(s, box(12, 10, 1, 1, 5, 5)); r[4]'
+          expect: '[[44, 0, 108], [75, 28, 117], [104, 56, 126], [127, 84, 135], [137, 112, 144], [115, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [158, 24, 198], [195, 52, 207]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = fill(s, box(12, 10, 1, 1, 5, 5)); r[7]'
+          expect: '[[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23], [228, 27, 32]]'
+          say: 'Außerhalb der Maske bleibt das Bild, wie es ist.'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib `fill(picture, mask)`, das Loch gefüllt mit der Membran aus
+        Gleichung (2): Für jeden der drei Kanäle mach mit `channel` einen Kanal
+        aus dem Bild und löse ihn mit `solve`, mit einem `b` voller Nullen aus
+        `grid`. Setz die drei Kanäle mit `combine` wieder zu einem Bild
+        zusammen. Danach: Führ `ruby run.rb moon` aus und öffne `result.png`.
+      hint: |
+        `grid(width, height, 0.0)` legt das `b` voller Nullen an. Die Breite eines
+        Bildes ist die Länge seiner ersten Zeile.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = fill(s, box(12, 10, 1, 1, 5, 5)); [r.size, r[0].size]'
+            expect: '[10, 12]'
+            say: 'Das Bild hat danach dieselbe Größe wie vorher.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = fill(s, box(12, 10, 1, 1, 5, 5)); r[2]'
+            expect: '[[22, 0, 54], [55, 14, 63], [87, 28, 72], [119, 42, 81], [152, 56, 90], [191, 70, 99], [244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135], [136, 140, 144], [173, 154, 153]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = fill(s, box(12, 10, 1, 1, 5, 5)); r[4]'
+            expect: '[[44, 0, 108], [75, 28, 117], [104, 56, 126], [127, 84, 135], [137, 112, 144], [115, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [158, 24, 198], [195, 52, 207]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = fill(s, box(12, 10, 1, 1, 5, 5)); r[7]'
+            expect: '[[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23], [228, 27, 32]]'
+            say: 'Außerhalb der Maske bleibt das Bild, wie es ist.'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib `fill(picture, mask)`, das Loch gefüllt mit der Membran aus
+        Gleichung (2): Für jeden der drei Kanäle mach mit `channel` einen Kanal
+        aus dem Bild und löse ihn mit `solve`, mit einem `b` voller Nullen aus
+        `grid`. Setz die drei Kanäle mit `combine` wieder zu einem Bild
+        zusammen. Danach: Führ `python3 run.py moon` aus und öffne `result.png`.
+      hint: |
+        `grid(width, height, 0.0)` legt das `b` voller Nullen an. Die Breite eines
+        Bildes ist die Länge seiner ersten Zeile.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; r = fill(s, box(12, 10, 1, 1, 5, 5)); [len(r), len(r[0])]'
+            expect: '[10, 12]'
+            say: 'Das Bild hat danach dieselbe Größe wie vorher.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; r = fill(s, box(12, 10, 1, 1, 5, 5)); r[2]'
+            expect: '[[22, 0, 54], [55, 14, 63], [87, 28, 72], [119, 42, 81], [152, 56, 90], [191, 70, 99], [244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135], [136, 140, 144], [173, 154, 153]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; r = fill(s, box(12, 10, 1, 1, 5, 5)); r[4]'
+            expect: '[[44, 0, 108], [75, 28, 117], [104, 56, 126], [127, 84, 135], [137, 112, 144], [115, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [158, 24, 198], [195, 52, 207]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; r = fill(s, box(12, 10, 1, 1, 5, 5)); r[7]'
+            expect: '[[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23], [228, 27, 32]]'
+            say: 'Außerhalb der Maske bleibt das Bild, wie es ist.'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib `fill(picture, mask)`, das Loch gefüllt mit der Membran aus
+        Gleichung (2): Für jeden der drei Kanäle mach mit `channel` einen Kanal
+        aus dem Bild und löse ihn mit `solve`, mit einem `b` voller Nullen aus
+        `grid`. Setz die drei Kanäle mit `combine` wieder zu einem Bild
+        zusammen. Danach: Führ `dart run run.dart moon` aus und öffne `result.png`.
+      hint: |
+        `grid(width, height, 0.0)` legt das `b` voller Nullen an. Die Breite eines
+        Bildes ist die Länge seiner ersten Zeile.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = fill(s, box(12, 10, 1, 1, 5, 5)); [r.length, r[0].length]'
+            expect: '[10, 12]'
+            say: 'Das Bild hat danach dieselbe Größe wie vorher.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = fill(s, box(12, 10, 1, 1, 5, 5)); r[2]'
+            expect: '[[22, 0, 54], [55, 14, 63], [87, 28, 72], [119, 42, 81], [152, 56, 90], [191, 70, 99], [244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135], [136, 140, 144], [173, 154, 153]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = fill(s, box(12, 10, 1, 1, 5, 5)); r[4]'
+            expect: '[[44, 0, 108], [75, 28, 117], [104, 56, 126], [127, 84, 135], [137, 112, 144], [115, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [158, 24, 198], [195, 52, 207]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = fill(s, box(12, 10, 1, 1, 5, 5)); r[7]'
+            expect: '[[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23], [228, 27, 32]]'
+            say: 'Außerhalb der Maske bleibt das Bild, wie es ist.'
+
+  - id: membran
+    title: Die Eisscholle
+    prediction: true
+    prompt: |
+      Mit `fill` verschwindet der Mond aus dem blauen Himmel. Jetzt soll eine
+      Eisscholle aus dem See verschwinden, in dem sich Wolken und Berge
+      spiegeln. Was wirst du sehen?
+    check:
+      type: choice
+      options:
+        - Einen verschwommenen Fleck, in dem die Spiegelungen aufhören
+        - Das Wasser, als hätte es die Scholle nie gegeben
+        - Ein schwarzes Loch
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Die Membran weiß nur, welche Farben am Rand liegen. Wie die Spiegelungen innen weitergehen, kann sie nicht wissen.
+      - when: { picked: 2 }
+        say: Die Pixel innen beginnen mit den Farben der Scholle und werden Durchgang für Durchgang zu Mittelwerten ihrer Nachbarn. Schwarz wird dabei nichts.
+
+  - id: laplace
+    title: Die Unterschiede der Quelle
+    file: poisson/poisson.js
+    prompt: |
+      Schreib `laplacian(g, x, y)`: die Summe von \\(g\_p - g\_q\\) über alle
+      Nachbarn \\(q\\) des Pixels \\(p\\) in Spalte `x` und Zeile `y`. Das ist
+      die rechte Seite von Gleichung (7), wenn die Führung aus der Quelle `g`
+      kommt, mit \\(v\_{pq} = g\_p - g\_q\\) aus Gleichung (11).
+    hint: |
+      Das ist die Zahl der Nachbarn mal `g[y][x]`, minus die Werte aller
+      Nachbarn.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'laplacian(Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)), 2, 2)'
+          expect: '-40.0'
+        - call: 'laplacian(Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)), 0, 0)'
+          expect: '-20.0'
+          say: 'In der Ecke hat das Pixel nur zwei Nachbarn.'
+        - call: 'laplacian(Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)), 5, 4)'
+          expect: '0.0'
+        - call: 'laplacian(Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)), 3, 0)'
+          expect: '-33.0'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib `laplacian(g, x, y)`: die Summe von \\(g\_p - g\_q\\) über alle
+        Nachbarn \\(q\\) des Pixels \\(p\\) in Spalte `x` und Zeile `y`. Das ist
+        die rechte Seite von Gleichung (7), wenn die Führung aus der Quelle `g`
+        kommt, mit \\(v\_{pq} = g\_p - g\_q\\) aus Gleichung (11).
+      hint: |
+        Das ist die Zahl der Nachbarn mal `g[y][x]`, minus die Werte aller
+        Nachbarn.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 'laplacian(Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }, 2, 2)'
+            expect: '-40.0'
+          - call: 'laplacian(Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }, 0, 0)'
+            expect: '-20.0'
+            say: 'In der Ecke hat das Pixel nur zwei Nachbarn.'
+          - call: 'laplacian(Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }, 5, 4)'
+            expect: '0.0'
+          - call: 'laplacian(Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }, 3, 0)'
+            expect: '-33.0'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib `laplacian(g, x, y)`: die Summe von \\(g\_p - g\_q\\) über alle
+        Nachbarn \\(q\\) des Pixels \\(p\\) in Spalte `x` und Zeile `y`. Das ist
+        die rechte Seite von Gleichung (7), wenn die Führung aus der Quelle `g`
+        kommt, mit \\(v\_{pq} = g\_p - g\_q\\) aus Gleichung (11).
+      hint: |
+        Das ist die Zahl der Nachbarn mal `g[y][x]`, minus die Werte aller
+        Nachbarn.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 'laplacian([[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)], 2, 2)'
+            expect: '-40.0'
+          - call: 'laplacian([[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)], 0, 0)'
+            expect: '-20.0'
+            say: 'In der Ecke hat das Pixel nur zwei Nachbarn.'
+          - call: 'laplacian([[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)], 5, 4)'
+            expect: '0.0'
+          - call: 'laplacian([[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)], 3, 0)'
+            expect: '-33.0'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib `laplacian(g, x, y)`: die Summe von \\(g\_p - g\_q\\) über alle
+        Nachbarn \\(q\\) des Pixels \\(p\\) in Spalte `x` und Zeile `y`. Das ist
+        die rechte Seite von Gleichung (7), wenn die Führung aus der Quelle `g`
+        kommt, mit \\(v\_{pq} = g\_p - g\_q\\) aus Gleichung (11).
+      hint: |
+        Das ist die Zahl der Nachbarn mal `g[y][x]`, minus die Werte aller
+        Nachbarn.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'laplacian(List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())), 2, 2)'
+            expect: '-40.0'
+          - call: 'laplacian(List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())), 0, 0)'
+            expect: '-20.0'
+            say: 'In der Ecke hat das Pixel nur zwei Nachbarn.'
+          - call: 'laplacian(List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())), 5, 4)'
+            expect: '0.0'
+          - call: 'laplacian(List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())), 3, 0)'
+            expect: '-33.0'
+
+  - id: farbe
+    title: Welche Farbe?
+    prediction: true
+    prompt: |
+      Der Ballon ist lila, sein Himmel tiefblau. Du setzt ihn mit `clone` in
+      den Himmel über dem See, der im Abendlicht rosa und orange ist. Wie
+      sieht der Ballon danach aus?
+    check:
+      type: choice
+      options:
+        - Röter und heller als im Foto, im Licht des Abendhimmels
+        - Genau wie im Foto, nur ohne Rand
+        - Blau wie sein alter Himmel
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: '`clone` übernimmt nur die Unterschiede zwischen Nachbarn. Die Farben selbst kommen vom Rand, und der liegt im Abendhimmel.'
+      - when: { picked: 2 }
+        say: Der blaue Himmel liegt außerhalb der Maske und verschwindet; am Rand gilt der neue Himmel.
+
+  - id: klonen
+    title: Nahtlos einfügen
+    file: poisson/poisson.js
+    prompt: |
+      Schreib `clone(dest, src, mask)`, Seamless Cloning nach Gleichung
+      (10): wie `fill`, aber für jeden Kanal ist `b[y][x]` in jedem Pixel der
+      Maske `laplacian` des Kanals von `src`, außerhalb 0. `f` beginnt als
+      Kanal von `dest`. Danach: Wähl in `index.html` »water«.
+    hint: |
+      Für jeden Kanal `c`: `f = channel(dest, c)`, `g = channel(src, c)`, dann ein
+      `b` mit `laplacian(g, x, y)` in der Maske und 0 außerhalb, dann
+      `solve(f, mask, b)`.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const t = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); const r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[2]'
+          expect: '[[22, 0, 54], [55, 14, 63], [87, 28, 72], [119, 42, 81], [152, 56, 90], [191, 70, 99], [244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135], [136, 140, 144], [173, 154, 153]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const t = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); const r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[4]'
+          expect: '[[44, 0, 108], [75, 28, 117], [104, 56, 126], [127, 84, 135], [137, 112, 144], [115, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [158, 24, 198], [195, 52, 207]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const t = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); const r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[7]'
+          expect: '[[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23], [228, 27, 32]]'
+          say: 'Außerhalb der Maske bleibt `dest`, wie es ist.'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib `clone(dest, src, mask)`, Seamless Cloning nach Gleichung
+        (10): wie `fill`, aber für jeden Kanal ist `b[y][x]` in jedem Pixel der
+        Maske `laplacian` des Kanals von `src`, außerhalb 0. `f` beginnt als
+        Kanal von `dest`. Danach: Führ `ruby run.rb water` aus und öffne `result.png`.
+      hint: |
+        Für jeden Kanal `c`: `f = channel(dest, c)`, `g = channel(src, c)`, dann ein
+        `b` mit `laplacian(g, x, y)` in der Maske und 0 außerhalb, dann
+        `solve(f, mask, b)`.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; t = Array.new(10) { |y| Array.new(12) { |x| [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] } }; r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[2]'
+            expect: '[[22, 0, 54], [55, 14, 63], [87, 28, 72], [119, 42, 81], [152, 56, 90], [191, 70, 99], [244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135], [136, 140, 144], [173, 154, 153]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; t = Array.new(10) { |y| Array.new(12) { |x| [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] } }; r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[4]'
+            expect: '[[44, 0, 108], [75, 28, 117], [104, 56, 126], [127, 84, 135], [137, 112, 144], [115, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [158, 24, 198], [195, 52, 207]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; t = Array.new(10) { |y| Array.new(12) { |x| [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] } }; r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[7]'
+            expect: '[[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23], [228, 27, 32]]'
+            say: 'Außerhalb der Maske bleibt `dest`, wie es ist.'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib `clone(dest, src, mask)`, Seamless Cloning nach Gleichung
+        (10): wie `fill`, aber für jeden Kanal ist `b[y][x]` in jedem Pixel der
+        Maske `laplacian` des Kanals von `src`, außerhalb 0. `f` beginnt als
+        Kanal von `dest`. Danach: Führ `python3 run.py water` aus und öffne `result.png`.
+      hint: |
+        Für jeden Kanal `c`: `f = channel(dest, c)`, `g = channel(src, c)`, dann ein
+        `b` mit `laplacian(g, x, y)` in der Maske und 0 außerhalb, dann
+        `solve(f, mask, b)`.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; t = [[[(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] for x in range(12)] for y in range(10)]; r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[2]'
+            expect: '[[22, 0, 54], [55, 14, 63], [87, 28, 72], [119, 42, 81], [152, 56, 90], [191, 70, 99], [244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135], [136, 140, 144], [173, 154, 153]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; t = [[[(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] for x in range(12)] for y in range(10)]; r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[4]'
+            expect: '[[44, 0, 108], [75, 28, 117], [104, 56, 126], [127, 84, 135], [137, 112, 144], [115, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [158, 24, 198], [195, 52, 207]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; t = [[[(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] for x in range(12)] for y in range(10)]; r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[7]'
+            expect: '[[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23], [228, 27, 32]]'
+            say: 'Außerhalb der Maske bleibt `dest`, wie es ist.'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib `clone(dest, src, mask)`, Seamless Cloning nach Gleichung
+        (10): wie `fill`, aber für jeden Kanal ist `b[y][x]` in jedem Pixel der
+        Maske `laplacian` des Kanals von `src`, außerhalb 0. `f` beginnt als
+        Kanal von `dest`. Danach: Führ `dart run run.dart water` aus und öffne `result.png`.
+      hint: |
+        Für jeden Kanal `c`: `f = channel(dest, c)`, `g = channel(src, c)`, dann ein
+        `b` mit `laplacian(g, x, y)` in der Maske und 0 außerhalb, dann
+        `solve(f, mask, b)`.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final t = List.generate(10, (y) => List.generate(12, (x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); final r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[2]'
+            expect: '[[22, 0, 54], [55, 14, 63], [87, 28, 72], [119, 42, 81], [152, 56, 90], [191, 70, 99], [244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135], [136, 140, 144], [173, 154, 153]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final t = List.generate(10, (y) => List.generate(12, (x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); final r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[4]'
+            expect: '[[44, 0, 108], [75, 28, 117], [104, 56, 126], [127, 84, 135], [137, 112, 144], [115, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [158, 24, 198], [195, 52, 207]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final t = List.generate(10, (y) => List.generate(12, (x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); final r = clone(s, t, box(12, 10, 1, 1, 5, 5)); r[7]'
+            expect: '[[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23], [228, 27, 32]]'
+            say: 'Außerhalb der Maske bleibt `dest`, wie es ist.'
+
+  - id: relaxation
+    title: Überrelaxation
+    file: poisson/poisson.js
+    prompt: |
+      Gib `sweep` und `solve` einen vierten Parameter `omega`, der 1 ist,
+      wenn man ihn weglässt. `sweep` nimmt den neuen Wert nicht mehr direkt,
+      sondern geht das `omega`-Fache des Schritts dorthin:
+      `f[y][x] + omega * (neu - f[y][x])`. `solve` gibt `omega` an `sweep`
+      weiter, und `fill` und `clone` geben `OMEGA` an `solve`.
+    hint:
+      - |
+        Einen Standardwert schreibst du in Python `omega=1.0`, in Ruby `omega = 1.0`,
+        in JS `omega = 1` und in Dart als optionalen Parameter in eckigen Klammern,
+        `[double omega = 1]`.
+      - |
+        Die Änderung, die `sweep` zurückgibt, ist der Unterschied zwischen dem alten
+        und dem Wert, der jetzt wirklich in `f` steht.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0), 1.5); f[1]'
+          expect: '[13.0, 15.0, 12.625, 1.109375, 11.166015625, 8.0]'
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0), 1.5); f[3]'
+          expect: '[19.0, 17.484375, 7.404296875, 13.00048828125, 7.71685791015625, 14.0]'
+        - call: 'const f = Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0), 1.5)'
+          expect: '15.0'
+          say: 'Mit `omega` 1.5 geht jedes Pixel anderthalbmal so weit wie ohne.'
+        - call: 'const f = Array.from({ length: 6 }, (_, y) => Array.from({ length: 7 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0), 1.5)'
+          expect: '13'
+          say: 'Mit `omega` 1.5 braucht es weniger Durchgänge als mit 1.'
+        - call: 'const f = Array.from({ length: 6 }, (_, y) => Array.from({ length: 7 }, (_, x) => (x * 7 + y * 13) % 20)); const m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0), 1.5); Math.round(f[2][3])'
+          expect: '9'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Gib `sweep` und `solve` einen vierten Parameter `omega`, der 1 ist,
+        wenn man ihn weglässt. `sweep` nimmt den neuen Wert nicht mehr direkt,
+        sondern geht das `omega`-Fache des Schritts dorthin:
+        `f[y][x] + omega * (neu - f[y][x])`. `solve` gibt `omega` an `sweep`
+        weiter, und `fill` und `clone` geben `OMEGA` an `solve`.
+      hint:
+        - |
+          Einen Standardwert schreibst du in Python `omega=1.0`, in Ruby `omega = 1.0`,
+          in JS `omega = 1` und in Dart als optionalen Parameter in eckigen Klammern,
+          `[double omega = 1]`.
+        - |
+          Die Änderung, die `sweep` zurückgibt, ist der Unterschied zwischen dem alten
+          und dem Wert, der jetzt wirklich in `f` steht.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5); f[1]'
+            expect: '[13.0, 15.0, 12.625, 1.109375, 11.166015625, 8.0]'
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5); f[3]'
+            expect: '[19.0, 17.484375, 7.404296875, 13.00048828125, 7.71685791015625, 14.0]'
+          - call: 'f = Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5)'
+            expect: '15.0'
+            say: 'Mit `omega` 1.5 geht jedes Pixel anderthalbmal so weit wie ohne.'
+          - call: 'f = Array.new(6) { |y| Array.new(7) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0), 1.5)'
+            expect: '13'
+            say: 'Mit `omega` 1.5 braucht es weniger Durchgänge als mit 1.'
+          - call: 'f = Array.new(6) { |y| Array.new(7) { |x| ((x * 7 + y * 13) % 20).to_f } }; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0), 1.5); f[2][3].round'
+            expect: '9'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Gib `sweep` und `solve` einen vierten Parameter `omega`, der 1 ist,
+        wenn man ihn weglässt. `sweep` nimmt den neuen Wert nicht mehr direkt,
+        sondern geht das `omega`-Fache des Schritts dorthin:
+        `f[y][x] + omega * (neu - f[y][x])`. `solve` gibt `omega` an `sweep`
+        weiter, und `fill` und `clone` geben `OMEGA` an `solve`.
+      hint:
+        - |
+          Einen Standardwert schreibst du in Python `omega=1.0`, in Ruby `omega = 1.0`,
+          in JS `omega = 1` und in Dart als optionalen Parameter in eckigen Klammern,
+          `[double omega = 1]`.
+        - |
+          Die Änderung, die `sweep` zurückgibt, ist der Unterschied zwischen dem alten
+          und dem Wert, der jetzt wirklich in `f` steht.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5); f[1]'
+            expect: '[13.0, 15.0, 12.625, 1.109375, 11.166015625, 8.0]'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5); f[3]'
+            expect: '[19.0, 17.484375, 7.404296875, 13.00048828125, 7.71685791015625, 14.0]'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)]; m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5)'
+            expect: '15.0'
+            say: 'Mit `omega` 1.5 geht jedes Pixel anderthalbmal so weit wie ohne.'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(7)] for y in range(6)]; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0), 1.5)'
+            expect: '13'
+            say: 'Mit `omega` 1.5 braucht es weniger Durchgänge als mit 1.'
+          - call: 'f = [[float((x * 7 + y * 13) % 20) for x in range(7)] for y in range(6)]; m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0), 1.5); round(f[2][3])'
+            expect: '9'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Gib `sweep` und `solve` einen vierten Parameter `omega`, der 1 ist,
+        wenn man ihn weglässt. `sweep` nimmt den neuen Wert nicht mehr direkt,
+        sondern geht das `omega`-Fache des Schritts dorthin:
+        `f[y][x] + omega * (neu - f[y][x])`. `solve` gibt `omega` an `sweep`
+        weiter, und `fill` und `clone` geben `sorOmega` an `solve`.
+      hint:
+        - |
+          Einen Standardwert schreibst du in Python `omega=1.0`, in Ruby `omega = 1.0`,
+          in JS `omega = 1` und in Dart als optionalen Parameter in eckigen Klammern,
+          `[double omega = 1]`.
+        - |
+          Die Änderung, die `sweep` zurückgibt, ist der Unterschied zwischen dem alten
+          und dem Wert, der jetzt wirklich in `f` steht.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5); f[1]'
+            expect: '[13.0, 15.0, 12.625, 1.109375, 11.166015625, 8.0]'
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5); f[3]'
+            expect: '[19.0, 17.484375, 7.404296875, 13.00048828125, 7.71685791015625, 14.0]'
+          - call: 'final f = List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(6, 5, 1, 1, 4, 3); sweep(f, m, grid(6, 5, 0.0), 1.5)'
+            expect: '15.0'
+            say: 'Mit `omega` 1.5 geht jedes Pixel anderthalbmal so weit wie ohne.'
+          - call: 'final f = List.generate(6, (y) => List.generate(7, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0), 1.5)'
+            expect: '13'
+            say: 'Mit `omega` 1.5 braucht es weniger Durchgänge als mit 1.'
+          - call: 'final f = List.generate(6, (y) => List.generate(7, (x) => ((x * 7 + y * 13) % 20).toDouble())); final m = box(7, 6, 1, 1, 5, 4); solve(f, m, grid(7, 6, 0.0), 1.5); f[2][3].round()'
+            expect: '9'
+
+  - id: omega
+    title: Wie weit?
+    prompt: |
+      Lass `solve` vor dem Ende ausgeben, wie viele Durchgänge es gebraucht
+      hat, und setz den Ballon mit `OMEGA` (in Dart `sorOmega`) 1.0, 1.5, 1.8,
+      1.9 und 1.95 in den Himmel. Was fällt dir an den Zahlen auf, und was
+      passiert mit 2.1?
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Mit 1.0", "Am wenigsten", "Mit 2.1"]
+    examples:
+      - |
+        Mit 1.0 braucht jeder Kanal einige hundert Durchgänge, der erste fast
+        tausend. Am wenigsten sind es mit 1.9, gut hundert; mit 1.95 sind es
+        wieder mehr. Mit 2.1 hört es nicht auf, bis die 5000 Durchgänge um
+        sind, und das Bild ist kaputt, weil jeder Schritt über das Ziel
+        hinausschießt und die Fehler wachsen.
+      - |
+        Mit 1.0 dauert es in Python fast acht Sekunden. Am wenigsten
+        Durchgänge braucht 1.9, etwa zehnmal weniger. Mit 2.1 wird es immer
+        schlimmer statt besser, die Werte springen hin und her.
+
+  - id: text-vorhersage
+    title: Text auf der Mauer
+    prediction: true
+    prompt: |
+      In `text.png` steht ein Wort auf hellem Papier. Du setzt das Rechteck um
+      das Wort mit `clone` auf die Mauer. Was wirst du sehen?
+    check:
+      type: choice
+      options:
+        - Das Wort auf einem verwaschenen Fleck, in dem die Ziegel und Fugen fehlen
+        - Das Wort direkt auf den Ziegeln, wie aufgemalt
+        - Das Papier mit dem Wort, mit einem Rand
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Im Rechteck übernimmt `clone` die Unterschiede aus `text.png`, und dort ist das Papier glatt. Die Fugen der Mauer kommen darin nicht vor.
+      - when: { picked: 2 }
+        say: Einen Rand gibt es nicht, der Rand des Rechtecks hat die Farben der Mauer. Aber innen fehlt etwas.
+
+  - id: gemischt
+    title: Gemischte Gradienten
+    file: poisson/poisson.js
+    prompt: |
+      Schreib `mixedGuidance(fs, g, x, y)` nach Gleichung (13): wie
+      `laplacian`, aber für jeden Nachbarn \\(q\\) zählt \\(f^\ast \_p - f^\ast \_q\\) aus `fs`,
+      wenn sein Betrag größer ist als der von \\(g\_p - g\_q\\), sonst
+      \\(g\_p - g\_q\\). Dann
+      schreib `cloneMixed(dest, src, mask)` wie `clone`, mit
+      `mixedGuidance` des Kanals von `dest` und des Kanals von `src`.
+      Danach: Wähl in `index.html` »mixed«.
+    hint:
+      - |
+        Für jeden Nachbarn: `d = fs[y][x] - fs[qy][qx]` und `s = g[y][x] - g[qy][qx]`.
+        Zur Summe kommt `d`, wenn der Betrag von `d` größer ist, sonst `s`.
+      - |
+        `cloneMixed` braucht den Kanal von `dest` zweimal: als `f`, das sich beim
+        Lösen ändert, und als `fs` für `mixedGuidance`. Rechne `b` aus, bevor du
+        `solve` aufrufst; dann ist `f` noch das ursprüngliche Ziel.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'mixedGuidance(Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)), Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 5 + y * 3) % 11)), 2, 2)'
+          expect: '-40.0'
+        - call: 'mixedGuidance(Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)), Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 5 + y * 3) % 11)), 3, 1)'
+          expect: '40.0'
+        - call: 'mixedGuidance(Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 7 + y * 13) % 20)), Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 5 + y * 3) % 11)), 0, 4)'
+          expect: '-15.0'
+        - call: 'mixedGuidance(Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 5 + y * 3) % 11)), Array.from({ length: 5 }, (_, y) => Array.from({ length: 6 }, (_, x) => (x * 5 + y * 3) % 11)), 4, 2)'
+          expect: '-11.0'
+          say: 'Sind `fs` und `g` gleich, ist es dasselbe wie `laplacian`.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const t = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); const r = cloneMixed(s, t, box(12, 10, 1, 3, 6, 7)); r[5]'
+          expect: '[[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225], [206, 129, 234]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const t = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); const r = cloneMixed(s, t, box(12, 10, 1, 3, 6, 7)); r[6]'
+          expect: '[[66, 0, 162], [103, 42, 171], [140, 84, 180], [177, 126, 189], [214, 168, 198], [252, 210, 207], [32, 252, 216], [69, 38, 225], [106, 80, 234], [143, 122, 243], [180, 164, 252], [217, 206, 5]]'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib `mixed_guidance(fs, g, x, y)` nach Gleichung (13): wie
+        `laplacian`, aber für jeden Nachbarn \\(q\\) zählt \\(f^\ast \_p - f^\ast \_q\\) aus `fs`,
+        wenn sein Betrag größer ist als der von \\(g\_p - g\_q\\), sonst
+        \\(g\_p - g\_q\\). Dann
+        schreib `clone_mixed(dest, src, mask)` wie `clone`, mit
+        `mixed_guidance` des Kanals von `dest` und des Kanals von `src`.
+        Danach: Führ `ruby run.rb mixed` aus und öffne `result.png`.
+      hint:
+        - |
+          Für jeden Nachbarn: `d = fs[y][x] - fs[qy][qx]` und `s = g[y][x] - g[qy][qx]`.
+          Zur Summe kommt `d`, wenn der Betrag von `d` größer ist, sonst `s`.
+        - |
+          `clone_mixed` braucht den Kanal von `dest` zweimal: als `f`, das sich beim
+          Lösen ändert, und als `fs` für `mixed_guidance`. Rechne `b` aus, bevor du
+          `solve` aufrufst; dann ist `f` noch das ursprüngliche Ziel.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 'mixed_guidance(Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }, Array.new(5) { |y| Array.new(6) { |x| ((x * 5 + y * 3) % 11).to_f } }, 2, 2)'
+            expect: '-40.0'
+          - call: 'mixed_guidance(Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }, Array.new(5) { |y| Array.new(6) { |x| ((x * 5 + y * 3) % 11).to_f } }, 3, 1)'
+            expect: '40.0'
+          - call: 'mixed_guidance(Array.new(5) { |y| Array.new(6) { |x| ((x * 7 + y * 13) % 20).to_f } }, Array.new(5) { |y| Array.new(6) { |x| ((x * 5 + y * 3) % 11).to_f } }, 0, 4)'
+            expect: '-15.0'
+          - call: 'mixed_guidance(Array.new(5) { |y| Array.new(6) { |x| ((x * 5 + y * 3) % 11).to_f } }, Array.new(5) { |y| Array.new(6) { |x| ((x * 5 + y * 3) % 11).to_f } }, 4, 2)'
+            expect: '-11.0'
+            say: 'Sind `fs` und `g` gleich, ist es dasselbe wie `laplacian`.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; t = Array.new(10) { |y| Array.new(12) { |x| [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] } }; r = clone_mixed(s, t, box(12, 10, 1, 3, 6, 7)); r[5]'
+            expect: '[[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225], [206, 129, 234]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; t = Array.new(10) { |y| Array.new(12) { |x| [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] } }; r = clone_mixed(s, t, box(12, 10, 1, 3, 6, 7)); r[6]'
+            expect: '[[66, 0, 162], [103, 42, 171], [140, 84, 180], [177, 126, 189], [214, 168, 198], [252, 210, 207], [32, 252, 216], [69, 38, 225], [106, 80, 234], [143, 122, 243], [180, 164, 252], [217, 206, 5]]'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib `mixed_guidance(fs, g, x, y)` nach Gleichung (13): wie
+        `laplacian`, aber für jeden Nachbarn \\(q\\) zählt \\(f^\ast \_p - f^\ast \_q\\) aus `fs`,
+        wenn sein Betrag größer ist als der von \\(g\_p - g\_q\\), sonst
+        \\(g\_p - g\_q\\). Dann
+        schreib `clone_mixed(dest, src, mask)` wie `clone`, mit
+        `mixed_guidance` des Kanals von `dest` und des Kanals von `src`.
+        Danach: Führ `python3 run.py mixed` aus und öffne `result.png`.
+      hint:
+        - |
+          Für jeden Nachbarn: `d = fs[y][x] - fs[qy][qx]` und `s = g[y][x] - g[qy][qx]`.
+          Zur Summe kommt `d`, wenn der Betrag von `d` größer ist, sonst `s`.
+        - |
+          `clone_mixed` braucht den Kanal von `dest` zweimal: als `f`, das sich beim
+          Lösen ändert, und als `fs` für `mixed_guidance`. Rechne `b` aus, bevor du
+          `solve` aufrufst; dann ist `f` noch das ursprüngliche Ziel.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 'mixed_guidance([[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)], [[float((x * 5 + y * 3) % 11) for x in range(6)] for y in range(5)], 2, 2)'
+            expect: '-40.0'
+          - call: 'mixed_guidance([[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)], [[float((x * 5 + y * 3) % 11) for x in range(6)] for y in range(5)], 3, 1)'
+            expect: '40.0'
+          - call: 'mixed_guidance([[float((x * 7 + y * 13) % 20) for x in range(6)] for y in range(5)], [[float((x * 5 + y * 3) % 11) for x in range(6)] for y in range(5)], 0, 4)'
+            expect: '-15.0'
+          - call: 'mixed_guidance([[float((x * 5 + y * 3) % 11) for x in range(6)] for y in range(5)], [[float((x * 5 + y * 3) % 11) for x in range(6)] for y in range(5)], 4, 2)'
+            expect: '-11.0'
+            say: 'Sind `fs` und `g` gleich, ist es dasselbe wie `laplacian`.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; t = [[[(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] for x in range(12)] for y in range(10)]; r = clone_mixed(s, t, box(12, 10, 1, 3, 6, 7)); r[5]'
+            expect: '[[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225], [206, 129, 234]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; t = [[[(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5] for x in range(12)] for y in range(10)]; r = clone_mixed(s, t, box(12, 10, 1, 3, 6, 7)); r[6]'
+            expect: '[[66, 0, 162], [103, 42, 171], [140, 84, 180], [177, 126, 189], [214, 168, 198], [252, 210, 207], [32, 252, 216], [69, 38, 225], [106, 80, 234], [143, 122, 243], [180, 164, 252], [217, 206, 5]]'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib `mixedGuidance(fs, g, x, y)` nach Gleichung (13): wie
+        `laplacian`, aber für jeden Nachbarn \\(q\\) zählt \\(f^\ast \_p - f^\ast \_q\\) aus `fs`,
+        wenn sein Betrag größer ist als der von \\(g\_p - g\_q\\), sonst
+        \\(g\_p - g\_q\\). Dann
+        schreib `cloneMixed(dest, src, mask)` wie `clone`, mit
+        `mixedGuidance` des Kanals von `dest` und des Kanals von `src`.
+        Danach: Führ `dart run run.dart mixed` aus und öffne `result.png`.
+      hint:
+        - |
+          Für jeden Nachbarn: `d = fs[y][x] - fs[qy][qx]` und `s = g[y][x] - g[qy][qx]`.
+          Zur Summe kommt `d`, wenn der Betrag von `d` größer ist, sonst `s`.
+        - |
+          `cloneMixed` braucht den Kanal von `dest` zweimal: als `f`, das sich beim
+          Lösen ändert, und als `fs` für `mixedGuidance`. Rechne `b` aus, bevor du
+          `solve` aufrufst; dann ist `f` noch das ursprüngliche Ziel.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'mixedGuidance(List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())), List.generate(5, (y) => List.generate(6, (x) => ((x * 5 + y * 3) % 11).toDouble())), 2, 2)'
+            expect: '-40.0'
+          - call: 'mixedGuidance(List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())), List.generate(5, (y) => List.generate(6, (x) => ((x * 5 + y * 3) % 11).toDouble())), 3, 1)'
+            expect: '40.0'
+          - call: 'mixedGuidance(List.generate(5, (y) => List.generate(6, (x) => ((x * 7 + y * 13) % 20).toDouble())), List.generate(5, (y) => List.generate(6, (x) => ((x * 5 + y * 3) % 11).toDouble())), 0, 4)'
+            expect: '-15.0'
+          - call: 'mixedGuidance(List.generate(5, (y) => List.generate(6, (x) => ((x * 5 + y * 3) % 11).toDouble())), List.generate(5, (y) => List.generate(6, (x) => ((x * 5 + y * 3) % 11).toDouble())), 4, 2)'
+            expect: '-11.0'
+            say: 'Sind `fs` und `g` gleich, ist es dasselbe wie `laplacian`.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final t = List.generate(10, (y) => List.generate(12, (x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); final r = cloneMixed(s, t, box(12, 10, 1, 3, 6, 7)); r[5]'
+            expect: '[[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225], [206, 129, 234]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final t = List.generate(10, (y) => List.generate(12, (x) => [(x * y * 3) % 256, (x * 29 + y * 7) % 256, 200 - x * 9 - y * 5])); final r = cloneMixed(s, t, box(12, 10, 1, 3, 6, 7)); r[6]'
+            expect: '[[66, 0, 162], [103, 42, 171], [140, 84, 180], [177, 126, 189], [214, 168, 198], [252, 210, 207], [32, 252, 216], [69, 38, 225], [106, 80, 234], [143, 122, 243], [180, 164, 252], [217, 206, 5]]'
+
+  - id: entfaerben
+    title: Grau bis auf eins
+    file: poisson/poisson.js
+    prompt: |
+      Schreib `decolor(picture, mask)` wie in Figure 11: alles grau bis auf
+      das, was in der Maske liegt. Das Ziel \\(f^\ast \\) ist das Bild in Graustufen
+      (`grey`), die Quelle das Bild selbst. Danach: Wähl in `index.html` »decolor«.
+    hint: |
+      Das ist eine Zeile: `clone` mit dem grauen Bild als `dest`.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[6]'
+          expect: '[[38, 38, 38], [75, 75, 75], [112, 112, 112], [148, 148, 148], [185, 185, 185], [222, 222, 222], [182, 182, 182], [69, 69, 69], [105, 105, 105], [142, 142, 142], [179, 179, 179], [186, 186, 186]]'
+          say: 'Außerhalb der Maske ist das Bild grau: dort gilt `grey(picture)`.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[1]'
+          expect: '[[6, 6, 6], [23, 23, 23], [39, 39, 39], [55, 55, 55], [84, 66, 66], [119, 74, 74], [171, 75, 75], [6, 59, 59], [59, 59, 59], [76, 76, 76], [92, 92, 92], [108, 108, 108]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[3]'
+          expect: '[[19, 19, 19], [44, 44, 44], [68, 68, 68], [92, 92, 92], [133, 110, 110], [187, 122, 122], [255, 115, 115], [89, 124, 124], [138, 138, 138], [162, 162, 162], [187, 187, 187], [211, 211, 211]]'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib `decolor(picture, mask)` wie in Figure 11: alles grau bis auf
+        das, was in der Maske liegt. Das Ziel \\(f^\ast \\) ist das Bild in Graustufen
+        (`grey`), die Quelle das Bild selbst. Danach: Führ `ruby run.rb decolor` aus und öffne `result.png`.
+      hint: |
+        Das ist eine Zeile: `clone` mit dem grauen Bild als `dest`.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[6]'
+            expect: '[[38, 38, 38], [75, 75, 75], [112, 112, 112], [148, 148, 148], [185, 185, 185], [222, 222, 222], [182, 182, 182], [69, 69, 69], [105, 105, 105], [142, 142, 142], [179, 179, 179], [186, 186, 186]]'
+            say: 'Außerhalb der Maske ist das Bild grau: dort gilt `grey(picture)`.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[1]'
+            expect: '[[6, 6, 6], [23, 23, 23], [39, 39, 39], [55, 55, 55], [84, 66, 66], [119, 74, 74], [171, 75, 75], [6, 59, 59], [59, 59, 59], [76, 76, 76], [92, 92, 92], [108, 108, 108]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[3]'
+            expect: '[[19, 19, 19], [44, 44, 44], [68, 68, 68], [92, 92, 92], [133, 110, 110], [187, 122, 122], [255, 115, 115], [89, 124, 124], [138, 138, 138], [162, 162, 162], [187, 187, 187], [211, 211, 211]]'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib `decolor(picture, mask)` wie in Figure 11: alles grau bis auf
+        das, was in der Maske liegt. Das Ziel \\(f^\ast \\) ist das Bild in Graustufen
+        (`grey`), die Quelle das Bild selbst. Danach: Führ `python3 run.py decolor` aus und öffne `result.png`.
+      hint: |
+        Das ist eine Zeile: `clone` mit dem grauen Bild als `dest`.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[6]'
+            expect: '[[38, 38, 38], [75, 75, 75], [112, 112, 112], [148, 148, 148], [185, 185, 185], [222, 222, 222], [182, 182, 182], [69, 69, 69], [105, 105, 105], [142, 142, 142], [179, 179, 179], [186, 186, 186]]'
+            say: 'Außerhalb der Maske ist das Bild grau: dort gilt `grey(picture)`.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[1]'
+            expect: '[[6, 6, 6], [23, 23, 23], [39, 39, 39], [55, 55, 55], [84, 66, 66], [119, 74, 74], [171, 75, 75], [6, 59, 59], [59, 59, 59], [76, 76, 76], [92, 92, 92], [108, 108, 108]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[3]'
+            expect: '[[19, 19, 19], [44, 44, 44], [68, 68, 68], [92, 92, 92], [133, 110, 110], [187, 122, 122], [255, 115, 115], [89, 124, 124], [138, 138, 138], [162, 162, 162], [187, 187, 187], [211, 211, 211]]'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib `decolor(picture, mask)` wie in Figure 11: alles grau bis auf
+        das, was in der Maske liegt. Das Ziel \\(f^\ast \\) ist das Bild in Graustufen
+        (`grey`), die Quelle das Bild selbst. Danach: Führ `dart run run.dart decolor` aus und öffne `result.png`.
+      hint: |
+        Das ist eine Zeile: `clone` mit dem grauen Bild als `dest`.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[6]'
+            expect: '[[38, 38, 38], [75, 75, 75], [112, 112, 112], [148, 148, 148], [185, 185, 185], [222, 222, 222], [182, 182, 182], [69, 69, 69], [105, 105, 105], [142, 142, 142], [179, 179, 179], [186, 186, 186]]'
+            say: 'Außerhalb der Maske ist das Bild grau: dort gilt `grey(picture)`.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[1]'
+            expect: '[[6, 6, 6], [23, 23, 23], [39, 39, 39], [55, 55, 55], [84, 66, 66], [119, 74, 74], [171, 75, 75], [6, 59, 59], [59, 59, 59], [76, 76, 76], [92, 92, 92], [108, 108, 108]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = decolor(s, box(12, 10, 4, 1, 7, 3)); r[3]'
+            expect: '[[19, 19, 19], [44, 44, 44], [68, 68, 68], [92, 92, 92], [133, 110, 110], [187, 122, 122], [255, 115, 115], [89, 124, 124], [138, 138, 138], [162, 162, 162], [187, 187, 187], [211, 211, 211]]'
+
+  - id: kacheln
+    title: Eine Kachel
+    file: poisson/poisson.js
+    prompt: |
+      Schreib `tileable(picture)` nach »Seamless tiling« in Abschnitt 4. Die
+      Maske ist alles außer dem Rand, die Quelle `g` das Bild selbst. Am Rand
+      ist \\(f^\ast \\) oben und unten der Mittelwert der obersten und der untersten
+      Zeile von `g`, links und rechts der Mittelwert der linken und der
+      rechten Spalte, und die vier Ecken bekommen den Mittelwert aller vier
+      Ecken. Gib das Ergebnis ohne seine letzte Zeile und seine letzte Spalte
+      zurück. Danach: Wähl in `index.html` »tile«.
+    hint:
+      - |
+        `box(width, height, 1, 1, width - 2, height - 2)` ist alles außer dem Rand.
+        Für jeden Kanal: `g` und `f` sind beide `channel(picture, c)`; dann änderst du
+        in `f` die Ränder, rechnest `b` mit `laplacian` von `g` und löst.
+      - |
+        `f[0][x]` und `f[height - 1][x]` bekommen beide `(g[0][x] + g[height - 1][x]) / 2`,
+        `f[y][0]` und `f[y][width - 1]` beide `(g[y][0] + g[y][width - 1]) / 2`. Die
+        Ecken setzt du zuletzt.
+    check:
+      type: javascript
+      file: poisson/poisson.js
+      cases:
+        - call: 'const s = Array.from({ length: 7 }, (_, y) => Array.from({ length: 7 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = tileable(s); [r.length, r[0].length]'
+          expect: '[6, 6]'
+          say: 'Ohne die letzte Zeile und die letzte Spalte ist das Bild eine Zeile niedriger und eine Spalte schmaler.'
+        - call: 'const s = Array.from({ length: 7 }, (_, y) => Array.from({ length: 7 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = tileable(s); r[0]'
+          expect: '[[80, 63, 108], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126]]'
+          say: 'Die oberste Zeile ist der Mittelwert der obersten und der untersten Zeile des Bildes.'
+        - call: 'const s = Array.from({ length: 7 }, (_, y) => Array.from({ length: 7 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = tileable(s); r[1]'
+          expect: '[[122, 21, 54], [109, 34, 83], [122, 47, 96], [142, 59, 103], [160, 67, 105], [164, 63, 96]]'
+        - call: 'const s = Array.from({ length: 7 }, (_, y) => Array.from({ length: 7 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const r = tileable(s); r[5]'
+          expect: '[[38, 105, 162], [76, 63, 120], [112, 59, 111], [146, 67, 113], [182, 79, 120], [227, 92, 133]]'
+    ruby:
+      file: poisson/poisson.rb
+      prompt: |
+        Schreib `tileable(picture)` nach »Seamless tiling« in Abschnitt 4. Die
+        Maske ist alles außer dem Rand, die Quelle `g` das Bild selbst. Am Rand
+        ist \\(f^\ast \\) oben und unten der Mittelwert der obersten und der untersten
+        Zeile von `g`, links und rechts der Mittelwert der linken und der
+        rechten Spalte, und die vier Ecken bekommen den Mittelwert aller vier
+        Ecken. Gib das Ergebnis ohne seine letzte Zeile und seine letzte Spalte
+        zurück. Danach: Führ `ruby run.rb tile` aus und öffne `result.png`.
+      hint:
+        - |
+          `box(width, height, 1, 1, width - 2, height - 2)` ist alles außer dem Rand.
+          Für jeden Kanal: `g` und `f` sind beide `channel(picture, c)`; dann änderst du
+          in `f` die Ränder, rechnest `b` mit `laplacian` von `g` und löst.
+        - |
+          `f[0][x]` und `f[height - 1][x]` bekommen beide `(g[0][x] + g[height - 1][x]) / 2`,
+          `f[y][0]` und `f[y][width - 1]` beide `(g[y][0] + g[y][width - 1]) / 2`. Die
+          Ecken setzt du zuletzt.
+      check:
+        type: ruby
+        file: poisson/poisson.rb
+        cases:
+          - call: 's = Array.new(7) { |y| Array.new(7) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = tileable(s); [r.size, r[0].size]'
+            expect: '[6, 6]'
+            say: 'Ohne die letzte Zeile und die letzte Spalte ist das Bild eine Zeile niedriger und eine Spalte schmaler.'
+          - call: 's = Array.new(7) { |y| Array.new(7) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = tileable(s); r[0]'
+            expect: '[[80, 63, 108], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126]]'
+            say: 'Die oberste Zeile ist der Mittelwert der obersten und der untersten Zeile des Bildes.'
+          - call: 's = Array.new(7) { |y| Array.new(7) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = tileable(s); r[1]'
+            expect: '[[122, 21, 54], [109, 34, 83], [122, 47, 96], [142, 59, 103], [160, 67, 105], [164, 63, 96]]'
+          - call: 's = Array.new(7) { |y| Array.new(7) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; r = tileable(s); r[5]'
+            expect: '[[38, 105, 162], [76, 63, 120], [112, 59, 111], [146, 67, 113], [182, 79, 120], [227, 92, 133]]'
+    python:
+      file: poisson/poisson.py
+      prompt: |
+        Schreib `tileable(picture)` nach »Seamless tiling« in Abschnitt 4. Die
+        Maske ist alles außer dem Rand, die Quelle `g` das Bild selbst. Am Rand
+        ist \\(f^\ast \\) oben und unten der Mittelwert der obersten und der untersten
+        Zeile von `g`, links und rechts der Mittelwert der linken und der
+        rechten Spalte, und die vier Ecken bekommen den Mittelwert aller vier
+        Ecken. Gib das Ergebnis ohne seine letzte Zeile und seine letzte Spalte
+        zurück. Danach: Führ `python3 run.py tile` aus und öffne `result.png`.
+      hint:
+        - |
+          `box(width, height, 1, 1, width - 2, height - 2)` ist alles außer dem Rand.
+          Für jeden Kanal: `g` und `f` sind beide `channel(picture, c)`; dann änderst du
+          in `f` die Ränder, rechnest `b` mit `laplacian` von `g` und löst.
+        - |
+          `f[0][x]` und `f[height - 1][x]` bekommen beide `(g[0][x] + g[height - 1][x]) / 2`,
+          `f[y][0]` und `f[y][width - 1]` beide `(g[y][0] + g[y][width - 1]) / 2`. Die
+          Ecken setzt du zuletzt.
+      check:
+        type: python
+        file: poisson/poisson.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(7)] for y in range(7)]; r = tileable(s); [len(r), len(r[0])]'
+            expect: '[6, 6]'
+            say: 'Ohne die letzte Zeile und die letzte Spalte ist das Bild eine Zeile niedriger und eine Spalte schmaler.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(7)] for y in range(7)]; r = tileable(s); r[0]'
+            expect: '[[80, 63, 108], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126]]'
+            say: 'Die oberste Zeile ist der Mittelwert der obersten und der untersten Zeile des Bildes.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(7)] for y in range(7)]; r = tileable(s); r[1]'
+            expect: '[[122, 21, 54], [109, 34, 83], [122, 47, 96], [142, 59, 103], [160, 67, 105], [164, 63, 96]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(7)] for y in range(7)]; r = tileable(s); r[5]'
+            expect: '[[38, 105, 162], [76, 63, 120], [112, 59, 111], [146, 67, 113], [182, 79, 120], [227, 92, 133]]'
+    dart:
+      file: poisson/poisson.dart
+      prompt: |
+        Schreib `tileable(picture)` nach »Seamless tiling« in Abschnitt 4. Die
+        Maske ist alles außer dem Rand, die Quelle `g` das Bild selbst. Am Rand
+        ist \\(f^\ast \\) oben und unten der Mittelwert der obersten und der untersten
+        Zeile von `g`, links und rechts der Mittelwert der linken und der
+        rechten Spalte, und die vier Ecken bekommen den Mittelwert aller vier
+        Ecken. Gib das Ergebnis ohne seine letzte Zeile und seine letzte Spalte
+        zurück. Danach: Führ `dart run run.dart tile` aus und öffne `result.png`.
+      hint:
+        - |
+          `box(width, height, 1, 1, width - 2, height - 2)` ist alles außer dem Rand.
+          Für jeden Kanal: `g` und `f` sind beide `channel(picture, c)`; dann änderst du
+          in `f` die Ränder, rechnest `b` mit `laplacian` von `g` und löst.
+        - |
+          `f[0][x]` und `f[height - 1][x]` bekommen beide `(g[0][x] + g[height - 1][x]) / 2`,
+          `f[y][0]` und `f[y][width - 1]` beide `(g[y][0] + g[y][width - 1]) / 2`. Die
+          Ecken setzt du zuletzt.
+      check:
+        type: dart
+        file: poisson/poisson.dart
+        cases:
+          - call: 'final s = List.generate(7, (y) => List.generate(7, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = tileable(s); [r.length, r[0].length]'
+            expect: '[6, 6]'
+            say: 'Ohne die letzte Zeile und die letzte Spalte ist das Bild eine Zeile niedriger und eine Spalte schmaler.'
+          - call: 'final s = List.generate(7, (y) => List.generate(7, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = tileable(s); r[0]'
+            expect: '[[80, 63, 108], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126]]'
+            say: 'Die oberste Zeile ist der Mittelwert der obersten und der untersten Zeile des Bildes.'
+          - call: 'final s = List.generate(7, (y) => List.generate(7, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = tileable(s); r[1]'
+            expect: '[[122, 21, 54], [109, 34, 83], [122, 47, 96], [142, 59, 103], [160, 67, 105], [164, 63, 96]]'
+          - call: 'final s = List.generate(7, (y) => List.generate(7, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final r = tileable(s); r[5]'
+            expect: '[[38, 105, 162], [76, 63, 120], [112, 59, 111], [146, 67, 113], [182, 79, 120], [227, 92, 133]]'
+
+  - id: schweigt
+    title: Über 255
+    prompt: |
+      `combine` begrenzt jeden Wert auf 0 bis 255. Wie kann beim Lösen ein
+      Wert über 255 oder unter 0 herauskommen, obwohl `dest` und `src` nur
+      Werte von 0 bis 255 haben? Denk an einen hellen Ballon vor einem
+      dunklen Himmel, den du in einen hellen Himmel setzt.
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Der Ballon ist", "Am Rand", "Deshalb"]
+    examples:
+      - |
+        Der Ballon ist viel heller als sein dunkler Himmel, und `clone`
+        übernimmt diesen Unterschied. Am Rand muss das Ergebnis aber so hell
+        sein wie der neue, helle Himmel. Deshalb liegt der Ballon noch einmal
+        um den ganzen Unterschied darüber, und das kann über 255 gehen.
+      - |
+        Der Ballon ist um 150 heller als sein Himmel. Am Rand beginnt das
+        Ergebnis beim neuen Himmel, der schon 200 hat. Deshalb kommt innen
+        etwa 350 heraus, was es als Farbe nicht gibt, und `combine` macht
+        255 daraus. Das Paper sagt dazu nichts.
+
+  - id: steckbrief
+    title: Steckbrief
+    prompt: |
+      Fass das Paper in vier Sätzen zusammen: das Problem, die Idee, das
+      Ergebnis und eine Grenze, die du beim Nachbauen gefunden hast.
+    check:
+      type: reflection
+      min_words: 40
+    sentence_starters: ["Das Problem war, dass", "Die Idee des Papers ist,", "Dabei kommt heraus, dass", "Eine Grenze ist,"]
+    examples:
+      - |
+        Das Problem war, dass man beim Einfügen eines Ausschnitts in ein
+        anderes Bild den Rand sieht, wenn man nicht sehr genau ausschneidet.
+        Die Idee von Pérez, Gangnet und Blake ist, nicht die Farben zu
+        übernehmen, sondern nur ihre Unterschiede, und am Rand die Farben
+        des Ziels festzuhalten; das ist eine Poisson-Gleichung. Dabei kommt
+        heraus, dass der Ballon ohne Rand im Abendhimmel hängt und sogar
+        dessen Licht annimmt. Eine Grenze ist, dass sich auch Farben ändern,
+        die man behalten will, wie beim roten Ballon.
+      - |
+        Das Problem war, Teile eines Bildes zu ändern oder einzufügen, ohne
+        dass man eine Naht sieht. Die Idee von Pérez, Gangnet und Blake ist,
+        das Innere aus den Werten am Rand und einer Führung zu berechnen,
+        mit einem Gleichungssystem, das Gauss-Seidel löst. Dabei kommt
+        heraus, dass dieselbe Rechnung einfügt, entfärbt und Kacheln macht.
+        Eine Grenze ist, dass es in Python mit ω = 1 viel zu lange dauert.
+
+  - id: rot
+    title: Der rote Ballon
+    prompt: |
+      Ruf `decolor` mit dem Foto des Ballons auf, `balloon.png`, und der Maske
+      `ellipse(224, 175, 85, 106, 52, 54)` (in Ruby, Python und Dart musst du
+      dafür `run` um eine Zeile ergänzen, in JS die Datei `viewer.js`). Der
+      Ballon ist danach rot statt lila. Erklär, warum.
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Am Rand der Maske", "Der Himmel ist", "Deshalb"]
+    examples:
+      - |
+        Am Rand der Maske muss das Ergebnis grau sein wie der graue Himmel.
+        Der Himmel ist aber im Foto tiefblau, mit viel Blau und fast keinem
+        Rot. Deshalb kommt im ganzen Inneren Rot dazu und Blau weg, damit es
+        am Rand grau wird, und aus Lila wird Rot.
+      - |
+        Am Rand der Maske gilt das graue Bild. Der Himmel ist blau, sein Grau
+        hat mehr Rot und weniger Blau als er. Deshalb verschiebt `clone` die
+        Farben des ganzen Ballons um diesen Unterschied. Bei der Telefonzelle
+        ist die Straße fast grau, da ändert sich wenig.
+
+  - id: eigene
+    title: Eine eigene Montage
+    extra: true
+    prompt: |
+      Mach zwei Fotos, eines mit etwas, das du einfügen willst (dein Mäppchen,
+      eine Tasse, ein Schild), und eines, in das es soll. Verkleinere beide auf
+      etwa 300 Pixel Breite, speichere sie als PNG und setz das eine mit
+      `clone` oder `clone_mixed` (in JS und Dart `cloneMixed`) ins andere; dafür ergänzt du `run` um eine
+      Szene. Beschreib, was du genommen hast, wie du die Maske gewählt hast
+      und was gut und was nicht gut aussieht.
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Ich habe", "Die Maske", "Gut aussieht", "Nicht gut"]
+    examples:
+      - |
+        Ich habe meine Tasse vom Schreibtisch in ein Foto vom Schulhof
+        gesetzt. Die Maske ist eine Ellipse, etwas größer als die Tasse. Gut
+        aussieht, dass man keinen Rand sieht. Nicht gut ist, dass die Tasse
+        grau wurde, weil der Schulhof grau ist.
+      - |
+        Ich habe ein Schild mit meinem Namen auf eine Holztür gesetzt, mit
+        dem gemischten Verfahren. Die Maske ist ein Rechteck um den Text.
+        Gut aussieht, dass die Maserung durch die Buchstaben läuft. Nicht gut
+        ist, dass der Text dunkler ist als auf dem Papier.

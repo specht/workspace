@@ -605,3 +605,28 @@ content-aware-fill:
         quote: "Photoshop CS5 was launched on April 12, 2010."
   - text: Lies das Paper zu PatchMatch
     none: eine Einladung zum Lesen, der Link führt zur Seite des Papers bei der Princeton University
+healing-brush:
+  - text: Healing Brush, Photoshop 7, 2002
+    sources:
+      - url: https://doi.org/10.1145/882262.882269
+        quote: "The first one is Adobe® Photoshop® 7's Healing Brush [Adobe® 2002]. … ADOBE®. 2002. Photoshop® 7.0 User Guide. Adobe Systems Incorporated."
+  - text: Pérez, Gangnet und Blake vergleichen ihr Verfahren mit diesem Pinsel aus Photoshop 7 und schreiben, dass sie nicht wissen, wie er funktioniert und ob er eine Poisson-Gleichung löst
+    sources:
+      - url: https://doi.org/10.1145/882262.882269
+        quote: "To the best of our knowledge, the technique used by this tool has not been published. Therefore, we don't know whether or not it uses a Poisson solver."
+  - text: Ein Jahr später beschrieb ihn Todor Georgiev, der das Werkzeug bei Adobe entwickelt hatte
+    sources:
+      - url: https://download.gimp.org/references/Photoshop_Healing_Brush_a_Tool_for_Seamless_Clonin.pdf
+        quote: "Photoshop Healing Brush: a Tool for Seamless Cloning … Todor Georgiev, Adobe Systems"
+      - url: https://en.wikipedia.org/wiki/Todor_Georgiev
+        quote: "He is the author of the Healing Brush tool in Adobe Photoshop … Photoshop Healing Brush: A Tool for Seamless Cloning … May 2004"
+  - text: Der Healing Brush löst Schritt für Schritt eine Gleichung vierter Ordnung, deren Lösung am Rand nicht nur ohne Sprung, sondern auch ohne Knick in das Bild übergeht
+    sources:
+      - url: https://download.gimp.org/references/Photoshop_Healing_Brush_a_Tool_for_Seamless_Clonin.pdf
+        quote: "Healing is performed by constructing iterative solutions to a fourth order partial differential equation. Its solutions follow the spatial variations between pixels in a sampled area, while at the same time are continuous and have continuous derivatives at the boundary. Poisson Editing is only continuous at the boundary."
+  - text: Poisson Editing nennt er ein ähnliches Verfahren
+    sources:
+      - url: https://download.gimp.org/references/Photoshop_Healing_Brush_a_Tool_for_Seamless_Clonin.pdf
+        quote: "A similar image processing algorithm, called Poisson Editing, was later proposed in [8]."
+  - text: Lies Georgievs Paper
+    none: eine Einladung zum Lesen, der Link führt zu einer Kopie des Papers auf dem Server von GIMP

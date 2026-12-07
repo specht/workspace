@@ -1,0 +1,7 @@
+name: poisson
+description: Poisson Image Editing, nach Pérez, Gangnet und Blake (SIGGRAPH 2003)
+publish_to: none
+environment:
+  sdk: ^3.5.0
+dependencies:
+  image: ^4.2.0

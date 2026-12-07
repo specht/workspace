@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poisson Image Editing</title>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 1.5em; background: #f4f5f7; color: #1f2937; }
+    h1 { font-size: 1.3em; margin: 0 0 0.8em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; align-items: center; margin-bottom: 1em; }
+    .controls label { display: flex; gap: 0.5em; align-items: center; }
+    .pictures { display: flex; flex-wrap: wrap; gap: 1.5em; align-items: flex-start; }
+    figure { margin: 0; }
+    figcaption { font-size: 0.9em; color: #4b5563; margin-top: 0.3em; max-width: 480px; }
+    figcaption a { color: inherit; }
+    canvas { display: block; image-rendering: pixelated; background: #fff; max-width: 100%; }
+    #status { font-size: 0.95em; min-height: 1.4em; }
+    #status.problem { color: #b91c1c; }
+</style>
+</head>
+<body>
+<h1>Poisson Image Editing</h1>
+
+<div class="controls">
+    <label for="scene">Bild
+        <select id="scene">
+            <option value="moon">moon: fill, der Mond</option>
+            <option value="floe">floe: fill, die Eisscholle</option>
+            <option value="water">water: clone, Wasser von daneben</option>
+            <option value="paste">paste: der Ballon hineinkopiert</option>
+            <option value="balloon">balloon: clone, der Ballon</option>
+            <option value="text">text: clone, Text auf der Mauer</option>
+            <option value="mixed">mixed: cloneMixed, Text auf der Mauer</option>
+            <option value="decolor">decolor: die Telefonzelle</option>
+            <option value="repeat">repeat: die Kaffeebohnen zwei mal zwei</option>
+            <option value="tile">tile: tileable, zwei mal zwei</option>
+        </select>
+    </label>
+</div>
+
+<div class="pictures">
+    <figure><canvas id="original"></canvas><figcaption id="credit">Das Bild</figcaption></figure>
+    <figure><canvas id="result"></canvas><figcaption id="result-caption">Das Ergebnis</figcaption></figure>
+</div>
+
+<p id="status"></p>
+
+<script src="poisson.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

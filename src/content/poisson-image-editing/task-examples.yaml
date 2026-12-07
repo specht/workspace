@@ -1,0 +1,258 @@
+# Beispiele für die Prüfungen von »Poisson Image Editing«: Die Lösung in
+# stufen/ muss jede Prüfung bestehen, die Dateien vom Anfang
+# (src/static/poisson-image-editing) keine. Erzeugt von bilder/make_tasks.py.
+format: 1
+activity: poisson-image-editing
+examples:
+  nachbarn:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-fill.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-fill.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-fill.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-fill.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+  durchgang:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-fill.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-fill.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-fill.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-fill.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+  loesen:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-fill.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-fill.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-fill.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-fill.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+  fuellen:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-fill.js }
+      - files: { poisson/poisson.js: stufen/poisson-clone.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-fill.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-clone.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-fill.py }
+        - files: { poisson/poisson.py: stufen/poisson-clone.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-fill.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-clone.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+  laplace:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-clone.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-fill.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-clone.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-fill.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-clone.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-fill.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-clone.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-fill.dart }
+  klonen:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-clone.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-fill.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-clone.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-fill.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-clone.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-fill.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-clone.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-fill.dart }
+  relaxation:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-clone.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-clone.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-clone.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-clone.dart }
+  gemischt:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-clone.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-clone.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-clone.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-clone.dart }
+  entfaerben:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-clone.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-clone.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-clone.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-clone.dart }
+  kacheln:
+    pass:
+      - files: { poisson/poisson.js: stufen/poisson.js }
+    fail:
+      - files: { poisson/poisson.js: ../../static/poisson-image-editing/poisson.js }
+      - files: { poisson/poisson.js: stufen/poisson-clone.js }
+    ruby:
+      pass:
+        - files: { poisson/poisson.rb: stufen/poisson.rb }
+      fail:
+        - files: { poisson/poisson.rb: ../../static/poisson-image-editing/poisson.rb }
+        - files: { poisson/poisson.rb: stufen/poisson-clone.rb }
+    python:
+      pass:
+        - files: { poisson/poisson.py: stufen/poisson.py }
+      fail:
+        - files: { poisson/poisson.py: ../../static/poisson-image-editing/poisson.py }
+        - files: { poisson/poisson.py: stufen/poisson-clone.py }
+    dart:
+      pass:
+        - files: { poisson/poisson.dart: stufen/poisson.dart }
+      fail:
+        - files: { poisson/poisson.dart: ../../static/poisson-image-editing/poisson.dart }
+        - files: { poisson/poisson.dart: stufen/poisson-clone.dart }

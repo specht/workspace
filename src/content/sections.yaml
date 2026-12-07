@@ -341,6 +341,7 @@
     - morphing
     - sphere-tracing
     - image-quilting
+    - poisson-image-editing
 
 - key: terminal
   label: Terminal & Git

@@ -146,7 +146,7 @@ All are free to read. ACM has been fully open access since 1 January 2026
 | 4 | 1992 | Thaddeus Beier, Shawn Neely, »Feature-Based Image Metamorphosis«, Computer Graphics 26(2), SIGGRAPH ’92 | ACM, [10.1145/133994.134003](https://doi.org/10.1145/133994.134003) | From formula to code: notation, parameters, the paper’s pseudocode | A strip of the portraits morphing into each other |
 | 5 | 1996 | John C. Hart, »Sphere Tracing: A Geometric Method for the Antialiased Ray Tracing of Implicit Surfaces«, The Visual Computer 12(10) | Springer is not free; the author’s manuscript of July 1994, uploaded by him to [ResearchGate](https://www.researchgate.net/publication/2792108) | Reading notation; a preprint is not the published version | A scene with soft shadows and shapes melting into each other |
 | 6 | 2001 | Alexei A. Efros, William T. Freeman, »Image Quilting for Texture Synthesis and Transfer«, SIGGRAPH 2001 | ACM, [10.1145/383259.383296](https://doi.org/10.1145/383259.383296); the author’s [PDF](https://people.eecs.berkeley.edu/~efros/research/quilting/quilting.pdf) | Reproducing a figure (Figure 2 a, b, c), and going beyond the paper (seamless tiles) | Three bands (wall, pebbles, coffee), each a photo continued by quilting |
-| 7 | 2003 | Patrick Pérez, Michel Gangnet, Andrew Blake, »Poisson Image Editing«, ACM Transactions on Graphics 22(3), SIGGRAPH 2003 | ACM, [10.1145/882262.882269](https://doi.org/10.1145/882262.882269) | Hard maths with tips: gradients, a system of equations, iteration | Pasted directly with a visible frame beside seamless |
+| 7 | 2003 | Patrick Pérez, Michel Gangnet, Andrew Blake, »Poisson Image Editing«, ACM Transactions on Graphics 22(3), SIGGRAPH 2003 | ACM, [10.1145/882262.882269](https://doi.org/10.1145/882262.882269) | Hard maths with tips: gradients, a system of equations, iteration | A balloon pasted with its blue sky beside the same balloon cloned into a sunset |
 | 8 | 2007 | Shai Avidan, Ariel Shamir, »Seam Carving for Content-Aware Image Resizing«, ACM Transactions on Graphics 26(3), SIGGRAPH 2007 | ACM, [10.1145/1276377.1276390](https://doi.org/10.1145/1276377.1276390) | Reading on their own, little guidance | A wide photo and its narrowed version, the seams in red between them |
 
 - **Heckbert instead of Floyd and Steinberg.** Floyd and Steinberg’s
@@ -403,6 +403,73 @@ one after the other, each depending on those before it.
   wall (Tupungato, CC BY 3.0), coffee beans (»Roasted coffee beans
   (14562943389)«, Andreas Poike, CC BY 2.0).
 
+## Pérez, Gangnet and Blake (2003), the seventh activity (built, 7 December 2026)
+
+»Poisson Image Editing« (`poisson-image-editing`), from ACM (open access,
+[10.1145/882262.882269](https://doi.org/10.1145/882262.882269); six pages).
+Ruby, Python, Dart and JS; no shader (decided with the maintainer, 7 December
+2026): Gauss–Seidel updates one pixel after the other, on the graphics chip
+it would need Jacobi with two textures in turn, much machinery for this paper.
+
+- **What students build:** the neighbours N_p, one Gauss–Seidel sweep of
+  Equation (7) with the right-hand side b (the membrane, Equation 2, is
+  b = 0), sweeps until no pixel changes by `LIMIT` = 0.01 any more, the hole
+  filled with the membrane (the moon vanishes from a plain sky, an ice floe
+  leaves a blurred patch: the paper's reason for a guidance field); the
+  discrete Laplacian of the source, seamless cloning (Equations 9 and 10):
+  water from 50 pixels beside the floe (concealment, Figure 2; 50 continued
+  the reflections best of six shifts tried) and the balloon in the
+  sunset sky; over-relaxation (the paper's »Gauss-Seidel iteration with
+  successive overrelaxation«): 997 sweeps with ω = 1, 108 with 1.9, more
+  again with 1.95 (measured, the balloon, Python 7.8 s against 1.2 s); mixed
+  gradients (Equation 13): text on a brick wall, Figure 6; selection editing
+  (Section 4): a phone box in colour in a grey street (Figure 11) and a
+  tileable texture (Figure 12) from the coffee beans of »Image Quilting«:
+  the pebbles repeated two by two showed hardly an edge, so the comparison
+  said nothing; the coffee beans show edges, and after `tileable` a soft
+  strip where the border is the mean of two rows (told on the page, with a
+  pointer back to Image Quilting). Texture flattening, illumination changes
+  and recolouring are only told.
+- **Where the paper is silent:** when to stop iterating; values outside 0 to
+  255 (clamped); the tile: the paper sets north and south to the mean of
+  both, but the corners touch no pixel of Ω, and the tile must drop its last
+  row and column, which equal the first.
+- **Why the balloon turns red** when everything but it goes grey: cloning
+  keeps differences, and the deep blue sky becoming grey shifts the inside by
+  (+70, −10, −90). Figure 11 works because green leaves are barely
+  saturated. Kept as a puzzle in »Üben und knobeln«; the decolouring itself
+  uses the phone box, whose street is grey already.
+- **Checks with exact numbers:** the checks compare floats exactly (Dart
+  within 1e-9), so the cases use whole numbers away from the border, where
+  one or two sweeps give multiples of a power of ¼, exact in any order of
+  adding; ω = 1.5 in the checks, not 1.9; after a whole solve only rounded
+  pixels. `fill` and `clone` must give the same pixels with ω = 1 and with
+  `OMEGA`, so their checks pass before and after the chapter on
+  over-relaxation (asserted in the generator).
+- **Checks found by search:** after a whole solve the stopping rule leaves
+  errors up to about 0.03, and different ω leave different ones; the masks
+  of the picture checks were searched so that every checked value lies at
+  least 0.1 from a half for every ω from 1 to 1.95 (`fill` and `clone` on
+  `box(12, 10, 1, 1, 5, 5)`, the tile on a 7 × 7 picture).
+- **Formulas** in the page's text with KaTeX (`\\(`…`\\)`, Equation (7)
+  displayed); `\ast` instead of `*` in formulas, so that Markdown sees no
+  emphasis.
+- **Person box** for Andrew Blake (photo Ed Miller, 2014, CC BY-SA 4.0); no
+  free photos of Pérez and Gangnet. **History box** »Healing Brush«: the
+  paper did not know how Photoshop 7's tool worked; Todor Georgiev (Adobe)
+  published it in 2004, a fourth-order equation, and calls Poisson Editing a
+  similar algorithm (his paper from GIMP's server). OpenCV has
+  `seamlessClone` since 3.0 (2015), citing the paper (checked in the
+  sources and the 3.0.0 tag).
+- **Photos** (Wikimedia Commons, free): the glacier lake Jökulsárlón (Kenny
+  Muir, CC BY 2.0), a hot-air balloon with the moon (Tomascastelazo, CC BY-SA
+  3.0), a phone box in Chester (David Hillas, Geograph, CC BY-SA 2.0), the
+  brick wall and the coffee beans of »Image Quilting«; the text is
+  generated.
+- **The card:** the lake at sunset with the same balloon twice: on the left
+  pasted with the blue sky around it, on the right cloned, pink in the light
+  of the sunset.
+
 ## The arc of every activity
 
 The same eight parts each time; the guidance gets thinner from paper to
@@ -545,7 +612,9 @@ licence.
    maintainer and deployed (7 December 2026).
 2. Hart (sphere tracing, 1996) and Efros–Freeman (image quilting, 2001)
    built; the maintainer looks at them.
-3. Next: Pérez, Gangnet and Blake, »Poisson Image Editing« (2003).
+3. Pérez, Gangnet and Blake, »Poisson Image Editing« (2003): built; the
+   maintainer looks at it.
+4. Next: Avidan and Shamir, »Seam Carving« (2007).
 
 ## Open
 

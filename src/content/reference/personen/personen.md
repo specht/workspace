@@ -1238,6 +1238,18 @@ Hinter <code>grep</code>, Git, dem Web und dem kürzesten Weg im Navi stehen Men
 </div>
 <!-- /part -->
 
+<!-- year: 1956 -->
+<!-- part: blake -->
+### Andrew Blake
+
+<div class='person'>
+<img src='blake.webp' alt='Andrew Blake 2014: ein Mann mit grauem Haar in grauem Sakko und gestreiftem Hemd, leicht lächelnd.'>
+<p><strong>Andrew Blake</strong> (geboren 1956), britischer Informatiker. Er erforschte in Edinburgh und Oxford, wie Computer Bilder verstehen, und ging 1999 zu Microsoft Research in Cambridge, wo er die Gruppe für Computer Vision gründete. Dort entstand 2003 mit Patrick Pérez und Michel Gangnet »Poisson Image Editing«.</p>
+<p>Die Kinect der Xbox erkennt, wie Menschen vor ihr stehen, mit einem Verfahren, das er 2011 mit Kollegen von Microsoft veröffentlichte.</p>
+<p class='person-credit'>Foto: Ed Miller, 2014, CC BY-SA 4.0, zugeschnitten (<a href='https://commons.wikimedia.org/wiki/File:Andrew_Blake.jpg'>Wikimedia Commons</a>)</p>
+</div>
+<!-- /part -->
+
 <!-- year: 1957 -->
 <!-- part: abrash -->
 ### Michael Abrash
