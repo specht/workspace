@@ -359,6 +359,36 @@ first contact with ray marching on the GPU for those who come without it.
   (Appendix E) is left out: its Lipschitz formula is garbled in the scan of
   the manuscript.
 
+## Efros and Freeman (2001), the sixth activity (planned, 7 December 2026)
+
+»Image Quilting« (`image-quilting`), from the authors' PDF on Efros's page
+(six pages). Ruby, Python, Dart and JS; no shader: the blocks are placed
+one after the other, each depending on those before it.
+
+- **What students build** (the paper's numbering): random blocks
+  (Figure 2a); the error in the overlap (L2 on pixel values, overlap 1/6 of
+  the block); a block chosen at random among those within 1.1 × the best
+  error (2.2); the minimum error boundary cut by dynamic programming,
+  Equation (1), first on a small error surface; the whole quilt.
+- **The goal: seamless textures.** The output wraps around like a torus:
+  the last column's blocks also overlap the first column, the last row's
+  the first row, with a cut there too, so the texture tiles without a seam
+  (for a game, a website background). The paper does not do this; it goes
+  into »Wo das Paper schweigt«. Prototyped: no seam where four tiles meet.
+- **No texture transfer.** Section 3 (Feynman in rice) is told on the page,
+  not built: portraits from coffee and rice were tried at length (Grace
+  Hopper, Alan Turing, Katherine Johnson; several coffee photos; equalised
+  and contrast-boosted correspondence maps, four passes) and never looked
+  convincing; the maintainer decided against it.
+- **Speed:** the runners try candidate blocks only every few pixels and
+  keep the textures small, so a quilt takes seconds in Python.
+- **The card:** three bands (bricks, pebbles, coffee), each starting with
+  the photo and continued to the right of a thin line with blocks from that
+  photo alone.
+- **Photos** (Wikimedia Commons, free): pebbles (Quim Gil, CC0), a brick
+  wall (Tupungato, CC BY 3.0), coffee beans (»Roasted coffee beans
+  (14562943389)«, Andreas Poike, CC BY 2.0).
+
 ## The arc of every activity
 
 The same eight parts each time; the guidance gets thinner from paper to
