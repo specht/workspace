@@ -10,8 +10,8 @@ Das zweite Paper des Journal Clubs: Lernende lesen Ken Perlins »An Image Synthe
 <tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/median-cut-dithering'>Median Cut und Dithering</a>, für das Lesen in Durchgängen und die Arbeit mit Runner und Bild. Eine der vier Sprachen mit Funktionen, Schleifen und Listen; Ableitungen von Polynomen für die Kurve (die Tipps rechnen den Weg vor). Für den Shader genügt, was die Seite sagt; wer die Aktivität <a href='/glsl'>GLSL</a> kennt, ist schneller.</td></tr>
 <tr><th>Sprache</th><td>Ruby oder Python stellst du auf der <a href='/klasse'>Klassenseite</a> unter »Sprachen der Klasse« ein, auch Dart oder JavaScript an die erste Stelle. Eine Aufgabe, in einer Sprache gelöst, gilt in jeder. Der Shader ist für alle GLSL.</td></tr>
 <tr><th>Ablauf</th><td><ul>
-<li><b>1. Doppelstunde:</b> der Fund, die Vorhersage, der erste Durchgang (drei Eigenschaften, Reihenfolge), Einrichten, das Gleichungssystem für die Kurve und <code>fade</code>, <code>lerp</code>, <code>corner</code>.</li>
-<li><b>2. Doppelstunde:</b> Noise, das Bild davon, warum Mischen und Auswerten vertauscht werden dürfen; Oktaven und Turbulenz, der Unterschied im Bild.</li>
+<li><b>1. Doppelstunde:</b> der Fund, die Vorhersage, der erste Durchgang (drei Eigenschaften, Reihenfolge), Einrichten, <code>fade</code> erst geradlinig, <code>lerp</code>, <code>corner</code>.</li>
+<li><b>2. Doppelstunde:</b> Noise, geradlinig gemischt, und das Bild mit seinen Kanten; das Gleichungssystem für die glatte Kurve, <code>fade</code> neu, das Bild noch einmal; warum Mischen und Auswerten vertauscht werden dürfen; Oktaven und Turbulenz, der Unterschied im Bild.</li>
 <li><b>3. Doppelstunde:</b> die Farbkurve, langweiliger Marmor, Marmor, Wolken, Corona.</li>
 <li><b>4. Doppelstunde:</b> der Shader, die wandernde Corona; Wo das Paper schweigt, was danach kam, der Steckbrief; für Schnelle die Kurve von 2002 und ein eigenes Holz.</li>
 </ul></td></tr>
@@ -19,8 +19,8 @@ Das zweite Paper des Journal Clubs: Lernende lesen Ken Perlins »An Image Synthe
 <tr><th>Prüfung</th><td><ul>
 <li>Dreizehn Aufgaben rufen Funktionen aus <code>perlin/textures.*</code> im Workspace auf, als Gast, der nichts verändern kann, und vergleichen auf drei Stellen gerundet; Farben auf ganze Zahlen. Eine prüft, ob Noise an einer Grenze zwischen zwei Zellen keinen Sprung macht.</li>
 <li>Zwei Aufgaben lesen <code>noise.frag</code>: Der Shader muss sich übersetzen lassen, und bestimmte Teile müssen darin stehen (die Kurve, <code>lattice</code>, <code>floor</code>, <code>fade</code>, der Betrag, <code>iTime</code>). Ob die Corona schön aussieht, sieht man in der Vorschau.</li>
-<li>Eine Rechnung: Aus den vier Bedingungen an die Kurve stellen die Lernenden ein Gleichungssystem auf und geben den Koeffizienten von \\(t^3\\) ein (−2); die Tipps führen in drei Stufen hin. Danach schreiben sie <code>fade</code> mit ihrem Polynom. Die Kurve mit ihrer Formel zeigt die Seite erst, wenn <code>fade</code> gelöst ist.</li>
-<li>Zwei Fragen zum Text, zwei Vorhersagen, eine Frage zum Bild, drei Reflexionen.</li>
+<li>Eine Rechnung: Aus den vier Bedingungen an die Kurve stellen die Lernenden ein Gleichungssystem auf und geben den Koeffizienten von \\(t^3\\) ein (−2); die Tipps führen in drei Stufen hin. Vorher haben sie Noise mit einem geradlinigen <code>fade</code> gebaut und im Bild die Kanten an den Gitterlinien gesehen; die Prüfung von <code>noise</code> nimmt nur Punkte auf ganzen und halben Stellen der Zelle, wo beide Kurven dasselbe geben, und lässt beides gelten. Danach schreiben sie <code>fade</code> mit ihrem Polynom. Die Kurve mit ihrer Formel zeigt die Seite erst, wenn <code>fade</code> gelöst ist.</li>
+<li>Zwei Fragen zum Text, zwei Vorhersagen, zwei Fragen zum Bild (die Kanten von Noise ohne glatte Kurve, die Kanten der Turbulenz), vier Reflexionen, eine davon für Schnelle.</li>
 </ul></td></tr>
 </table>
 
@@ -42,7 +42,7 @@ Das zweite Paper des Journal Clubs: Lernende lesen Ken Perlins »An Image Synthe
 #### Was schiefgeht
 
 - **Noise springt an den Zellgrenzen:** Eine Ecke ist vertauscht, oder <code>corner</code> rechnet den Abstand zum falschen Gitterpunkt aus. Die Prüfung »Noise« sagt es mit einem Fall genau an einer Grenze.
-- **Das Bild von <code>noise</code> ist kariert:** <code>lerp</code> statt <code>fade</code> beim Mischen; dann ist Noise an den Gitterlinien geknickt.
+- **Das Bild von <code>noise</code> bleibt kariert, auch mit der glatten Kurve:** <code>noise</code> mischt mit <code>x - ix</code> statt mit <code>fade(x - ix)</code>; dann ist Noise an den Gitterlinien weiter geknickt. Die Prüfung von <code>noise</code> merkt es nicht (auf halben Stellen ist beides gleich), die Bilder schon.
 - **<code>turbulence</code> hört nicht auf:** <code>scale</code> wird verdoppelt statt halbiert, oder die Bedingung ist <code>scale &lt; pixel</code>.
 - **<code>spline(1, …)</code> bricht ab:** Bei <code>t = 1</code> gibt es keine Farbe nach der letzten; der zweite Tipp sagt es.
 - **Ruby: <code>Integer</code> statt Kommazahl:** <code>x / 2</code> mit einer ganzen Zahl teilt ganzzahlig; die Prüfungen rufen mit Kommazahlen auf, eigene Versuche oft nicht.

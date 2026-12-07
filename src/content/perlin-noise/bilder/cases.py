@@ -19,7 +19,11 @@ spec = {
     'fade': [('fade', [0], 'num'), ('fade', [1], 'num'), ('fade', [0.5], 'num'), ('fade', [0.25], 'num'), ('fade', [0.9], 'num')],
     'lerp': [('lerp', [2, 10, 0.25], 'num'), ('lerp', [-1, 1, 0.5], 'num'), ('lerp', [3, 7, 0], 'num'), ('lerp', [3, 7, 1], 'num')],
     'corner': [('corner', [2, 3, 2, 3], 'num'), ('corner', [2, 3, 2.5, 3.25], 'num'), ('corner', [-1, 3, -0.5, 3.5], 'num')],
-    'noise': [('noise', [2, 3], 'num'), ('noise', [2.5, 3.25], 'num'), ('noise', [-1.6, 4.2], 'num'), ('noise', [0.3, 0.7], 'num'), ('noise', [[2.9999, 3.5], [3.0001, 3.5]], 'diff')],
+    # straight line first: these hold for fade(t) = t as for the smooth curve
+    'geradlinig': [('fade', [0], 'num'), ('fade', [0.5], 'num'), ('fade', [1], 'num')],
+    # only whole and half positions in the cell, where fade(t) = t and the
+    # smooth curve agree: noise passes with either
+    'noise': [('noise', [2, 3], 'num'), ('noise', [2.5, 3.5], 'num'), ('noise', [-1.5, 4], 'num'), ('noise', [0.5, 2.5], 'num'), ('noise', [[2.9999, 3.5], [3.0001, 3.5]], 'diff')],
     'fractal': [('fractal', [1.3, 2.7, 1], 'num'), ('fractal', [1.3, 2.7, 4], 'num'), ('fractal', [0.4, 5.1, 6], 'num')],
     'turbulence': [('turbulence', [1.3, 2.7, 0.1], 'num'), ('turbulence', [1.3, 2.7, 2], 'num'), ('turbulence', [0.4, 5.1, 0.01], 'num')],
     'spline': [('spline', [0.25, SPL], 'color'), ('spline', [0.75, SPL], 'color'), ('spline', [-1, SPL], 'color'), ('spline', [1, SPL], 'color'), ('spline', [2, SPL], 'color')],

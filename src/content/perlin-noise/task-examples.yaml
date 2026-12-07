@@ -4,26 +4,54 @@
 format: 1
 activity: perlin-noise
 examples:
-  fade:
+  geradlinig:
     pass:
       - files: { perlin/textures.js: stufen/textures.js }
+      - files: { perlin/textures.js: stufen/textures-linear.js }
     fail:
       - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
     ruby:
       pass:
         - files: { perlin/textures.rb: stufen/textures.rb }
+        - files: { perlin/textures.rb: stufen/textures-linear.rb }
       fail:
         - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
     python:
       pass:
         - files: { perlin/textures.py: stufen/textures.py }
+        - files: { perlin/textures.py: stufen/textures-linear.py }
       fail:
         - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
     dart:
       pass:
         - files: { perlin/textures.dart: stufen/textures.dart }
+        - files: { perlin/textures.dart: stufen/textures-linear.dart }
       fail:
         - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+  fade:
+    pass:
+      - files: { perlin/textures.js: stufen/textures.js }
+    fail:
+      - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
+      - files: { perlin/textures.js: stufen/textures-linear.js }
+    ruby:
+      pass:
+        - files: { perlin/textures.rb: stufen/textures.rb }
+      fail:
+        - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
+        - files: { perlin/textures.rb: stufen/textures-linear.rb }
+    python:
+      pass:
+        - files: { perlin/textures.py: stufen/textures.py }
+      fail:
+        - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
+        - files: { perlin/textures.py: stufen/textures-linear.py }
+    dart:
+      pass:
+        - files: { perlin/textures.dart: stufen/textures.dart }
+      fail:
+        - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
+        - files: { perlin/textures.dart: stufen/textures-linear.dart }
   lerp:
     pass:
       - files: { perlin/textures.js: stufen/textures.js }
@@ -67,21 +95,25 @@ examples:
   noise:
     pass:
       - files: { perlin/textures.js: stufen/textures.js }
+      - files: { perlin/textures.js: stufen/textures-linear.js }
     fail:
       - files: { perlin/textures.js: ../../static/perlin-noise/textures.js }
     ruby:
       pass:
         - files: { perlin/textures.rb: stufen/textures.rb }
+        - files: { perlin/textures.rb: stufen/textures-linear.rb }
       fail:
         - files: { perlin/textures.rb: ../../static/perlin-noise/textures.rb }
     python:
       pass:
         - files: { perlin/textures.py: stufen/textures.py }
+        - files: { perlin/textures.py: stufen/textures-linear.py }
       fail:
         - files: { perlin/textures.py: ../../static/perlin-noise/textures.py }
     dart:
       pass:
         - files: { perlin/textures.dart: stufen/textures.dart }
+        - files: { perlin/textures.dart: stufen/textures-linear.dart }
       fail:
         - files: { perlin/textures.dart: ../../static/perlin-noise/textures.dart }
   fractal:

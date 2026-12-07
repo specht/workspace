@@ -180,32 +180,10 @@ Hashfunktion, die Perlin H nennt; welche, sagt er nicht. Bei dir gibt sie
 `lattice(ix, iy)`, aus einer Tabelle, die in jeder Sprache dieselbe ist.
 
 Zwischen den Gitterpunkten mischt Perlin die Gleichungen mit einer glatten
-Kurve, »eg. cubic polynomial«. Auch welche, sagt er nicht. Das findest du
-selbst heraus.
+Kurve, »eg. cubic polynomial«. Auch welche, sagt er nicht. Fang einfacher an:
+Misch geradlinig und schau, was dabei herauskommt.
 
-Die Kurve gibt das Gewicht beim Mischen: bei 0 ganz die eine Gleichung, bei 1
-ganz die andere. Mischt man geradlinig, ist Noise an jedem Gitterpunkt
-geknickt, und man sähe das Gitter im Bild als Muster aus Quadraten. Die Kurve
-muss also bei \\(t = 0\\) den Wert 0 haben und bei \\(t = 1\\) den Wert 1, und an
-beiden Enden muss sie waagerecht sein, damit sie ohne Knick an die nächste
-Zelle anschließt.
-
-<img class='drawing' src='bedingungen.svg' alt='Ein Koordinatensystem mit t von 0 bis 1 nach rechts und den Werten 0 bis 1 nach oben. Unten links ein Punkt bei 0 mit einem kurzen waagerechten orangen Strich, beschriftet: Wert 0, waagerecht. Oben rechts ein Punkt bei 1, ebenso: Wert 1, waagerecht. Dazwischen ein Fragezeichen, keine Kurve.'>
-
-Ein Polynom dritten Grades hat vier Zahlen, die man wählen kann, und die
-Kurve hat vier Bedingungen. Das passt: Jede Bedingung wird eine Gleichung.
-
-_task(gleichungssystem)
-
-_task(fade)
-
-<!-- after: fade -->
-<img class='drawing' src='fade.svg' alt='Zwei Kurven von 0 bis 1: gestrichelt eine gerade Linie, blau die Kurve 3t² minus 2t³, die bei 0 und bei 1 waagerecht anfängt und endet, in der Mitte steiler als die Gerade.'>
-
-Deine Kurve ist \\(3t^2 - 2t^3\\): an den Enden flach, in der Mitte steiler als
-die Gerade. Gemischt wird mit `fade` als Gewicht: erst die glatte Kurve, dann
-das Mischen selbst.
-<!-- /after -->
+_task(geradlinig)
 
 _task(lerp)
 
@@ -228,11 +206,66 @@ bei, und `fade` gibt an dieser Ecke das volle Gewicht.
 
 _task(noise)
 
-<img class='full fit-width' src='noise.webp' alt='Ein graues Bild aus weichen hellen und dunklen Flecken, alle ungefähr gleich groß, ohne Kanten.' style='max-width: 400px'>
+_task(kariert)
 
-So sieht Noise aus, x und y von 0 bis 6: weiche Flecken, ungefähr so groß wie
-eine Zelle des Gitters. Perlin rechnet dabei anders als du, mit den
-Koeffizienten der Gleichungen statt mit ihren Werten.
+<!-- after: kariert -->
+<img class='full fit-width' src='noise-linear.webp' alt='Ein graues Bild aus hellen und dunklen Flecken. Durch das Bild laufen gerade waagerechte und senkrechte Kanten im Abstand einer Zelle: Man sieht das Gitter als Muster aus Quadraten.' style='max-width: 400px'>
+
+Geradlinig gemischt ist Noise an jeder Gitterlinie geknickt: Die Steigung
+springt dort von einem Wert auf einen anderen, und das Auge sieht jeden Knick
+als Kante. Dafür braucht Perlin die glatte Kurve.
+<!-- /after -->
+
+<!-- language: ruby -->
+<!-- stage: stufen/textures-linear.rb as textures.rb -->
+<!-- /language -->
+<!-- language: python -->
+<!-- stage: stufen/textures-linear.py as textures.py -->
+<!-- /language -->
+<!-- language: dart -->
+<!-- stage: stufen/textures-linear.dart as textures.dart -->
+<!-- /language -->
+<!-- language: javascript -->
+<!-- stage: stufen/textures-linear.js as textures.js -->
+<!-- /language -->
+
+### Die glatte Kurve
+
+Die Kurve gibt das Gewicht beim Mischen: bei 0 ganz die eine Gleichung, bei 1
+ganz die andere. Damit kein Knick entsteht, muss sie bei \\(t = 0\\) den Wert 0
+haben und bei \\(t = 1\\) den Wert 1, und an beiden Enden muss sie waagerecht
+sein. Dann schließt jede Zelle ohne Knick an die nächste an.
+
+<img class='drawing' src='bedingungen.svg' alt='Ein Koordinatensystem mit t von 0 bis 1 nach rechts und den Werten 0 bis 1 nach oben. Unten links ein Punkt bei 0 mit einem kurzen waagerechten orangen Strich, beschriftet: Wert 0, waagerecht. Oben rechts ein Punkt bei 1, ebenso: Wert 1, waagerecht. Dazwischen ein Fragezeichen, keine Kurve.'>
+
+Ein Polynom dritten Grades hat vier Zahlen, die man wählen kann, und die
+Kurve hat vier Bedingungen. Das passt: Jede Bedingung wird eine Gleichung.
+
+_task(gleichungssystem)
+
+_task(fade)
+
+<!-- after: fade -->
+<img class='drawing' src='fade.svg' alt='Zwei Kurven von 0 bis 1: gestrichelt eine gerade Linie, blau die Kurve 3t² minus 2t³, die bei 0 und bei 1 waagerecht anfängt und endet, in der Mitte steiler als die Gerade.'>
+
+Deine Kurve ist \\(3t^2 - 2t^3\\): an den Enden flach, in der Mitte steiler als
+die Gerade.
+
+<div class='gallery'>
+<figure>
+<img src='noise-linear.webp' alt='Noise, geradlinig gemischt: helle und dunkle Flecken mit geraden Kanten entlang der Gitterlinien.'>
+<figcaption>geradlinig gemischt</figcaption>
+</figure>
+<figure>
+<img src='noise.webp' alt='Dasselbe Noise mit der glatten Kurve: weiche helle und dunkle Flecken, alle ungefähr gleich groß, ohne Kanten.'>
+<figcaption>mit der glatten Kurve</figcaption>
+</figure>
+</div>
+
+Die Kanten sind weg: weiche Flecken, ungefähr so groß wie eine Zelle des
+Gitters. Perlin rechnet dabei anders als du, mit den Koeffizienten der
+Gleichungen statt mit ihren Werten.
+<!-- /after -->
 
 _task(gleich)
 

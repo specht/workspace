@@ -121,36 +121,10 @@ TASKS = [
         - Erst entlang z, dann entlang y, dann entlang x
       correct: 0
 '''),
-    dict(id='gleichungssystem', title='Ein Gleichungssystem', raw='''
-    prompt: |
-      Ein Polynom dritten Grades ist \\\\(f(t) = a t^3 + b t^2 + c t + d\\\\), mit vier
-      Unbekannten. Stell für jede der vier Bedingungen eine Gleichung auf und
-      löse das Gleichungssystem. Welchen Wert hat a?
-    hint:
-      - |
-        Zwei Bedingungen handeln von Werten: \\\\(f(0) = 0\\\\) und \\\\(f(1) = 1\\\\). Zwei
-        handeln von der Steigung, der Ableitung \\\\(f'(t) = 3a t^2 + 2b t + c\\\\):
-        \\\\(f'(0) = 0\\\\) und \\\\(f'(1) = 0\\\\).
-      - |
-        Setz \\\\(t = 0\\\\) ein: Fast alles fällt weg, und es bleiben \\\\(d = 0\\\\) und
-        \\\\(c = 0\\\\). Bei \\\\(t = 1\\\\) bleiben zwei Gleichungen für a und b.
-      - |
-        Es sind \\\\(a + b = 1\\\\) und \\\\(3a + 2b = 0\\\\). Aus der ersten folgt
-        \\\\(b = 1 - a\\\\); setz das in die zweite ein.
-    check:
-      type: number
-      expect: -2
-    feedback:
-      - when: { equals: 2 }
-        say: Fast, aber das Vorzeichen stimmt nicht. Setz deine Zahlen in \\\\(3a + 2b = 0\\\\) ein.
-      - when: { equals: 3 }
-        say: Das ist b. Gefragt ist a, die Zahl vor \\\\(t^3\\\\).
-'''),
-    dict(id='fade', title='Die glatte Kurve', code='fade', prompt='''
-Schreib in `{f}` die Funktion `fade(t)`: das Polynom, das du eben bestimmt
-hast. Bei `t = 0` ist es 0, bei `t = 1` ist es 1, und an beiden Enden ist es
-waagerecht.''',
-         hints=['''Setz a und b aus dem Gleichungssystem in \\\\(a t^3 + b t^2\\\\) ein; \\\\(c\\\\) und \\\\(d\\\\) sind 0.''']),
+    dict(id='geradlinig', title='Erst geradlinig', code='geradlinig', prompt='''
+Fang einfach an: Schreib in `{f}` die Funktion `fade(t)` so, dass sie `t`
+zurückgibt, geradlinig von 0 nach 1. Die glatte Kurve, die Perlin meint,
+kommt später.'''),
     dict(id='lerp', title='Mischen', code='lerp', prompt='''
 Schreib die Funktion `lerp(a, b, t)`: bei `t = 0` ist sie `a`, bei `t = 1`
 ist sie `b`, dazwischen geht sie gleichmäßig von `a` nach `b`.'''),
@@ -181,13 +155,60 @@ beiden Zahlen und dem Gradienten ist es ein Skalarprodukt.''',
     dict(id='noise', title='Noise', code='noise', prompt='''
 Schreib `noise(x, y)`: Such die Zelle des Gitters, in der `(x, y)` liegt,
 rechne die Gleichungen ihrer vier Ecken an `(x, y)` aus und misch sie wie
-Perlin, erst in x, dann in y, mit `fade` als glatter Kurve. Danach:
+Perlin, erst in x, dann in y, mit `fade` als Gewicht. Danach:
 {run}''', run='noise',
          hints=['''Die Ecke unten links ist {floor} und dasselbe für `y`. Die anderen
 drei Ecken liegen eins weiter rechts, eins weiter oben, oder beides.''',
                 '''`u = fade(x - ix)` und `v = fade(y - iy)` sagen, wie weit es in der
 Zelle nach rechts und nach oben geht. Misch erst die beiden unteren Ecken
 mit `u`, dann die beiden oberen, dann die beiden Ergebnisse mit `v`.''']),
+    dict(id='kariert', title='Was siehst du?', raw='''
+    prompt: |
+      Schau dir dein Bild von `noise` an, gemischt mit dem geradlinigen
+      `fade`. Was fällt auf?
+    check:
+      type: choice
+      options:
+        - Gerade helle und dunkle Linien, waagerecht und senkrecht, wie ein Gitter aus Quadraten
+        - Weiche Flecken ohne Kanten
+        - Ein Rauschen, in dem jedes Pixel anders ist
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Schau genauer hin, am besten aus etwas Abstand. Wo Noise von einer Zelle in die nächste geht, siehst du eine gerade Kante.
+      - when: { picked: 2 }
+        say: Benachbarte Pixel haben fast dieselbe Farbe; Noise ist an jeder Stelle stetig.
+'''),
+    dict(id='gleichungssystem', title='Ein Gleichungssystem', raw='''
+    prompt: |
+      Ein Polynom dritten Grades ist \\\\(f(t) = a t^3 + b t^2 + c t + d\\\\), mit vier
+      Unbekannten. Stell für jede der vier Bedingungen eine Gleichung auf und
+      löse das Gleichungssystem. Welchen Wert hat a?
+    hint:
+      - |
+        Zwei Bedingungen handeln von Werten: \\\\(f(0) = 0\\\\) und \\\\(f(1) = 1\\\\). Zwei
+        handeln von der Steigung, der Ableitung \\\\(f'(t) = 3a t^2 + 2b t + c\\\\):
+        \\\\(f'(0) = 0\\\\) und \\\\(f'(1) = 0\\\\).
+      - |
+        Setz \\\\(t = 0\\\\) ein: Fast alles fällt weg, und es bleiben \\\\(d = 0\\\\) und
+        \\\\(c = 0\\\\). Bei \\\\(t = 1\\\\) bleiben zwei Gleichungen für a und b.
+      - |
+        Es sind \\\\(a + b = 1\\\\) und \\\\(3a + 2b = 0\\\\). Aus der ersten folgt
+        \\\\(b = 1 - a\\\\); setz das in die zweite ein.
+    check:
+      type: number
+      expect: -2
+    feedback:
+      - when: { equals: 2 }
+        say: Fast, aber das Vorzeichen stimmt nicht. Setz deine Zahlen in \\\\(3a + 2b = 0\\\\) ein.
+      - when: { equals: 3 }
+        say: Das ist b. Gefragt ist a, die Zahl vor \\\\(t^3\\\\).
+'''),
+    dict(id='fade', title='Die glatte Kurve', code='fade', prompt='''
+Schreib in `{f}` die Funktion `fade(t)` neu: das Polynom, das du eben
+bestimmt hast. Bei `t = 0` ist es 0, bei `t = 1` ist es 1, und an beiden
+Enden ist es waagerecht. Danach: {run}''', run='noise',
+         hints=['''Setz a und b aus dem Gleichungssystem in \\\\(a t^3 + b t^2\\\\) ein; \\\\(c\\\\) und \\\\(d\\\\) sind 0.''']),
     dict(id='gleich', title='Koeffizienten oder Werte?', raw='''
     prompt: |
       Perlin mischt die Koeffizienten der vier Gleichungen und rechnet die
