@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The lattice of »Marmor, Wolken und Feuer«: a permutation of 0 to 255 and
+"""The lattice of »Perlin Noise«: a permutation of 0 to 255 and
 256 triples of whole numbers from -128 to 127, from random.Random(1985),
 printed as the given part of the starter in each language, so that every
 language gets the same numbers and the checks the same results.

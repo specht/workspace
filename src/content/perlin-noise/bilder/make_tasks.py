@@ -392,7 +392,7 @@ def block(task, lang, base):
     return '\n'.join(lines)
 
 
-out = ['# Aufgaben zu »Marmor, Wolken und Feuer« (Journal Club 2: Perlin 1985).',
+out = ['# Aufgaben zu »Perlin Noise« (Journal Club 2: Perlin 1985).',
        '# Format: docs/aufgaben.md; die Aufgaben in JavaScript, darunter die Fassungen',
        '# in Ruby, Python und Dart. Erzeugt aus den Rechnungen von stufen/textures.py.',
        'format: 1', 'activity: perlin-noise', 'tasks:']

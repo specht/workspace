@@ -1,4 +1,4 @@
-// Ein Foto in 16 Farben, nach Paul Heckbert, »Color Image Quantization for
+// Median Cut und Dithering, nach Paul Heckbert, »Color Image Quantization for
 // Frame Buffer Display« (SIGGRAPH 1982).
 //
 // Eine Farbe ist eine Liste [r, g, b] mit Werten von 0 bis 255, zum Beispiel

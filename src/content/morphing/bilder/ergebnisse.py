@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The warped face of »Ein Gesicht wird ein anderes«: the girl (portrait-01)
+"""The warped face of »Morphing«: the girl (portrait-01)
 warped onto the lines of the old woman (portrait-05) at t = 1, 480 x 480
 pixels, as warped.webp. Gleichungen (1) to (4) and the pseudocode for many
 lines as in stufen/morph.py, with numpy for all pixels at once; a few pixels

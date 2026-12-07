@@ -1,4 +1,4 @@
-// Marmor, Wolken und Feuer: die Vorlage, nach Ken Perlin,
+// Perlin Noise: die Vorlage, nach Ken Perlin,
 // »An Image Synthesizer« (SIGGRAPH 1985), in zwei statt drei Dimensionen.
 
 // Gegeben, nicht ändern: die Zufallszahlen des Gitters (Perlins H).

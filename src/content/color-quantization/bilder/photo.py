@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The two photos of »Ein Foto in 16 Farben«, from Wikimedia Commons:
+"""The two photos of »Median Cut und Dithering«, from Wikimedia Commons:
 
 - street.png: »Colorful neon street signs in Kabukichō, Shinjuku, Tokyo«,
   Basile Morin, 2019, CC BY-SA 4.0. Hundreds of small, bright signs on a

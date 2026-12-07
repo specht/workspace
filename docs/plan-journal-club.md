@@ -14,7 +14,7 @@ Built on the branch `journal-club`:
 - the Handbuch page »Ein Paper lesen« (`reference/papers`, in its own
   section before »Personen«), with three drawings of the passes
   (`bilder/durchgaenge.py`);
-- the first activity, »Ein Foto in 16 Farben« (`color-quantization`,
+- the first activity, »Median Cut und Dithering« (`color-quantization`,
   Heckbert 1982), and the section »Journal Club« with it in the catalog,
   after »Software entwerfen«. The section entered the catalog with one card
   because an activity outside the catalog is not served at all (404), so
@@ -25,7 +25,7 @@ A demo page with all eight papers, each with a small live implementation
 (Claude artifact, private to the maintainer), shows what students would
 build; its code is a starting point for the teasers and widgets.
 
-### »Ein Foto in 16 Farben« (color-quantization)
+### »Median Cut und Dithering« (color-quantization)
 
 - **Four languages** (Ruby, Python, Dart, JavaScript; `languages:` in the
   meta block, the base tasks in JavaScript with `ruby:`, `python:`, `dart:`
@@ -105,6 +105,10 @@ build; its code is a starting point for the teasers and widgets.
   ideas build on each other (the minimal cut of image quilting before the
   seams of seam carving).
 - **Start easy, but every paper exciting**, each with a teaser picture.
+- **Titles are the technical term** (the maintainer, 7 December 2026):
+  »Median Cut und Dithering«, »Perlin Noise«, »Boids«, »Morphing«, the
+  words students meet again in other texts and programs; the card's text
+  and the teaser carry the story.
 - **No paper overlay on the card** (tried and dropped, 7 December 2026): the
   top of the first page laid on the teaser read as a white rectangle, not as
   a paper, and was too small on a phone. The teasers stay pictures only.
@@ -154,7 +158,7 @@ All are free to read. ACM has been fully open access since 1 January 2026
   a photo), the nearest colour of the palette, and the redrawn picture.
   Heckbert first described median cut in his bachelor’s thesis (1980), as
   the paper says itself: a paper that grew from a student’s work. His
-  dithering is not quite theirs (see »Ein Foto in 16 Farben« above).
+  dithering is not quite theirs (see »Median Cut und Dithering« above).
 - **Hart is the only optional paper**: it needs the GLSL activity
   (`requires:`), so a course without shaders skips it without a gap.
 - **Later candidates:** Turner Whitted, »An Improved Illumination Model
@@ -211,7 +215,7 @@ Read from the paper itself (the maintainer downloaded it):
   fixed gradients instead of 256 random ones, which bunch up (NVIDIA GPU
   Gems, chapter 5, by Perlin). Timings in the paper: the flame about 10
   minutes a frame on a Gould SEL 32/87, the marble vase about 20 minutes.
-- **Built:** »Marmor, Wolken und Feuer« (`perlin-noise`), in the catalog
+- **Built:** »Perlin Noise« (`perlin-noise`), in the catalog
   after Heckbert. 23 tasks, 13 code tasks in four languages (expected
   values from `bilder/cases.py`, the tasks written by `bilder/make_tasks.py`:
   edit the texts there), two shader tasks; 114 examples, all as expected in
@@ -269,7 +273,7 @@ maintainer downloaded it):
   modified versions of the original software, bats and penguins; »The
   Lion King« (1994) a wildebeest stampede (Reynolds' page). No award on
   his page: none on ours.
-- **Built:** »Ein Schwarm aus drei Regeln« (`boids`), in the catalog after
+- **Built:** »Boids« (`boids`), in the catalog after
   Perlin. 17 tasks, 8 code tasks (`bilder/make_tasks.py`), 30 examples, all
   as expected. A text-only person box for Reynolds (no free photo on
   Commons), every sentence with a source. The teaser (`bilder/teaser.html`,
@@ -281,7 +285,7 @@ maintainer downloaded it):
 
 ## Beier and Neely (1992), the fourth activity (built, 7 December 2026)
 
-»Ein Gesicht wird ein anderes« (`morphing`), in Ruby, Python, Dart and JS,
+»Morphing« (`morphing`), in Ruby, Python, Dart and JS,
 then GLSL. Read from the paper (Princeton's copy): reverse mapping (3.1),
 equations (1) to (4), the footnote on the distance to a directed segment,
 the pseudocode for several lines, two ways to move lines (3.4), 720 × 486
@@ -439,7 +443,7 @@ licence.
 
 ## Steps
 
-1. The maintainer looks at »Ein Foto in 16 Farben« on the development
+1. The maintainer looks at »Median Cut und Dithering« on the development
    site; the form of the series follows from what changes there.
 2. Perlin, Reynolds and Beier–Neely built; the maintainer looks at them.
 3. Hart (sphere tracing, 1996) next, optional, GLSL.

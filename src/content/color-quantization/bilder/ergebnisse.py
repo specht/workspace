@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pictures of results for »Ein Foto in 16 Farben«, computed by the rules of
+"""Pictures of results for »Median Cut und Dithering«, computed by the rules of
 stufen/quantize.js (vectorised): the street with eight fixed colours, with
 the Popularity Algorithm and with median cut (16 colours each), the aurora
 with median cut (16 colours, the bands) and with dithering. Each 600 pixels

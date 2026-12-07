@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drawings of »Ein Foto in 16 Farben«:
+"""Drawings of »Median Cut und Dithering«:
 
 - abstand.svg: two colours as points in the red-green plane, their
   differences as the sides of a right triangle (blue is the third)

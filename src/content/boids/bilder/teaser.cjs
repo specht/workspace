@@ -1,4 +1,4 @@
-// Rendert teaser.html (Titelbild von »Ein Schwarm aus drei Regeln«) mit
+// Rendert teaser.html (Titelbild von »Boids«) mit
 // Playwright zu ../teaser.webp. Aus e2e/ heraus, wo Playwright installiert ist:
 //   cd e2e && node ../src/content/boids/bilder/teaser.cjs
 const path = require('path');

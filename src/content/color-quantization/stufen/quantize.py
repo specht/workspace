@@ -1,4 +1,4 @@
-# Ein Foto in 16 Farben: alle Funktionen fertig, nach Heckbert,
+# Median Cut und Dithering: alle Funktionen fertig, nach Heckbert,
 # »Color Image Quantization for Frame Buffer Display« (SIGGRAPH 1982).
 # Eine Farbe ist eine Liste [r, g, b] mit Werten von 0 bis 255, ein Bild
 # eine Liste von Farben, Zeile für Zeile.

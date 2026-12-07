@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The starter data of »Ein Gesicht wird ein anderes«: portrait-01 and
+"""The starter data of »Morphing«: portrait-01 and
 portrait-05 of the Journal Club (generated portraits, made for morphing),
 256 x 256 pixels, and the 57 pairs of lines of src/scripts/journal-club/
 morph-lines.json scaled to them, as lines.json:

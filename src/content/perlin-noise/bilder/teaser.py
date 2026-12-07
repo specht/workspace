@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The card of »Marmor, Wolken und Feuer«: marble, clouds and corona side by
+"""The card of »Perlin Noise«: marble, clouds and corona side by
 side, 1600 x 900, computed by the formulas of stufen/textures.py (the same
 lattice table, fade, noise, turbulence and colours), vectorised with numpy.
 

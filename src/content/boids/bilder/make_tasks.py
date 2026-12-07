@@ -252,5 +252,5 @@ T.append('''  - id: faecher
         im ganzen Schwarm. Ein Fach sollte so groß sein wie der Radius; kleiner
         hieße mehr Fächer prüfen, größer mehr Boids vergleichen.
 ''')
-open('tasks.yaml', 'w').write("# Aufgaben zu »Ein Schwarm aus drei Regeln« (Journal Club 3: Reynolds 1987).\n# Format: docs/aufgaben.md; JavaScript, im Ordner /workspace/boids.\nformat: 1\nactivity: boids\ntasks:\n" + '\n'.join(T))
+open('tasks.yaml', 'w').write("# Aufgaben zu »Boids« (Journal Club 3: Reynolds 1987).\n# Format: docs/aufgaben.md; JavaScript, im Ordner /workspace/boids.\nformat: 1\nactivity: boids\ntasks:\n" + '\n'.join(T))
 print(len(T))

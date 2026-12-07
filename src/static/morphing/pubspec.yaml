@@ -1,5 +1,5 @@
 name: morphing
-description: Ein Gesicht wird ein anderes, nach Beier und Neely (SIGGRAPH 1992)
+description: Morphing, nach Beier und Neely (SIGGRAPH 1992)
 publish_to: none
 environment:
   sdk: ^3.5.0

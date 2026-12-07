@@ -1,4 +1,4 @@
-// Marmor, Wolken und Feuer: alle Funktionen fertig, nach Ken Perlin,
+// Perlin Noise: alle Funktionen fertig, nach Ken Perlin,
 // »An Image Synthesizer« (SIGGRAPH 1985), in zwei statt drei Dimensionen.
 import 'dart:math';
 

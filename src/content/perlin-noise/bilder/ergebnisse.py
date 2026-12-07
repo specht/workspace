@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pictures of results for »Marmor, Wolken und Feuer«, by the formulas of
+"""Pictures of results for »Perlin Noise«, by the formulas of
 stufen/textures.py (vectorised as in teaser.py): noise, fractal and boring
 marble over x and y from 0 to 6, 400 x 400, as WebP.
 

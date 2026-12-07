@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Frames of the flock for »Ein Schwarm aus drei Regeln«, computed with
+"""Frames of the flock for »Boids«, computed with
 stufen/boids.js and the settings of static/boids/viewer.js (150 boids,
 160 × 90 body lengths, the same start), drawn as the viewer draws them:
 

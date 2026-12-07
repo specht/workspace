@@ -17,7 +17,7 @@ reference: [papers, vektoren, glsl, workspace]
     data-levels="h2,h3">
 </div>
 
-# Ein Gesicht wird ein anderes
+# Morphing
 
 <p class='abstract'>
 1991 verwandelte sich am Ende eines Musikvideos ein Gesicht ins nächste, so glatt, dass man kaum sagen konnte, wann das eine aufhört und das andere anfängt. Ein Jahr später beschrieben die beiden Männer hinter dem Verfahren es auf der SIGGRAPH. Du liest ihr Paper, baust ihre Linien nach, verwandelst ein Mädchen in eine alte Frau und lässt das am Ende auf dem Grafikchip hin und her laufen.

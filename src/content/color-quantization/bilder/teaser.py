@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The card of »Ein Foto in 16 Farben«: the street of the activity
+"""The card of »Median Cut und Dithering«: the street of the activity
 (»Colorful neon street signs in Kabukichō, Shinjuku, Tokyo«, Basile Morin,
 Wikimedia Commons, CC BY-SA 4.0), the left half as it is, the right half in
 16 colours (Heckbert's median cut, dithered with his three weights and every

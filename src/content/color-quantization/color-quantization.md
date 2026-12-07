@@ -17,7 +17,7 @@ reference: [papers, farbraeume, workspace]
     data-levels="h2,h3">
 </div>
 
-# Ein Foto in 16 Farben
+# Median Cut und Dithering
 
 <p class='abstract'>
 1982 speicherten viele Bildspeicher für jedes Pixel nur 8 Bit: 256 Farben zugleich, und ein Foto hat Zehntausende. Welche nimmt man? Ein Student fand eine Antwort, und dieselbe Frage stellt sich bis heute bei jedem GIF. Du liest sein Paper im Original und baust nach, was darin steht: den Abstand zweier Farben, die häufigsten Farben, den Median Cut und das Dithering, bis eine Straße voller Leuchtschilder und ein Polarlicht mit 16 Farben fast wie das Foto aussehen.

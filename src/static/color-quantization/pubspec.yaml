@@ -1,5 +1,5 @@
 name: colors
-description: Ein Foto in 16 Farben, nach Heckbert (SIGGRAPH 1982)
+description: Median Cut und Dithering, nach Heckbert (SIGGRAPH 1982)
 publish_to: none
 environment:
   sdk: ^3.5.0

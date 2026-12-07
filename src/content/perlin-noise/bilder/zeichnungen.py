@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drawings of »Marmor, Wolken und Feuer«:
+"""Drawings of »Perlin Noise«:
 
 - fade.svg: the curve 3t² - 2t³ beside the straight line from 0 to 1
 - gitter.svg: one cell of the grid, a gradient at each corner, the point

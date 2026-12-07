@@ -17,7 +17,7 @@ reference: [papers, prozedurale-texturen, glsl, workspace]
     data-levels="h2,h3">
 </div>
 
-# Marmor, Wolken und Feuer
+# Perlin Noise
 
 <p class='abstract'>
 1985 zeigte Ken Perlin Bilder einer Marmorvase, eines Sonnenuntergangs über dem Meer und einer brennenden Sonne, die kein Mensch gemalt hatte: Eine einzige Funktion, die Zufall glatt macht, steckte in allen. Du liest sein Paper im Original, baust diese Funktion nach, machst daraus Marmor, Wolken und eine Corona und bringst die Corona am Ende auf dem Grafikchip zum Lodern.

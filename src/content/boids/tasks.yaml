@@ -1,4 +1,4 @@
-# Aufgaben zu »Ein Schwarm aus drei Regeln« (Journal Club 3: Reynolds 1987).
+# Aufgaben zu »Boids« (Journal Club 3: Reynolds 1987).
 # Format: docs/aufgaben.md; JavaScript, im Ordner /workspace/boids.
 format: 1
 activity: boids

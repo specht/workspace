@@ -1,5 +1,5 @@
 name: textures
-description: Marmor, Wolken und Feuer, nach Perlin (SIGGRAPH 1985)
+description: Perlin Noise, nach Perlin (SIGGRAPH 1985)
 publish_to: none
 environment:
   sdk: ^3.5.0

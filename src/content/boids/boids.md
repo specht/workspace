@@ -16,7 +16,7 @@ reference: [papers, vektoren, workspace]
     data-levels="h2,h3">
 </div>
 
-# Ein Schwarm aus drei Regeln
+# Boids
 
 <p class='abstract'>
 Kein Vogel kennt den ganzen Schwarm, und keiner führt ihn. Craig Reynolds ließ 1987 jeden Vogel nur auf seine Nachbarn achten, nach drei Regeln, die er in Worten aufschrieb, ohne eine einzige Formel. Du liest sein Paper, machst aus den Worten Funktionen, lässt einen Schwarm entstehen und siehst, was passiert, wenn eine Regel fehlt.

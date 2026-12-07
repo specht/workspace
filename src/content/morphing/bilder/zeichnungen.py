@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drawings of »Ein Gesicht wird ein anderes«, all points computed with the
+"""Drawings of »Morphing«, all points computed with the
 formulas of the paper (stufen/morph.py):
 
 - strecke.svg: the distance of a pixel to a segment, in the three regions of

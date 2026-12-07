@@ -1,4 +1,4 @@
-# Ein Gesicht wird ein anderes: die Vorlage, nach Thaddeus Beier
+# Morphing: die Vorlage, nach Thaddeus Beier
 # und Shawn Neely, »Feature-Based Image Metamorphosis« (SIGGRAPH 1992).
 # Ein Punkt ist eine Liste [x, y] in Pixeln, x nach rechts, y nach unten;
 # eine Linie eine Liste [P, Q] aus zwei Punkten; eine Farbe [r, g, b].

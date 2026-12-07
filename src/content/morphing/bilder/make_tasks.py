@@ -366,7 +366,7 @@ ORDER = ['vorhersage', 'rueckwaerts', ('uv', 'Wo liegt ein Punkt an einer Linie?
          ('abstand', 'Der Abstand zu einer Strecke'), ('gewicht', 'Das Gewicht einer Linie'), ('viele-linien', 'Viele Linien'),
          'rechnungen', ('linien', 'Die Linien dazwischen'), ('mischen', 'Überblenden'), 'nur-warp', 'gewicht-b',
          'shader-linie', 'shader-morph', 'geister', 'steckbrief', ('polar', 'Mitte, Richtung, Länge')]
-out = ['# Aufgaben zu »Ein Gesicht wird ein anderes« (Journal Club 4: Beier und Neely 1992).',
+out = ['# Aufgaben zu »Morphing« (Journal Club 4: Beier und Neely 1992).',
        '# Erzeugt von bilder/make_tasks.py; die Texte dort ändern, nicht hier.',
        'format: 1', 'activity: morphing', 'tasks:']
 for item in ORDER:
