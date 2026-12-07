@@ -423,6 +423,14 @@ paper.
    Photoshop, OpenCV, Shadertoy), how often it is cited.
 8. **Steckbrief:** problem, idea, result, limitation in four sentences.
 
+The chapters of every page (the maintainer, 7 December 2026): »Der Fund«,
+»Das Paper«, »Einrichten«, then the method in chapters grouped into
+sections (`###`, so that the table of contents is not flat), then the
+common chapter »Das Paper und was danach kam« with the sections »Wo das
+Paper schweigt« and »Was danach kam« (and the parts of the paper that are
+only told, like texture transfer), then »Üben und knobeln« and »Wie geht es
+weiter?«.
+
 Discussion questions for the session in class (the paper’s limits; would
 it be accepted today?) go into the teacher note.
 

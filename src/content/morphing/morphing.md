@@ -185,7 +185,9 @@ dem Kragen, in derselben Reihenfolge. Ein Punkt ist `[x, y]` in Pixeln, x nach
 rechts und y nach unten; eine Linie `[P, Q]`. Die Porträts sind 256 × 256 Pixel
 groß und mit einem Programm erzeugt.
 
-## Eine Linie
+## Warping
+
+### Eine Linie
 
 Beier und Neely beschreiben einen Punkt nicht mit x und y, sondern so, wie er
 zu einer Linie liegt: wie weit entlang der Linie (u) und wie weit daneben (v).
@@ -206,7 +208,7 @@ geht den Weg zurück: Aus u und v und der Linie im Quellbild wird der Punkt X'.
 
 _task(quellpunkt)
 
-## Viele Linien
+### Viele Linien
 
 Mit einer Linie lässt sich ein Bild nur drehen, verschieben und entlang der
 Linie strecken. Für ein Gesicht braucht man viele: Jede Linie schlägt für jedes
@@ -348,7 +350,9 @@ _task(shader-morph)
 
 <!-- stage: stufen/morph.frag as morph.frag -->
 
-## Wo das Paper schweigt
+## Das Paper und was danach kam
+
+### Wo das Paper schweigt
 
 Beier und Neely beschreiben, wie man Linien setzt, aber nicht, welche: Das ist
 Handarbeit. Ihr erstes Projekt mit dem Werkzeug, eine Verwandlung für das Auto
@@ -363,7 +367,7 @@ auf ihr selbst unendlich, und wo sich zwei Linien kreuzen, ist das Ergebnis
 nicht festgelegt. Beier und Neely zitieren dazu »Ghostbusters«: »Don’t cross
 the streams.«
 
-## Was danach kam
+### Was danach kam
 
 Für Morphs zwischen gefilmten Szenen setzten die Animatoren bei Pacific Data
 Images ihre Linien in vielen Bildern beider Szenen, eine Linie über die Nase

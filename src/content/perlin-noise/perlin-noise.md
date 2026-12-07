@@ -390,7 +390,9 @@ _task(shader-corona)
 
 <!-- stage: stufen/noise.frag as noise.frag -->
 
-## Wo das Paper schweigt
+## Das Paper und was danach kam
+
+### Wo das Paper schweigt
 
 Perlin beschreibt seine Funktion auf einer halben Seite, und vieles musstest du
 selbst entscheiden: welche Hashfunktion die Zufallszahlen gibt, welches Polynom
@@ -402,7 +404,7 @@ Eines ließ deine Fassung weg: die dritte Dimension.
 
 _task(drei-d)
 
-## Was danach kam
+### Was danach kam
 
 1997 bekam Perlin von der Academy of Motion Picture Arts and Sciences einen
 Preis für technische Leistungen, für »Perlin Noise, a technique used to

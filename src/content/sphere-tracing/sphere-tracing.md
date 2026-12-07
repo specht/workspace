@@ -174,7 +174,9 @@ oben, z vom Auge weg in die Szene. Das Auge steht bei `[0, 1.6, -4]` und schaut
 ein wenig nach unten. Die Szene ist ein Boden, eine Kugel und ein flacher
 Torus, ein Ring wie ein Schwimmreifen.
 
-## Abstände
+## Körper aus Abständen
+
+### Abstände
 
 In Harts Paper ist eine Fläche eine Funktion: Für jeden Punkt \\(x\\) gibt sie
 eine Zahl, außerhalb des Körpers positiv, auf seiner Fläche 0 und innen
@@ -199,7 +201,7 @@ der Abstand vom Punkt `[ring, y]` zu seiner Mitte minus `small`.
 
 _task(torus)
 
-## Mengen
+### Mengen
 
 Aus einfachen Körpern baut Hart zusammengesetzte, mit Minimum und Maximum
 (Abschnitt 2.5). Die Vereinigung zweier Körper ist so weit weg wie der nähere
@@ -230,7 +232,9 @@ _task(ausgeschnitten)
 <img class='full fit-width' src='carved.webp' alt='Eine Kugel auf dem Boden, aus der oben rechts ein Würfel herausgeschnitten ist: drei ebene graue Schnittflächen, die in einer Ecke im Inneren der Kugel zusammenkommen.' style='max-width: 480px'>
 <!-- /after -->
 
-## Kugeln entlang des Strahls
+## Strahlen
+
+### Kugeln entlang des Strahls
 
 Jetzt springt der Strahl, nach Figure 1 des Papers. Er beginnt am Auge, bei
 \\(t = 0\\), und fragt an jedem Punkt die Abstandsfunktion. Um diesen Punkt
@@ -270,7 +274,7 @@ beschreibt beides, die Ränder bei Figure 8 und den Horizont in Abschnitt
 2.6.5.
 <!-- /after -->
 
-## Licht
+### Licht
 
 Für das Licht braucht jeder Punkt seine Normale, die Richtung, in die die
 Fläche schaut. Hart schreibt, sein Programm nehme dafür sechs Werte der
@@ -297,7 +301,9 @@ _task(licht)
 <img class='full fit-width' src='light-scene.webp' alt='Die Szene mit Licht von links oben: eine helle Kugel und ein heller Torus auf einem beigen Boden, jeder mit einem harten dunklen Schatten nach rechts hinten, unter blauem Himmel.' style='max-width: 480px'>
 <!-- /after -->
 
-## Verschmelzen
+## Verschmelzen und Lava
+
+### Verschmelzen
 
 Ein Blend verschmilzt zwei Körper dort, wo sie sich nahe kommen, zu einer
 weichen Haut. Hart nimmt dafür den superelliptischen Blend aus Anhang D.2.
@@ -332,7 +338,7 @@ Der Fleck ist weg. Der Preis: Der Strahl springt in der Nähe der Haut nur noch
 etwa sieben Zehntel so weit und braucht dort mehr Schritte.
 <!-- /after -->
 
-## Lava
+### Lava
 
 In Anhang F verbeult Hart Körper mit Rauschen, so wie Perlin es in seinem
 Paper tut: Zum Abstand einer Kugel kommt Noise dazu. Hart nennt sein Beispiel
@@ -392,7 +398,9 @@ _task(shader-licht)
 
 <!-- stage: stufen/tracing.frag as tracing.frag -->
 
-## Wo das Paper schweigt
+## Das Paper und was danach kam
+
+### Wo das Paper schweigt
 
 Figure 1 nennt ε und D, aber keine Zahlen dafür. Auch im Shader stecken
 solche Entscheidungen: Der Horizont ist ein Bogen, weil jeder Strahl nach 30
@@ -405,7 +413,7 @@ Und der Blend aus Anhang D.2 ist, wie du nachgerechnet hast, ohne Teilen
 keine Schranke. Hart hat seine Zahl, mindestens 70 Prozent, an seiner Szene
 gemessen; in einer anderen Szene stimmt sie nicht.
 
-## Was danach kam
+### Was danach kam
 
 Sphere Tracing wurde ein Werkzeug der Demoszene, die Grafik in winzigen
 Programmen baut. 2008 zeigte Íñigo Quílez in einem Vortrag, wie man ganze

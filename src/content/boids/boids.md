@@ -105,14 +105,16 @@ _include(workspace#live-server)
 Öffne `index.html` so in der Vorschau. Noch meldet die Seite, dass `neighbors`
 keine Liste zurückgibt.
 
-## Die Nachbarn
+## Der Schwarm
+
+### Die Nachbarn
 
 Alle drei Regeln handeln von den »nearby flockmates«, den Nachbarn in der
 Nähe. Reynolds nimmt dafür eine Kugel um jeden Boid; du nimmst einen Kreis.
 
 _task(nachbarn)
 
-## Drei Regeln
+### Drei Regeln
 
 Reynolds nennt die Regeln »in order of decreasing precedence«, die wichtigste
 zuerst:
@@ -151,7 +153,7 @@ es den Boid aber zu den Nachbarn hin, zu ihrer Mitte.
 
 _task(mitte)
 
-## Die Wünsche verrechnen
+### Die Wünsche verrechnen
 
 Drei Regeln wünschen drei Richtungen. Der Boid fliegt aber nur in eine.
 Reynolds kürzt zuerst jeden Wunsch auf eine größte Länge.
@@ -173,7 +175,7 @@ gehen die übrigen leer aus.
 
 _task(verteilen)
 
-## Fliegen
+### Fliegen
 
 _task(schritt)
 
@@ -215,7 +217,9 @@ the world«.
 Vergleich auch »gewichteter Mittelwert« mit `combine`: Bei welchem bleiben
 mehr Boids im Abstand?
 
-## Wo das Paper schweigt
+## Das Paper und was danach kam
+
+### Wo das Paper schweigt
 
 Reynolds nennt keine einzige Zahl für seine Regeln: nicht, wie groß die
 Nachbarschaft ist, wie stark jede Regel zieht, wie schnell ein Boid fliegen
@@ -225,7 +229,7 @@ nicht.
 
 _task(rand)
 
-## Was danach kam
+### Was danach kam
 
 Reynolds' Schwarm war langsam: Für 80 Boids brauchte ein Bild auf seiner Lisp
 Machine etwa 95 Sekunden, ein Test von zehn Sekunden etwa acht Stunden. Dein

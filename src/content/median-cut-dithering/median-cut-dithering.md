@@ -421,18 +421,20 @@ Streifen verschwinden, und an ihrer Stelle stehen feine Punkte.
 <!-- stage: stufen/quantize-unclamped.js as quantize.js -->
 <!-- /language -->
 
-## Wo das Paper schweigt
+## Das Paper und was danach kam
+
+### Wo das Paper schweigt
 
 Ein Paper beschreibt ein Verfahren nie ganz. Beim Nachbauen musstest du
 mehrmals selbst entscheiden: was bei zwei gleich nahen Farben passiert, wie
 die Hälften bei einer ungeraden Zahl verteilt werden, was über den Rand des
 Bildes fällt. Zwei Stellen sind wichtiger.
 
-### Welche Box als nächste?
+#### Welche Box als nächste?
 
 _task(welche-schachtel)
 
-### Die Schlieren
+#### Die Schlieren
 
 Heckbert ahnt selbst, wo Dithering an seine Grenze kommt: Es funktioniere nur,
 wenn sich jede Farbe des Fotos aus Farben der Palette mischen lässt, und wie
@@ -454,7 +456,7 @@ _task(klemmen)
 <!-- stage: stufen/quantize.js as quantize.js -->
 <!-- /language -->
 
-## Was danach kam
+### Was danach kam
 
 Fünf Jahre nach dem Paper, 1987, brachte der Onlinedienst CompuServe das
 Bildformat **GIF** heraus: höchstens 256 Farben je Bild, mit einer eigenen
