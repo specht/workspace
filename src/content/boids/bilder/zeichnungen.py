@@ -35,16 +35,21 @@ def boid(p, v, color, size=13):
     return f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{color}"/>'
 
 
-def base(nb=None):
+def base(nb=None, heading=None):
+    """heading: the way the amber boid faces (its own velocity unless given)"""
     nb = nb or NB
     el = [f'<circle cx="{C[0]}" cy="{C[1]}" r="105" fill="none" stroke="{LINE}" stroke-width="1.5" stroke-dasharray="6 5"/>']
     for p, v in nb:
         el.append(boid(p, v, BLUE))
-    el.append(boid(*ME, AMBER, 15))
+    # the amber boid comes last (save), above the arrows that start at its
+    # centre, so that its point stays visible
+    global HEADING
+    HEADING = heading or ME[1]
     return el
 
 
 def save(name, el, caption):
+    el.append(boid(ME[0], HEADING, AMBER, 15))
     el.append(f'<text x="{W / 2}" y="{H - 8}" font-size="15" text-anchor="middle" fill="{TEXT}">{caption}</text>')
     open(os.path.join(OUT, name), 'w').write(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="IBM Plex Sans, DejaVu Sans, sans-serif">\n'
@@ -52,12 +57,13 @@ def save(name, el, caption):
 
 
 # separation: a push from each neighbour, 1/d^2, summed
-el = base()
 push = [0.0, 0.0]
 for p, _ in NB:
     dx, dy = C[0] - p[0], C[1] - p[1]; d = m.hypot(dx, dy)
-    el.append(f'<line x1="{p[0]}" y1="{p[1]}" x2="{C[0]}" y2="{C[1]}" stroke="{NOTE}" stroke-width="1" stroke-dasharray="3 3"/>')
     push[0] += dx / d ** 3; push[1] += dy / d ** 3
+el = base(heading=push)
+for p, _ in NB:
+    el.append(f'<line x1="{p[0]}" y1="{p[1]}" x2="{C[0]}" y2="{C[1]}" stroke="{NOTE}" stroke-width="1" stroke-dasharray="3 3"/>')
 k = 55 / m.hypot(*push)
 el.append(arrow(C[0], C[1], C[0] + push[0] * k, C[1] + push[1] * k, GREEN))
 save('regel-abstand.svg', el, 'weg von den Nachbarn')
@@ -72,8 +78,8 @@ save('regel-gleichschritt.svg', el, 'so fliegen wie die Nachbarn')
 
 # cohesion: towards the centre of the neighbours
 SIDE = [((200, 72), (1.0, -0.2)), ((238, 122), (0.9, -0.5)), ((232, 190), (1.0, 0.1)), ((178, 112), (1.0, -0.3)), ((190, 172), (0.8, -0.4))]
-el = base(SIDE)
 cen = (sum(p[0] for p, _ in SIDE) / len(SIDE), sum(p[1] for p, _ in SIDE) / len(SIDE))
+el = base(SIDE, heading=(cen[0] - C[0], cen[1] - C[1]))
 for p, _ in SIDE:
     el.insert(1, f'<line x1="{p[0]}" y1="{p[1]}" x2="{cen[0]:.1f}" y2="{cen[1]:.1f}" stroke="{NOTE}" stroke-width="1" stroke-dasharray="3 3"/>')
 el.append(f'<circle cx="{cen[0]:.1f}" cy="{cen[1]:.1f}" r="5" fill="none" stroke="{GREEN}" stroke-width="2"/>')
