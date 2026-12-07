@@ -1,6 +1,6 @@
 <div class='meta'>
 image: teaser.webp
-image_alt: "Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, geschwungenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz. Unten, über Marmor und Wolken, liegt der Anfang der ersten Seite von Perlins Paper von 1985, mit Titel und Autor."
+image_alt: "Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, geschwungenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz."
 kind: projekt
 languages: [ruby, python, dart, javascript]
 language: Ruby / Python / Dart / JS / GLSL
@@ -23,7 +23,7 @@ reference: [papers, prozedurale-texturen, glsl, workspace]
 1985 zeigte Ken Perlin Bilder einer Marmorvase, eines Sonnenuntergangs über dem Meer und einer brennenden Sonne, die kein Mensch gemalt hatte: Eine einzige Funktion, die Zufall glatt macht, steckte in allen. Du liest sein Paper im Original, baust diese Funktion nach, machst daraus Marmor, Wolken und eine Corona und bringst die Corona am Ende auf dem Grafikchip zum Lodern.
 </p>
 
-<img class='full' src='teaser.webp' alt='Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, geschwungenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz. Unten, über Marmor und Wolken, liegt der Anfang der ersten Seite von Perlins Paper von 1985, mit Titel und Autor.'>
+<img class='full' src='teaser.webp' alt='Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, geschwungenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz.'>
 
 ## Der Fund
 

@@ -1,6 +1,6 @@
 <div class='meta'>
 image: teaser.webp
-image_alt: "Zwei Schwärme aus kleinen weißen und einigen gelben Dreiecken auf dunklem Grund, aus der Nähe: Von links oben und links unten fliegen sie aufeinander zu, ihre blauen Spuren laufen in der Mitte zusammen, und rechts fliegen alle als ein Schwarm, der eine Kurve nach oben zieht. Unten rechts liegt der Anfang der ersten Seite des Papers von Reynolds von 1987, mit Titel und Autor."
+image_alt: "Zwei Schwärme aus kleinen weißen und einigen gelben Dreiecken auf dunklem Grund, aus der Nähe: Von links oben und links unten fliegen sie aufeinander zu, ihre blauen Spuren laufen in der Mitte zusammen, und rechts fliegen alle als ein Schwarm, der eine Kurve nach oben zieht."
 kind: projekt
 language: JS
 duration: 3 Doppelstunden
@@ -22,7 +22,7 @@ reference: [papers, vektoren, workspace]
 Kein Vogel kennt den ganzen Schwarm, und keiner führt ihn. Craig Reynolds ließ 1987 jeden Vogel nur auf seine Nachbarn achten, nach drei Regeln, die er in Worten aufschrieb, ohne eine einzige Formel. Du liest sein Paper, machst aus den Worten Funktionen, lässt einen Schwarm entstehen und siehst, was passiert, wenn eine Regel fehlt.
 </p>
 
-<img class='full' src='teaser.webp' alt='Zwei Schwärme aus kleinen weißen und einigen gelben Dreiecken auf dunklem Grund, aus der Nähe: Von links oben und links unten fliegen sie aufeinander zu, ihre blauen Spuren laufen in der Mitte zusammen, und rechts fliegen alle als ein Schwarm, der eine Kurve nach oben zieht. Unten rechts liegt der Anfang der ersten Seite des Papers von Reynolds von 1987, mit Titel und Autor.'>
+<img class='full' src='teaser.webp' alt='Zwei Schwärme aus kleinen weißen und einigen gelben Dreiecken auf dunklem Grund, aus der Nähe: Von links oben und links unten fliegen sie aufeinander zu, ihre blauen Spuren laufen in der Mitte zusammen, und rechts fliegen alle als ein Schwarm, der eine Kurve nach oben zieht.'>
 
 ## Der Fund
 

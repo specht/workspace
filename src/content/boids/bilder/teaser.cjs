@@ -1,7 +1,5 @@
 // Rendert teaser.html (Titelbild von »Ein Schwarm aus drei Regeln«) mit
-// Playwright zu teaser.png; daraus wird bilder/teaser-base.webp, und
-// src/scripts/journal-club/paper-on-teaser.py legt den Anfang der ersten Seite
-// des Papers darauf und schreibt ../teaser.webp. Aus e2e/ heraus, wo Playwright installiert ist:
+// Playwright zu ../teaser.webp. Aus e2e/ heraus, wo Playwright installiert ist:
 //   cd e2e && node ../src/content/boids/bilder/teaser.cjs
 const path = require('path');
 const { chromium } = require(require.resolve('playwright', { paths: [process.cwd()] }));

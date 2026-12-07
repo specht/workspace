@@ -105,17 +105,6 @@ build; its code is a starting point for the teasers and widgets.
   ideas build on each other (the minimal cut of image quilting before the
   seams of seam carving).
 - **Start easy, but every paper exciting**, each with a teaser picture.
-- **The paper on the card** (the maintainer, 7 December 2026): every teaser
-  carries the top of the paper's first page, the original scan (title,
-  authors, the journal's head line), tilted a little on a quiet part of the
-  picture, with a shadow: small and unreadable on a phone, but original, and
-  the card is recognisably a paper. The plain picture is
-  `bilder/teaser-base.webp` (each activity's teaser script writes it), the
-  crop of the scan `bilder/paper-top.png`; `src/scripts/journal-club/
-  paper-on-teaser.py SLUG…` lays one on the other, its placement per
-  activity in the script, and writes `teaser.webp`. The alt text says where
-  the sheet lies. The scans are © ACM, free to read in its library; a page
-  crop as a picture of the paper is the maintainer's choice.
 - **No activity »own choice« at the end.** A Journal Club session in class
   (a paper chosen, rebuilt, presented with a live demo, discussed) is an
   idea for the teacher note of the last paper.
@@ -415,11 +404,11 @@ licence.
   the collar above the shoulders. 57 pairs, measured on close-ups and
   partly from the colours (skin against shirt).
 - **What lines cannot do:** the girl’s ponytail has nothing in the other
-  picture to be warped into; lines can only narrow it and tuck it behind the
+  picture to be bent into; lines can only narrow it and tuck it behind the
   neck, half of it stays visible halfway. A limit for »Wo das Paper
   schweigt«, with the choice of the pair and the care at strong edges.
 - `src/scripts/journal-club/morph-teaser.py` makes the card, with
-  `--compare` the halfway picture only cross-faded beside warped and
+  `--compare` the halfway picture only cross-faded beside bent and
   cross-faded (two pairs of eyes, two mouths against one face: for the
   page, after »Vor dem Lesen«), with `--lines` the lines on both portraits;
   the pairs, each with a name, in `morph-lines.json` beside it. The

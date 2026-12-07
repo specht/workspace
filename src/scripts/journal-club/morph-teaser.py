@@ -3,9 +3,8 @@
 two portraits and the morph halfway between them, by Beier and Neely's method
 (»Feature-Based Image Metamorphosis«, SIGGRAPH 1992), as a card of 16:9.
 
-    src/scripts/journal-club/morph-teaser.py OUT.webp            the card (src/content/morphing/bilder/teaser-base.webp;
-                                                                 paper-on-teaser.py then lays the paper's first page on it)
-    src/scripts/journal-club/morph-teaser.py OUT.png --compare   halfway: only cross-faded beside warped and cross-faded
+    src/scripts/journal-club/morph-teaser.py OUT.webp            the card
+    src/scripts/journal-club/morph-teaser.py OUT.png --compare   halfway: only cross-faded beside bent and cross-faded
     src/scripts/journal-club/morph-teaser.py OUT.png --lines     both portraits with their lines and the morph
 
 The pairs of lines are in morph-lines.json beside this script, the portraits
