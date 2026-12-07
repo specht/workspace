@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sphere Tracing</title>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 1.5em; background: #f4f5f7; color: #1f2937; }
+    h1 { font-size: 1.3em; margin: 0 0 0.8em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; align-items: center; margin-bottom: 1em; }
+    .controls label { display: flex; gap: 0.5em; align-items: center; }
+    canvas { display: block; width: 100%; max-width: 640px; height: auto; image-rendering: pixelated; background: #10141f; }
+    #status { font-size: 0.95em; min-height: 1.4em; }
+    #status.problem { color: #b91c1c; }
+</style>
+</head>
+<body>
+<h1>Sphere Tracing</h1>
+<div class="controls">
+    <label for="mode">Bild
+        <select id="mode">
+            <option value="depth">depth: je weiter weg, desto dunkler</option>
+            <option value="normals">normals: die Normale als Farbe</option>
+            <option value="light">light: Licht und Schatten</option>
+            <option value="steps">steps: die Zahl der Schritte</option>
+            <option value="soft">soft: weiche Schatten</option>
+        </select>
+    </label>
+    <label for="scene">Szene
+        <select id="scene">
+            <option value="scene">scene</option>
+            <option value="carved">carved</option>
+            <option value="blended">blended</option>
+            <option value="lava">lava</option>
+        </select>
+    </label>
+</div>
+<canvas id="image" width="320" height="240"></canvas>
+<p id="status"></p>
+<script src="tracing.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

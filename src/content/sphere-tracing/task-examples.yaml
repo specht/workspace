@@ -1,0 +1,276 @@
+# Beispiele für die Prüfungen von »Sphere Tracing«: Die Lösung in stufen/
+# muss jede Prüfung bestehen, die Dateien vom Anfang (src/static/sphere-tracing)
+# keine.
+format: 1
+activity: sphere-tracing
+examples:
+  kugel:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  boden:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  torus:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  mengen:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  ausgeschnitten:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  strahl:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  schritte:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  normale:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  licht:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  verschmelzen:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  teilen:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  lava:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  weich:
+    pass:
+      - files: { spheres/tracing.js: stufen/tracing.js }
+    fail:
+      - files: { spheres/tracing.js: ../../static/sphere-tracing/tracing.js }
+    ruby:
+      pass:
+        - files: { spheres/tracing.rb: stufen/tracing.rb }
+      fail:
+        - files: { spheres/tracing.rb: ../../static/sphere-tracing/tracing.rb }
+    python:
+      pass:
+        - files: { spheres/tracing.py: stufen/tracing.py }
+      fail:
+        - files: { spheres/tracing.py: ../../static/sphere-tracing/tracing.py }
+    dart:
+      pass:
+        - files: { spheres/tracing.dart: stufen/tracing.dart }
+      fail:
+        - files: { spheres/tracing.dart: ../../static/sphere-tracing/tracing.dart }
+  shader-strahl:
+    pass:
+      - files: { spheres/tracing.frag: stufen/tracing.frag }
+    fail:
+      - files: { spheres/tracing.frag: ../../static/sphere-tracing/tracing.frag }
+  shader-licht:
+    pass:
+      - files: { spheres/tracing.frag: stufen/tracing.frag }
+    fail:
+      - files: { spheres/tracing.frag: ../../static/sphere-tracing/tracing.frag }

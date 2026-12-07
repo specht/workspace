@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sphere Tracing</title>
+<style>
+    html, body { margin: 0; height: 100%; background: #10141f; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    #error {
+        display: none; position: fixed; left: 0; right: 0; bottom: 0; max-height: 50%;
+        overflow: auto; margin: 0; padding: 0.8em 1em; background: rgba(60, 10, 10, 0.92);
+        color: #ffd9d9; font: 15px/1.45 monospace; white-space: pre-wrap;
+    }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<pre id="error"></pre>
+<script>
+// Zeigt tracing.frag im ganzen Fenster, wie die Vorschau des GLSL-Starters.
+// Der Shader bekommt iResolution, iTime und iMouse (x, y in Pixeln, z größer
+// als 0, solange die Maus gedrückt ist). Nur WebGL 2 (GLSL ES 3.00).
+// tracing.html?time=2 hält die Zeit bei 2 Sekunden an.
+const params = new URLSearchParams(location.search);
+const frozen = params.has('time') ? Number(params.get('time')) : null;
+const canvas = document.getElementById('canvas');
+const errorBox = document.getElementById('error');
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true });
+const HEADER = `#version 300 es
+precision highp float;
+out vec4 hackschuleColor;
+uniform vec3 iResolution;
+uniform float iTime;
+uniform vec4 iMouse;
+`;
+const FOOTER = '\nvoid main() { mainImage(hackschuleColor, gl_FragCoord.xy); }\n';
+const VERTEX = '#version 300 es\nin vec2 position;\nvoid main() { gl_Position = vec4(position, 0.0, 1.0); }\n';
+
+function showError(text) {
+    errorBox.textContent = text;
+    errorBox.style.display = text ? 'block' : 'none';
+}
+
+function explain(log) {
+    const offset = HEADER.split('\n').length - 1;
+    return log.replace(/\0/g, '').replace(/ERROR: \d+:(\d+):/g, (_, line) => `Zeile ${Number(line) - offset}:`).trim();
+}
+
+function compile(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(explain(gl.getShaderInfoLog(shader)));
+    return shader;
+}
+
+async function start() {
+    if (!gl) { showError('Dieser Browser kann kein WebGL 2.'); return; }
+    let source;
+    try {
+        const response = await fetch(`tracing.frag?${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error('tracing.frag nicht gefunden');
+        source = await response.text();
+    } catch (e) { showError(`${e.message}. Öffne die Seite mit »Go Live«.`); return; }
+    let program;
+    try {
+        program = gl.createProgram();
+        gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
+        gl.attachShader(program, compile(gl.FRAGMENT_SHADER, HEADER + source + FOOTER));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(explain(gl.getProgramInfoLog(program)));
+    } catch (e) { showError(`Fehler in tracing.frag:\n${e.message}`); return; }
+    gl.useProgram(program);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, 'position');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    // die Maus in Pixeln des Canvas, y nach oben wie gl_FragCoord
+    const mouse = [0, 0, 0];
+    function track(e, down) {
+        const r = canvas.getBoundingClientRect();
+        mouse[0] = (e.clientX - r.left) * canvas.width / r.width;
+        mouse[1] = (r.bottom - e.clientY) * canvas.height / r.height;
+        if (down !== undefined) mouse[2] = down ? 1 : 0;
+    }
+    canvas.addEventListener('pointerdown', (e) => track(e, true));
+    canvas.addEventListener('pointermove', (e) => { if (mouse[2]) track(e); });
+    window.addEventListener('pointerup', () => { mouse[2] = 0; });
+    const uResolution = gl.getUniformLocation(program, 'iResolution');
+    const uTime = gl.getUniformLocation(program, 'iTime');
+    const uMouse = gl.getUniformLocation(program, 'iMouse');
+    const begin = performance.now();
+    function frame(now) {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.uniform3f(uResolution, w, h, 1);
+        gl.uniform1f(uTime, frozen !== null ? frozen : (now - begin) / 1000);
+        gl.uniform4f(uMouse, mouse[0], mouse[1], mouse[2], 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+}
+start();
+</script>
+</body>
+</html>

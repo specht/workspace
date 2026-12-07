@@ -339,6 +339,7 @@
     - perlin-noise
     - boids
     - morphing
+    - sphere-tracing
 
 - key: terminal
   label: Terminal & Git

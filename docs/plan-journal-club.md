@@ -313,6 +313,52 @@ pairs of stills, three animator-weeks), live action for »Black or White«.
   sources. No person boxes for Beier and Neely: their birth years could not
   be verified, and the boxes are ordered by them; open for the maintainer.
 
+## Hart (1996), the fifth activity (built, 7 December 2026)
+
+»Sphere Tracing« (`sphere-tracing`), from Hart's manuscript of July 1994
+(the maintainer downloaded it from ResearchGate; Springer's version is not
+free). Still images in Ruby, Python, Dart and JS, then the scene as a GLSL
+shader that moves. Requires »Perlin Noise« (the lava uses noise), not GLSL
+(the maintainer, 7 December 2026): the activity »GLSL« already does ray
+marching (a sphere, smooth minimum, soft shadows, the Menger sponge) and
+cites Hart, but the paper activity stands on its own, its shader part the
+first contact with ray marching on the GPU for those who come without it.
+
+- **What students build** (the paper's numbering): the distances to sphere,
+  plane and torus (Appendix A, Eq. 23, 24, 27); union, intersection and
+  difference as min and max (Section 2.5, Eq. 16 to 18); `trace`, the loop of
+  Figure 1; `normal` from six values of the distance (Section 4.1); light
+  with a hard shadow (a second trace towards the light); `steps`, the
+  »work image« of Figure 8 (where rays need many steps: at silhouettes);
+  the superelliptic blend (Appendix D.2, Eq. 42 and 43); »Lava«, a sphere
+  deformed by noise (Appendix F), divided by its Lipschitz bound (Theorem 1).
+- **The blend is not a bound** (measured): in the page's scene it
+  overestimates the distance by up to 20 %, so a step can jump through
+  the surface. Hart says only that it gives at least 70 % of the distance.
+  Inside the blend its gradient is a weighted mix of the two gradients, at
+  most √2 long (the two pointing the same way); divided by √2 it is a bound
+  (Theorem 1). A task asks for that number; »Wo das Paper schweigt«.
+- **Noise** is given, in 3D, Perlin's way with the curve 3t² − 2t³; its
+  slope measured in 200,000 samples stays below 2.3, the page takes 2.5 as
+  its Lipschitz bound and says it was measured.
+- **The teaser** (the maintainer chose it, 7 December 2026): three bodies
+  in a row on a floor, each a part of the page: a sphere melted into a torus
+  (the blend), a lava sphere (noise) and a sphere with a cube cut out
+  (difference), a low camera at a slight angle, soft shadows, 3 × 3 rays per
+  pixel; `bilder/teaser.py`, numpy, only the rays still on their way in each
+  step. A first teaser rebuilt Hart's Figure 8 (three blended tori); the
+  maintainer found it pale and its perspective unsatisfying. A render with
+  the page's GLSL shader in a headless browser was too slow in software.
+- **Was danach kam**, checked: Quílez's talk »Rendering Worlds with Two
+  Triangles« (NVScene 2008, the slides), Shadertoy (February 2013, Pol
+  Jeremias and Íñigo Quílez), his soft shadows (about 2010, his own caption),
+  the smooth minimum (2011 or 2012 by his account, later optimised by Media
+  Molecule for »Dreams«). No person box for Hart: no sources for a year of
+  birth.
+- **Extras**: soft shadows after Quílez, a scene of one's own. Twist
+  (Appendix E) is left out: its Lipschitz formula is garbled in the scan of
+  the manuscript.
+
 ## The arc of every activity
 
 The same eight parts each time; the guidance gets thinner from paper to
@@ -443,14 +489,15 @@ licence.
 
 ## Steps
 
-1. The maintainer looks at »Median Cut und Dithering« on the development
-   site; the form of the series follows from what changes there.
-2. Perlin, Reynolds and Beier–Neely built; the maintainer looks at them.
-3. Hart (sphere tracing, 1996) next, optional, GLSL.
+1. Heckbert, Perlin, Reynolds and Beier–Neely built, reviewed by the
+   maintainer and deployed (7 December 2026).
+2. Hart (sphere tracing, 1996) built; the maintainer looks at it.
+3. Next: Efros and Freeman, »Image Quilting« (2001).
 
 ## Open
 
-- The German titles of the activities and the section (»Journal Club«
-  is the working name and the term used at universities).
+- The name of the section: »Journal Club« is the working name and the term
+  used at universities. The titles of the activities are decided: the
+  technical term.
 - How much of each paper is quoted on the page (short quotes with the
   source are allowed; the paper itself is linked, not hosted).

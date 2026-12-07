@@ -561,3 +561,19 @@ black-or-white:
   - text: Schau dir die Verwandlungen im Video an
     none: eine Einladung zum Anschauen; der Link ist das offizielle Video auf dem Kanal michaeljacksonVEVO, bei 5:27, wo die Verwandlungen beginnen (die Stelle hat der Maintainer angegeben)
 
+
+two-triangles:
+  - text: Rendering Worlds with Two Triangles, Íñigo Quílez, NVScene 2008
+    sources:
+      - url: https://iquilezles.org/articles/nvscene2008/rwwtt.pdf
+        quote: "Rendering Worlds with Two Triangles with raytracing on the GPU in 4096 bytes … Iñigo Quilez – iq/rgba … August 22 at NVSCENE 08"
+  - text: Zwei Dreiecke bedecken den ganzen Bildschirm, und ein Pixel-Shader rechnet für jedes Pixel das Bild aus
+    sources:
+      - url: https://iquilezles.org/articles/nvscene2008/rwwtt.pdf
+        quote: "The idea: draw two triangles that cover the entire screen area, and invoke a pixel shader that will create an animated or static image."
+  - text: Die ganze Demo, mit Musik, Shadern und Animation, passt in 4096 Bytes
+    sources:
+      - url: https://iquilezles.org/articles/nvscene2008/rwwtt.pdf
+        quote: "Make the complete demo self-contained in no more 4096 bytes (that includes the “engine”, music, shaders, animations, textures and everything)."
+  - text: Lies die Folien des Vortrags
+    none: eine Einladung zum Lesen, der Link führt zu den Folien auf der Seite des Vortragenden

@@ -1,0 +1,1307 @@
+# Aufgaben zu »Sphere Tracing« (Journal Club 5: Hart 1996).
+# Erzeugt von bilder/make_tasks.py; die Texte dort ändern, nicht hier.
+format: 1
+activity: sphere-tracing
+tasks:
+  - id: vorhersage
+    title: Wie weit darf er springen?
+    prediction: true
+    prompt: |
+      Ein Strahl soll die erste Fläche finden, auf die er trifft. Du weißt nur,
+      wie weit jeder Punkt von der nächsten Fläche entfernt ist, in welcher
+      Richtung sie liegt, weißt du nicht. Wie weit darf der Strahl von einem
+      Punkt aus weiterspringen, ohne eine Fläche zu überspringen?
+    check:
+      type: choice
+      options:
+        - Genau so weit, wie der Abstand an diesem Punkt angibt
+        - Immer nur ein kleines festes Stück, sonst könnte er eine dünne Fläche verpassen
+        - Höchstens den halben Abstand, um sicher zu sein
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Das geht, aber es ist langsam, und eine Fläche, die dünner ist als das Stück, verpasst er trotzdem.
+      - when: { picked: 2 }
+        say: Das ist sicher, aber es verschenkt die Hälfte jedes Sprungs.
+
+  - id: ueberblick
+    title: Was braucht er?
+    prompt: |
+      Lies den Abstract und »1.2 Overview«. Was braucht Sphere Tracing von einer
+      Fläche außer der Funktion selbst?
+    check:
+      type: choice
+      options:
+        - Eine Schranke dafür, wie steil die Funktion höchstens ist
+        - Die Ableitung der Funktion an jeder Stelle
+        - Alle Nullstellen der Funktion entlang des Strahls
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Genau die braucht Hart nicht; die Ableitung darf springen oder fehlen.
+      - when: { picked: 2 }
+        say: Andere Verfahren suchen alle Nullstellen. Hart findet nur die erste.
+
+  - id: kugel
+    title: Der Abstand zur Kugel
+    file: spheres/tracing.js
+    prompt: |
+      Schreib in `spheres/tracing.js` die Funktion `sphere(p, center, radius)`: den Abstand
+      vom Punkt `p` zur Kugel um `center`, Gleichung (24) aus Anhang A,
+      verschoben. Außen positiv, auf der Fläche 0, innen negativ.
+    hint: |
+      Der Abstand von `p` zum Mittelpunkt ist `length(sub(p, center))`. Wie weit ist
+      es von dort noch bis zur Fläche?
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(sphere([3.0, 0.0, 0.0], [0.0, 0.0, 0.0], 1.0) * 1000) / 1000 + 0'
+          expect: '2.0'
+        - call: 'Math.round(sphere([1.0, 2.0, 3.0], [1.0, 2.0, 1.5], 0.5) * 1000) / 1000 + 0'
+          expect: '1.0'
+        - call: 'Math.round(sphere([0.0, 0.2, 0.0], [0.0, 0.0, 0.0], 1.0) * 1000) / 1000 + 0'
+          expect: '-0.8'
+          say: 'Innerhalb der Kugel ist der Abstand negativ.'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib in `spheres/tracing.rb` die Funktion `sphere(p, center, radius)`: den Abstand
+        vom Punkt `p` zur Kugel um `center`, Gleichung (24) aus Anhang A,
+        verschoben. Außen positiv, auf der Fläche 0, innen negativ.
+      hint: |
+        Der Abstand von `p` zum Mittelpunkt ist `length(sub(p, center))`. Wie weit ist
+        es von dort noch bis zur Fläche?
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(sphere([3.0, 0.0, 0.0], [0.0, 0.0, 0.0], 1.0)).round(3) + 0.0'
+            expect: '2.0'
+          - call: '(sphere([1.0, 2.0, 3.0], [1.0, 2.0, 1.5], 0.5)).round(3) + 0.0'
+            expect: '1.0'
+          - call: '(sphere([0.0, 0.2, 0.0], [0.0, 0.0, 0.0], 1.0)).round(3) + 0.0'
+            expect: '-0.8'
+            say: 'Innerhalb der Kugel ist der Abstand negativ.'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib in `spheres/tracing.py` die Funktion `sphere(p, center, radius)`: den Abstand
+        vom Punkt `p` zur Kugel um `center`, Gleichung (24) aus Anhang A,
+        verschoben. Außen positiv, auf der Fläche 0, innen negativ.
+      hint: |
+        Der Abstand von `p` zum Mittelpunkt ist `length(sub(p, center))`. Wie weit ist
+        es von dort noch bis zur Fläche?
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(sphere([3.0, 0.0, 0.0], [0.0, 0.0, 0.0], 1.0), 3) + 0.0'
+            expect: '2.0'
+          - call: 'round(sphere([1.0, 2.0, 3.0], [1.0, 2.0, 1.5], 0.5), 3) + 0.0'
+            expect: '1.0'
+          - call: 'round(sphere([0.0, 0.2, 0.0], [0.0, 0.0, 0.0], 1.0), 3) + 0.0'
+            expect: '-0.8'
+            say: 'Innerhalb der Kugel ist der Abstand negativ.'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib in `spheres/tracing.dart` die Funktion `sphere(p, center, radius)`: den Abstand
+        vom Punkt `p` zur Kugel um `center`, Gleichung (24) aus Anhang A,
+        verschoben. Außen positiv, auf der Fläche 0, innen negativ.
+      hint: |
+        Der Abstand von `p` zum Mittelpunkt ist `length(sub(p, center))`. Wie weit ist
+        es von dort noch bis zur Fläche?
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(sphere([3.0, 0.0, 0.0], [0.0, 0.0, 0.0], 1.0) * 1000).round() / 1000'
+            expect: '2.0'
+          - call: '(sphere([1.0, 2.0, 3.0], [1.0, 2.0, 1.5], 0.5) * 1000).round() / 1000'
+            expect: '1.0'
+          - call: '(sphere([0.0, 0.2, 0.0], [0.0, 0.0, 0.0], 1.0) * 1000).round() / 1000'
+            expect: '-0.8'
+            say: 'Innerhalb der Kugel ist der Abstand negativ.'
+
+  - id: boden
+    title: Der Abstand zum Boden
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `plane(p, height)`: den Abstand von `p` zum Boden, der Ebene
+      \\(y = \\text{height}\\), Gleichung (23) mit der Normalen nach oben.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(plane([1.5, 2.0, -3.0], 0.5) * 1000) / 1000 + 0'
+          expect: '1.5'
+        - call: 'Math.round(plane([0.0, -0.25, 4.0], 0.0) * 1000) / 1000 + 0'
+          expect: '-0.25'
+          say: 'Unter dem Boden ist der Abstand negativ.'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `plane(p, height)`: den Abstand von `p` zum Boden, der Ebene
+        \\(y = \\text{height}\\), Gleichung (23) mit der Normalen nach oben.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(plane([1.5, 2.0, -3.0], 0.5)).round(3) + 0.0'
+            expect: '1.5'
+          - call: '(plane([0.0, -0.25, 4.0], 0.0)).round(3) + 0.0'
+            expect: '-0.25'
+            say: 'Unter dem Boden ist der Abstand negativ.'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `plane(p, height)`: den Abstand von `p` zum Boden, der Ebene
+        \\(y = \\text{height}\\), Gleichung (23) mit der Normalen nach oben.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(plane([1.5, 2.0, -3.0], 0.5), 3) + 0.0'
+            expect: '1.5'
+          - call: 'round(plane([0.0, -0.25, 4.0], 0.0), 3) + 0.0'
+            expect: '-0.25'
+            say: 'Unter dem Boden ist der Abstand negativ.'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `plane(p, height)`: den Abstand von `p` zum Boden, der Ebene
+        \\(y = \\text{height}\\), Gleichung (23) mit der Normalen nach oben.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(plane([1.5, 2.0, -3.0], 0.5) * 1000).round() / 1000'
+            expect: '1.5'
+          - call: '(plane([0.0, -0.25, 4.0], 0.0) * 1000).round() / 1000'
+            expect: '-0.25'
+            say: 'Unter dem Boden ist der Abstand negativ.'
+
+  - id: torus
+    title: Der Abstand zum Torus
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `torus(p, center, big, small)`: den Abstand zu einem Torus, der
+      flach um die y-Achse durch `center` liegt, mit dem großen Radius `big`
+      und dem kleinen `small`, Gleichung (27), nur mit y statt z als Achse.
+    hint:
+      - |
+        Schau von oben: In x und z ist der Abstand von `q = p - center` zur Mittellinie
+        des Rings die Länge von `[q.x, q.z]` minus `big`.
+      - |
+        Mit diesem Wert und `q.y` hast du einen Punkt in einem Querschnitt des
+        Rings. Sein Abstand zum Kreis mit dem Radius `small` ist die Länge der beiden
+        minus `small`.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(torus([2.0, 0.0, 0.0], [0.0, 0.0, 0.0], 1.5, 0.25) * 1000) / 1000 + 0'
+          expect: '0.25'
+        - call: 'Math.round(torus([0.0, 1.0, 0.0], [0.0, 0.0, 0.0], 1.5, 0.25) * 1000) / 1000 + 0'
+          expect: '1.553'
+          say: 'Über der Mitte des Lochs: Der nächste Punkt liegt auf dem Ring, nicht in der Mitte.'
+        - call: 'Math.round(torus([1.0, 0.3, 2.0], [1.0, 0.3, 0.6], 0.8, 0.3) * 1000) / 1000 + 0'
+          expect: '0.3'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `torus(p, center, big, small)`: den Abstand zu einem Torus, der
+        flach um die y-Achse durch `center` liegt, mit dem großen Radius `big`
+        und dem kleinen `small`, Gleichung (27), nur mit y statt z als Achse.
+      hint:
+        - |
+          Schau von oben: In x und z ist der Abstand von `q = p - center` zur Mittellinie
+          des Rings die Länge von `[q.x, q.z]` minus `big`.
+        - |
+          Mit diesem Wert und `q.y` hast du einen Punkt in einem Querschnitt des
+          Rings. Sein Abstand zum Kreis mit dem Radius `small` ist die Länge der beiden
+          minus `small`.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(torus([2.0, 0.0, 0.0], [0.0, 0.0, 0.0], 1.5, 0.25)).round(3) + 0.0'
+            expect: '0.25'
+          - call: '(torus([0.0, 1.0, 0.0], [0.0, 0.0, 0.0], 1.5, 0.25)).round(3) + 0.0'
+            expect: '1.553'
+            say: 'Über der Mitte des Lochs: Der nächste Punkt liegt auf dem Ring, nicht in der Mitte.'
+          - call: '(torus([1.0, 0.3, 2.0], [1.0, 0.3, 0.6], 0.8, 0.3)).round(3) + 0.0'
+            expect: '0.3'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `torus(p, center, big, small)`: den Abstand zu einem Torus, der
+        flach um die y-Achse durch `center` liegt, mit dem großen Radius `big`
+        und dem kleinen `small`, Gleichung (27), nur mit y statt z als Achse.
+      hint:
+        - |
+          Schau von oben: In x und z ist der Abstand von `q = p - center` zur Mittellinie
+          des Rings die Länge von `[q.x, q.z]` minus `big`.
+        - |
+          Mit diesem Wert und `q.y` hast du einen Punkt in einem Querschnitt des
+          Rings. Sein Abstand zum Kreis mit dem Radius `small` ist die Länge der beiden
+          minus `small`.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(torus([2.0, 0.0, 0.0], [0.0, 0.0, 0.0], 1.5, 0.25), 3) + 0.0'
+            expect: '0.25'
+          - call: 'round(torus([0.0, 1.0, 0.0], [0.0, 0.0, 0.0], 1.5, 0.25), 3) + 0.0'
+            expect: '1.553'
+            say: 'Über der Mitte des Lochs: Der nächste Punkt liegt auf dem Ring, nicht in der Mitte.'
+          - call: 'round(torus([1.0, 0.3, 2.0], [1.0, 0.3, 0.6], 0.8, 0.3), 3) + 0.0'
+            expect: '0.3'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `torus(p, center, big, small)`: den Abstand zu einem Torus, der
+        flach um die y-Achse durch `center` liegt, mit dem großen Radius `big`
+        und dem kleinen `small`, Gleichung (27), nur mit y statt z als Achse.
+      hint:
+        - |
+          Schau von oben: In x und z ist der Abstand von `q = p - center` zur Mittellinie
+          des Rings die Länge von `[q.x, q.z]` minus `big`.
+        - |
+          Mit diesem Wert und `q.y` hast du einen Punkt in einem Querschnitt des
+          Rings. Sein Abstand zum Kreis mit dem Radius `small` ist die Länge der beiden
+          minus `small`.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(torus([2.0, 0.0, 0.0], [0.0, 0.0, 0.0], 1.5, 0.25) * 1000).round() / 1000'
+            expect: '0.25'
+          - call: '(torus([0.0, 1.0, 0.0], [0.0, 0.0, 0.0], 1.5, 0.25) * 1000).round() / 1000'
+            expect: '1.553'
+            say: 'Über der Mitte des Lochs: Der nächste Punkt liegt auf dem Ring, nicht in der Mitte.'
+          - call: '(torus([1.0, 0.3, 2.0], [1.0, 0.3, 0.6], 0.8, 0.3) * 1000).round() / 1000'
+            expect: '0.3'
+
+  - id: mengen
+    title: Vereinigung, Schnitt, Differenz
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `union(a, b)`, `intersection(a, b)` und `difference(a, b)`, so
+      wie in Abschnitt 2.5: `a` und `b` sind die Abstände zu zwei Körpern, das
+      Ergebnis der Abstand zu ihrer Vereinigung, ihrem Schnitt und zu a ohne b.
+    hint: |
+      Vereinigung: der nähere der beiden Körper, Gleichung (16). Schnitt: der
+      fernere, Gleichung (18). Differenz: a geschnitten mit dem Gegenteil von b,
+      und das Gegenteil von b hat den Abstand `-b`, Gleichung (17).
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(union(1.5, -0.5) * 1000) / 1000 + 0'
+          expect: '-0.5'
+        - call: 'Math.round(intersection(1.5, -0.5) * 1000) / 1000 + 0'
+          expect: '1.5'
+        - call: 'Math.round(difference(1.5, -0.5) * 1000) / 1000 + 0'
+          expect: '1.5'
+        - call: 'Math.round(difference(-0.5, -0.2) * 1000) / 1000 + 0'
+          expect: '0.2'
+          say: 'Innerhalb von b ist man außerhalb der Differenz: dort ist sie positiv.'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `union(a, b)`, `intersection(a, b)` und `difference(a, b)`, so
+        wie in Abschnitt 2.5: `a` und `b` sind die Abstände zu zwei Körpern, das
+        Ergebnis der Abstand zu ihrer Vereinigung, ihrem Schnitt und zu a ohne b.
+      hint: |
+        Vereinigung: der nähere der beiden Körper, Gleichung (16). Schnitt: der
+        fernere, Gleichung (18). Differenz: a geschnitten mit dem Gegenteil von b,
+        und das Gegenteil von b hat den Abstand `-b`, Gleichung (17).
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(union(1.5, -0.5)).round(3) + 0.0'
+            expect: '-0.5'
+          - call: '(intersection(1.5, -0.5)).round(3) + 0.0'
+            expect: '1.5'
+          - call: '(difference(1.5, -0.5)).round(3) + 0.0'
+            expect: '1.5'
+          - call: '(difference(-0.5, -0.2)).round(3) + 0.0'
+            expect: '0.2'
+            say: 'Innerhalb von b ist man außerhalb der Differenz: dort ist sie positiv.'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `union(a, b)`, `intersection(a, b)` und `difference(a, b)`, so
+        wie in Abschnitt 2.5: `a` und `b` sind die Abstände zu zwei Körpern, das
+        Ergebnis der Abstand zu ihrer Vereinigung, ihrem Schnitt und zu a ohne b.
+      hint: |
+        Vereinigung: der nähere der beiden Körper, Gleichung (16). Schnitt: der
+        fernere, Gleichung (18). Differenz: a geschnitten mit dem Gegenteil von b,
+        und das Gegenteil von b hat den Abstand `-b`, Gleichung (17).
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(union(1.5, -0.5), 3) + 0.0'
+            expect: '-0.5'
+          - call: 'round(intersection(1.5, -0.5), 3) + 0.0'
+            expect: '1.5'
+          - call: 'round(difference(1.5, -0.5), 3) + 0.0'
+            expect: '1.5'
+          - call: 'round(difference(-0.5, -0.2), 3) + 0.0'
+            expect: '0.2'
+            say: 'Innerhalb von b ist man außerhalb der Differenz: dort ist sie positiv.'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `union(a, b)`, `intersection(a, b)` und `difference(a, b)`, so
+        wie in Abschnitt 2.5: `a` und `b` sind die Abstände zu zwei Körpern, das
+        Ergebnis der Abstand zu ihrer Vereinigung, ihrem Schnitt und zu a ohne b.
+      hint: |
+        Vereinigung: der nähere der beiden Körper, Gleichung (16). Schnitt: der
+        fernere, Gleichung (18). Differenz: a geschnitten mit dem Gegenteil von b,
+        und das Gegenteil von b hat den Abstand `-b`, Gleichung (17).
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(union(1.5, -0.5) * 1000).round() / 1000'
+            expect: '-0.5'
+          - call: '(intersection(1.5, -0.5) * 1000).round() / 1000'
+            expect: '1.5'
+          - call: '(difference(1.5, -0.5) * 1000).round() / 1000'
+            expect: '1.5'
+          - call: '(difference(-0.5, -0.2) * 1000).round() / 1000'
+            expect: '0.2'
+            say: 'Innerhalb von b ist man außerhalb der Differenz: dort ist sie positiv.'
+
+  - id: schnitt
+    title: Ist das Maximum genau?
+    prompt: |
+      Lies Theorem 3 und Figure 4 in Abschnitt 2.5. Ist das Maximum der beiden
+      Abstände genau der Abstand zum Schnitt der beiden Körper?
+    check:
+      type: choice
+      options:
+        - Nein, nur eine Schranke; der wirkliche Abstand kann größer sein
+        - Ja, genau wie das Minimum bei der Vereinigung
+        - Nein, das Maximum kann größer sein als der wirkliche Abstand
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Schau dir Fall II in Figure 4 an. Der nächste Punkt von B liegt vielleicht gar nicht im Schnitt.
+      - when: { picked: 2 }
+        say: Dann dürfte der Strahl nicht so weit springen. Theorem 3 sagt das Gegenteil, mit dem Zeichen ≤.
+
+  - id: ausgeschnitten
+    title: Eine Kugel mit Ecke
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `carved(p)`: den Boden und eine Kugel um `[0, 1, 1]` mit dem
+      Radius 1, aus der ein Würfel geschnitten ist, `box(p, [0.6, 1.5, 0.4], 0.6)`.
+      Danach: Wähl in `index.html` »light« und »carved«.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(carved([0.3, 1.2, 0.5]) * 1000) / 1000 + 0'
+          expect: '0.3'
+          say: 'Dieser Punkt liegt in der Kugel, aber im ausgeschnittenen Würfel, also außerhalb.'
+        - call: 'Math.round(carved([-0.5, 1.0, 1.0]) * 1000) / 1000 + 0'
+          expect: '-0.5'
+        - call: 'Math.round(carved([0.0, 0.1, -2.0]) * 1000) / 1000 + 0'
+          expect: '0.1'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `carved(p)`: den Boden und eine Kugel um `[0, 1, 1]` mit dem
+        Radius 1, aus der ein Würfel geschnitten ist, `box(p, [0.6, 1.5, 0.4], 0.6)`.
+        Danach: Führ `ruby run.rb light carved` aus und öffne `result.png`.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(carved([0.3, 1.2, 0.5])).round(3) + 0.0'
+            expect: '0.3'
+            say: 'Dieser Punkt liegt in der Kugel, aber im ausgeschnittenen Würfel, also außerhalb.'
+          - call: '(carved([-0.5, 1.0, 1.0])).round(3) + 0.0'
+            expect: '-0.5'
+          - call: '(carved([0.0, 0.1, -2.0])).round(3) + 0.0'
+            expect: '0.1'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `carved(p)`: den Boden und eine Kugel um `[0, 1, 1]` mit dem
+        Radius 1, aus der ein Würfel geschnitten ist, `box(p, [0.6, 1.5, 0.4], 0.6)`.
+        Danach: Führ `python3 run.py light carved` aus und öffne `result.png`.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(carved([0.3, 1.2, 0.5]), 3) + 0.0'
+            expect: '0.3'
+            say: 'Dieser Punkt liegt in der Kugel, aber im ausgeschnittenen Würfel, also außerhalb.'
+          - call: 'round(carved([-0.5, 1.0, 1.0]), 3) + 0.0'
+            expect: '-0.5'
+          - call: 'round(carved([0.0, 0.1, -2.0]), 3) + 0.0'
+            expect: '0.1'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `carved(p)`: den Boden und eine Kugel um `[0, 1, 1]` mit dem
+        Radius 1, aus der ein Würfel geschnitten ist, `box(p, [0.6, 1.5, 0.4], 0.6)`.
+        Danach: Führ `dart run run.dart light carved` aus und öffne `result.png`.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(carved([0.3, 1.2, 0.5]) * 1000).round() / 1000'
+            expect: '0.3'
+            say: 'Dieser Punkt liegt in der Kugel, aber im ausgeschnittenen Würfel, also außerhalb.'
+          - call: '(carved([-0.5, 1.0, 1.0]) * 1000).round() / 1000'
+            expect: '-0.5'
+          - call: '(carved([0.0, 0.1, -2.0]) * 1000).round() / 1000'
+            expect: '0.1'
+
+  - id: strahl
+    title: Kugeln entlang des Strahls
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `trace(origin, direction, distance)` nach Figure 1: Der Strahl
+      beginnt bei `origin` und läuft in Richtung `direction` (Länge 1). Gib
+      das t der ersten Fläche zurück, sobald der Abstand kleiner als
+      `EPSILON` ist, oder `null`, wenn t `FAR` erreicht. Danach: Wähl in `index.html` »depth« und »scene«.
+    hint: |
+      Beginne mit `t = 0`. Solange `t` kleiner als `FAR` ist: der Punkt
+      `add(origin, scale(direction, t))`, sein Abstand `d`. Ist `d` kleiner als
+      `EPSILON`, ist `t` die Antwort; sonst geht `t` um `d` weiter.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(trace([-1.0, 1.0, -3.0], [0.0, 0.0, 1.0]) * 100) / 100 + 0'
+          expect: '3.0'
+        - call: 'trace([0.0, 1.0, 0.0], [0.0, 1.0, 0.0]) === null'
+          expect: 'true'
+          say: 'Nach oben trifft der Strahl nichts.'
+        - call: 'Math.round(trace([0.6, 1.4, -3.0], [0.0, 0.0, 1.0], carved) * 100) / 100 + 0'
+          expect: '4.0'
+          say: 'Mit einer anderen Szene: `trace` nimmt die Abstandsfunktion, die du ihm gibst.'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `trace(origin, direction, distance)` nach Figure 1: Der Strahl
+        beginnt bei `origin` und läuft in Richtung `direction` (Länge 1). Gib
+        das t der ersten Fläche zurück, sobald der Abstand kleiner als
+        `EPSILON` ist, oder `nil`, wenn t `FAR` erreicht. Danach: Führ `ruby run.rb depth scene` aus und öffne `result.png`.
+      hint: |
+        Beginne mit `t = 0`. Solange `t` kleiner als `FAR` ist: der Punkt
+        `add(origin, scale(direction, t))`, sein Abstand `d`. Ist `d` kleiner als
+        `EPSILON`, ist `t` die Antwort; sonst geht `t` um `d` weiter.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(trace([-1.0, 1.0, -3.0], [0.0, 0.0, 1.0])).round(2) + 0.0'
+            expect: '3.0'
+          - call: 'trace([0.0, 1.0, 0.0], [0.0, 1.0, 0.0]).nil?'
+            expect: 'true'
+            say: 'Nach oben trifft der Strahl nichts.'
+          - call: '(trace([0.6, 1.4, -3.0], [0.0, 0.0, 1.0], method(:carved))).round(2) + 0.0'
+            expect: '4.0'
+            say: 'Mit einer anderen Szene: `trace` nimmt die Abstandsfunktion, die du ihm gibst.'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `trace(origin, direction, distance)` nach Figure 1: Der Strahl
+        beginnt bei `origin` und läuft in Richtung `direction` (Länge 1). Gib
+        das t der ersten Fläche zurück, sobald der Abstand kleiner als
+        `EPSILON` ist, oder `None`, wenn t `FAR` erreicht. Danach: Führ `python3 run.py depth scene` aus und öffne `result.png`.
+      hint: |
+        Beginne mit `t = 0`. Solange `t` kleiner als `FAR` ist: der Punkt
+        `add(origin, scale(direction, t))`, sein Abstand `d`. Ist `d` kleiner als
+        `EPSILON`, ist `t` die Antwort; sonst geht `t` um `d` weiter.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(trace([-1.0, 1.0, -3.0], [0.0, 0.0, 1.0]), 2) + 0.0'
+            expect: '3.0'
+          - call: 'trace([0.0, 1.0, 0.0], [0.0, 1.0, 0.0]) is None'
+            expect: 'True'
+            say: 'Nach oben trifft der Strahl nichts.'
+          - call: 'round(trace([0.6, 1.4, -3.0], [0.0, 0.0, 1.0], carved), 2) + 0.0'
+            expect: '4.0'
+            say: 'Mit einer anderen Szene: `trace` nimmt die Abstandsfunktion, die du ihm gibst.'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `trace(origin, direction, distance)` nach Figure 1: Der Strahl
+        beginnt bei `origin` und läuft in Richtung `direction` (Länge 1). Gib
+        das t der ersten Fläche zurück, sobald der Abstand kleiner als
+        `epsilon` ist, oder `null`, wenn t `far` erreicht. Danach: Führ `dart run run.dart depth scene` aus und öffne `result.png`.
+      hint: |
+        Beginne mit `t = 0`. Solange `t` kleiner als `far` ist: der Punkt
+        `add(origin, scale(direction, t))`, sein Abstand `d`. Ist `d` kleiner als
+        `epsilon`, ist `t` die Antwort; sonst geht `t` um `d` weiter.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(trace([-1.0, 1.0, -3.0], [0.0, 0.0, 1.0])! * 100).round() / 100'
+            expect: '3.0'
+          - call: 'trace([0.0, 1.0, 0.0], [0.0, 1.0, 0.0]) == null'
+            expect: 'true'
+            say: 'Nach oben trifft der Strahl nichts.'
+          - call: '(trace([0.6, 1.4, -3.0], [0.0, 0.0, 1.0], carved)! * 100).round() / 100'
+            expect: '4.0'
+            say: 'Mit einer anderen Szene: `trace` nimmt die Abstandsfunktion, die du ihm gibst.'
+
+  - id: arbeit
+    title: Wo braucht er viele Schritte?
+    prediction: true
+    prompt: |
+      Wo im Bild braucht ein Strahl die meisten Schritte, bis er eine Fläche
+      trifft oder aufgibt?
+    check:
+      type: choice
+      options:
+        - Wo er knapp an einer Fläche vorbeiläuft, an den Rändern der Körper und am Horizont
+        - Mitten auf der Kugel, weil sie am nächsten ist
+        - Im Himmel, weil er dort bis FAR laufen muss
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Dort ist der Abstand groß, und der Strahl kommt mit wenigen großen Sprüngen an.
+      - when: { picked: 2 }
+        say: Im Himmel wächst der Abstand zum Boden mit jedem Schritt; dort reichen wenige Sprünge bis FAR.
+
+  - id: schritte
+    title: Wie viele Schritte?
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `steps(origin, direction, distance)`: wie `trace`, aber gib die
+      Zahl der Schritte zurück, bis der Strahl eine Fläche trifft oder `FAR`
+      erreicht. Zähl jeden Wert der Abstandsfunktion, den der Strahl
+      ausrechnet. Danach: Wähl in `index.html` »steps« und »scene«.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'steps([0.0, 1.0, 0.0], [0.0, 1.0, 0.0])'
+          expect: '8'
+          say: 'Nach oben verdoppelt sich der Abstand zum Boden mit jedem Schritt, bis t größer als FAR ist.'
+        - call: 'steps([-1.0, 1.0, -3.0], [0.0, 0.0, 1.0])'
+          expect: '4'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `steps(origin, direction, distance)`: wie `trace`, aber gib die
+        Zahl der Schritte zurück, bis der Strahl eine Fläche trifft oder `FAR`
+        erreicht. Zähl jeden Wert der Abstandsfunktion, den der Strahl
+        ausrechnet. Danach: Führ `ruby run.rb steps scene` aus und öffne `result.png`.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: 'steps([0.0, 1.0, 0.0], [0.0, 1.0, 0.0])'
+            expect: '8'
+            say: 'Nach oben verdoppelt sich der Abstand zum Boden mit jedem Schritt, bis t größer als FAR ist.'
+          - call: 'steps([-1.0, 1.0, -3.0], [0.0, 0.0, 1.0])'
+            expect: '4'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `steps(origin, direction, distance)`: wie `trace`, aber gib die
+        Zahl der Schritte zurück, bis der Strahl eine Fläche trifft oder `FAR`
+        erreicht. Zähl jeden Wert der Abstandsfunktion, den der Strahl
+        ausrechnet. Danach: Führ `python3 run.py steps scene` aus und öffne `result.png`.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'steps([0.0, 1.0, 0.0], [0.0, 1.0, 0.0])'
+            expect: '8'
+            say: 'Nach oben verdoppelt sich der Abstand zum Boden mit jedem Schritt, bis t größer als FAR ist.'
+          - call: 'steps([-1.0, 1.0, -3.0], [0.0, 0.0, 1.0])'
+            expect: '4'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `steps(origin, direction, distance)`: wie `trace`, aber gib die
+        Zahl der Schritte zurück, bis der Strahl eine Fläche trifft oder `far`
+        erreicht. Zähl jeden Wert der Abstandsfunktion, den der Strahl
+        ausrechnet. Danach: Führ `dart run run.dart steps scene` aus und öffne `result.png`.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: 'steps([0.0, 1.0, 0.0], [0.0, 1.0, 0.0])'
+            expect: '8'
+            say: 'Nach oben verdoppelt sich der Abstand zum Boden mit jedem Schritt, bis t größer als FAR ist.'
+          - call: 'steps([-1.0, 1.0, -3.0], [0.0, 0.0, 1.0])'
+            expect: '4'
+
+  - id: normale
+    title: Die Normale
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `normal(p, distance)` wie Harts Programm (Abschnitt 4.1): aus
+      sechs Werten der Abstandsfunktion, je einem ein kleines Stück `h = 0.0001`
+      vor und hinter `p` in x, y und z. Gib den Vektor mit der Länge 1 zurück.
+      Danach: Wähl in `index.html` »normals« und »scene«.
+    hint: |
+      In x: der Abstand bei `[p.x + h, p.y, p.z]` minus der bei
+      `[p.x - h, p.y, p.z]`. Ebenso in y und z. Die drei Unterschiede sind der
+      Vektor; `normalize` macht ihn 1 lang.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'normal([-0.29289321881345254, 1.7071067811865475, 1.0]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[0.707, 0.707, 0.0]'
+        - call: 'normal([3.0, 0.0, -2.0]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[0.0, 1.0, 0.0]'
+        - call: 'normal([-1.0, 1.0, 0.0]).map((x) => Math.round(x * 1000) / 1000 + 0)'
+          expect: '[0.0, 0.0, -1.0]'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `normal(p, distance)` wie Harts Programm (Abschnitt 4.1): aus
+        sechs Werten der Abstandsfunktion, je einem ein kleines Stück `h = 0.0001`
+        vor und hinter `p` in x, y und z. Gib den Vektor mit der Länge 1 zurück.
+        Danach: Führ `ruby run.rb normals scene` aus und öffne `result.png`.
+      hint: |
+        In x: der Abstand bei `[p.x + h, p.y, p.z]` minus der bei
+        `[p.x - h, p.y, p.z]`. Ebenso in y und z. Die drei Unterschiede sind der
+        Vektor; `normalize` macht ihn 1 lang.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: 'normal([-0.29289321881345254, 1.7071067811865475, 1.0]).map { |x| x.round(3) + 0.0 }'
+            expect: '[0.707, 0.707, 0.0]'
+          - call: 'normal([3.0, 0.0, -2.0]).map { |x| x.round(3) + 0.0 }'
+            expect: '[0.0, 1.0, 0.0]'
+          - call: 'normal([-1.0, 1.0, 0.0]).map { |x| x.round(3) + 0.0 }'
+            expect: '[0.0, 0.0, -1.0]'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `normal(p, distance)` wie Harts Programm (Abschnitt 4.1): aus
+        sechs Werten der Abstandsfunktion, je einem ein kleines Stück `h = 0.0001`
+        vor und hinter `p` in x, y und z. Gib den Vektor mit der Länge 1 zurück.
+        Danach: Führ `python3 run.py normals scene` aus und öffne `result.png`.
+      hint: |
+        In x: der Abstand bei `[p.x + h, p.y, p.z]` minus der bei
+        `[p.x - h, p.y, p.z]`. Ebenso in y und z. Die drei Unterschiede sind der
+        Vektor; `normalize` macht ihn 1 lang.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: '[round(x, 3) + 0.0 for x in normal([-0.29289321881345254, 1.7071067811865475, 1.0])]'
+            expect: '[0.707, 0.707, 0.0]'
+          - call: '[round(x, 3) + 0.0 for x in normal([3.0, 0.0, -2.0])]'
+            expect: '[0.0, 1.0, 0.0]'
+          - call: '[round(x, 3) + 0.0 for x in normal([-1.0, 1.0, 0.0])]'
+            expect: '[0.0, 0.0, -1.0]'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `normal(p, distance)` wie Harts Programm (Abschnitt 4.1): aus
+        sechs Werten der Abstandsfunktion, je einem ein kleines Stück `h = 0.0001`
+        vor und hinter `p` in x, y und z. Gib den Vektor mit der Länge 1 zurück.
+        Danach: Führ `dart run run.dart normals scene` aus und öffne `result.png`.
+      hint: |
+        In x: der Abstand bei `[p.x + h, p.y, p.z]` minus der bei
+        `[p.x - h, p.y, p.z]`. Ebenso in y und z. Die drei Unterschiede sind der
+        Vektor; `normalize` macht ihn 1 lang.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: 'normal([-0.29289321881345254, 1.7071067811865475, 1.0]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[0.707, 0.707, 0.0]'
+          - call: 'normal([3.0, 0.0, -2.0]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[0.0, 1.0, 0.0]'
+          - call: 'normal([-1.0, 1.0, 0.0]).map((x) => (x * 1000).round() / 1000).toList()'
+            expect: '[0.0, 0.0, -1.0]'
+
+  - id: licht
+    title: Licht und Schatten
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `light(p, n, distance)`: die Helligkeit am Punkt `p` mit der
+      Normalen `n`. Trifft ein Strahl von `p + 0.01 · n` in Richtung `LIGHT`
+      eine Fläche, liegt `p` im Schatten: 0.2. Sonst das Skalarprodukt von `n`
+      und `LIGHT`, aber nie weniger als 0.2. Danach: Wähl in `index.html` »light« und »scene«.
+    hint: |
+      Der Strahl zum Licht ist ein `trace`, mit `distance` als Szene. Gibt er ein t
+      zurück, liegt etwas zwischen `p` und dem Licht.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(light([0.0, 0.0, -2.0], [0.0, 1.0, 0.0]) * 1000) / 1000 + 0'
+          expect: '0.788'
+        - call: 'Math.round(light([-0.4, 0.0, 1.5], [0.0, 1.0, 0.0]) * 1000) / 1000 + 0'
+          expect: '0.2'
+          say: 'Dieser Punkt des Bodens liegt im Schatten der Kugel.'
+        - call: 'Math.round(light([0.0, 1.0, 1.0], [1.0, 0.0, 0.0]) * 1000) / 1000 + 0'
+          expect: '0.2'
+          say: 'Die Seite der Kugel, die vom Licht weg zeigt: Der Strahl zum Licht trifft die Kugel selbst.'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `light(p, n, distance)`: die Helligkeit am Punkt `p` mit der
+        Normalen `n`. Trifft ein Strahl von `p + 0.01 · n` in Richtung `LIGHT`
+        eine Fläche, liegt `p` im Schatten: 0.2. Sonst das Skalarprodukt von `n`
+        und `LIGHT`, aber nie weniger als 0.2. Danach: Führ `ruby run.rb light scene` aus und öffne `result.png`.
+      hint: |
+        Der Strahl zum Licht ist ein `trace`, mit `distance` als Szene. Gibt er ein t
+        zurück, liegt etwas zwischen `p` und dem Licht.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(light([0.0, 0.0, -2.0], [0.0, 1.0, 0.0])).round(3) + 0.0'
+            expect: '0.788'
+          - call: '(light([-0.4, 0.0, 1.5], [0.0, 1.0, 0.0])).round(3) + 0.0'
+            expect: '0.2'
+            say: 'Dieser Punkt des Bodens liegt im Schatten der Kugel.'
+          - call: '(light([0.0, 1.0, 1.0], [1.0, 0.0, 0.0])).round(3) + 0.0'
+            expect: '0.2'
+            say: 'Die Seite der Kugel, die vom Licht weg zeigt: Der Strahl zum Licht trifft die Kugel selbst.'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `light(p, n, distance)`: die Helligkeit am Punkt `p` mit der
+        Normalen `n`. Trifft ein Strahl von `p + 0.01 · n` in Richtung `LIGHT`
+        eine Fläche, liegt `p` im Schatten: 0.2. Sonst das Skalarprodukt von `n`
+        und `LIGHT`, aber nie weniger als 0.2. Danach: Führ `python3 run.py light scene` aus und öffne `result.png`.
+      hint: |
+        Der Strahl zum Licht ist ein `trace`, mit `distance` als Szene. Gibt er ein t
+        zurück, liegt etwas zwischen `p` und dem Licht.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(light([0.0, 0.0, -2.0], [0.0, 1.0, 0.0]), 3) + 0.0'
+            expect: '0.788'
+          - call: 'round(light([-0.4, 0.0, 1.5], [0.0, 1.0, 0.0]), 3) + 0.0'
+            expect: '0.2'
+            say: 'Dieser Punkt des Bodens liegt im Schatten der Kugel.'
+          - call: 'round(light([0.0, 1.0, 1.0], [1.0, 0.0, 0.0]), 3) + 0.0'
+            expect: '0.2'
+            say: 'Die Seite der Kugel, die vom Licht weg zeigt: Der Strahl zum Licht trifft die Kugel selbst.'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `light(p, n, distance)`: die Helligkeit am Punkt `p` mit der
+        Normalen `n`. Trifft ein Strahl von `p + 0.01 · n` in Richtung `lightDirection`
+        eine Fläche, liegt `p` im Schatten: 0.2. Sonst das Skalarprodukt von `n`
+        und `lightDirection`, aber nie weniger als 0.2. Danach: Führ `dart run run.dart light scene` aus und öffne `result.png`.
+      hint: |
+        Der Strahl zum Licht ist ein `trace`, mit `distance` als Szene. Gibt er ein t
+        zurück, liegt etwas zwischen `p` und dem Licht.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(light([0.0, 0.0, -2.0], [0.0, 1.0, 0.0]) * 1000).round() / 1000'
+            expect: '0.788'
+          - call: '(light([-0.4, 0.0, 1.5], [0.0, 1.0, 0.0]) * 1000).round() / 1000'
+            expect: '0.2'
+            say: 'Dieser Punkt des Bodens liegt im Schatten der Kugel.'
+          - call: '(light([0.0, 1.0, 1.0], [1.0, 0.0, 0.0]) * 1000).round() / 1000'
+            expect: '0.2'
+            say: 'Die Seite der Kugel, die vom Licht weg zeigt: Der Strahl zum Licht trifft die Kugel selbst.'
+
+  - id: verschmelzen
+    title: Verschmelzen
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `blend(fa, fb, ra, rb, p)` nach Anhang D.2: die Gewichte aus
+      Gleichung (42), dann Gleichung (43). Sind beide Gewichte 0, gib das
+      Minimum von `fa` und `fb` zurück. Danach: Wähl in `index.html` »light« und »blended«.
+    hint:
+      - |
+        Gleichung (42): `ga = max(1 - fa / ra, 0)`, ebenso `gb`.
+      - |
+        Gleichung (43): der gewichtete Mittelwert der Radien,
+        `(ga · ra + gb · rb) / (ga + gb)`, mal `1` minus die p-te Wurzel aus
+        \\(\\mathit{ga}^p + \\mathit{gb}^p\\).
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(blend(0.3, 5.0, 0.6, 0.6, 2.0) * 1000) / 1000 + 0'
+          expect: '0.3'
+          say: 'Weit weg von b ist der Blend genau der Abstand zu a.'
+        - call: 'Math.round(blend(0.1, 0.2, 0.6, 0.6, 2.0) * 1000) / 1000 + 0'
+          expect: '-0.04'
+        - call: 'Math.round(blend(0.0, 0.0, 0.6, 0.6, 2.0) * 1000) / 1000 + 0'
+          expect: '-0.249'
+          say: 'Wo beide Flächen sich treffen, liegt der Punkt im Blend: negativ.'
+        - call: 'Math.round(blend(1.0, 2.0, 0.5, 0.5, 2.0) * 1000) / 1000 + 0'
+          expect: '1.0'
+          say: 'Weit weg von beiden sind beide Gewichte 0; dann gilt das Minimum.'
+        - call: 'Math.round(blend(0.2, 0.2, 0.5, 0.5, 8.0) * 1000) / 1000 + 0'
+          expect: '0.173'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `blend(fa, fb, ra, rb, p)` nach Anhang D.2: die Gewichte aus
+        Gleichung (42), dann Gleichung (43). Sind beide Gewichte 0, gib das
+        Minimum von `fa` und `fb` zurück. Danach: Führ `ruby run.rb light blended` aus und öffne `result.png`.
+      hint:
+        - |
+          Gleichung (42): `ga = max(1 - fa / ra, 0)`, ebenso `gb`.
+        - |
+          Gleichung (43): der gewichtete Mittelwert der Radien,
+          `(ga · ra + gb · rb) / (ga + gb)`, mal `1` minus die p-te Wurzel aus
+          \\(\\mathit{ga}^p + \\mathit{gb}^p\\).
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(blend(0.3, 5.0, 0.6, 0.6, 2.0)).round(3) + 0.0'
+            expect: '0.3'
+            say: 'Weit weg von b ist der Blend genau der Abstand zu a.'
+          - call: '(blend(0.1, 0.2, 0.6, 0.6, 2.0)).round(3) + 0.0'
+            expect: '-0.04'
+          - call: '(blend(0.0, 0.0, 0.6, 0.6, 2.0)).round(3) + 0.0'
+            expect: '-0.249'
+            say: 'Wo beide Flächen sich treffen, liegt der Punkt im Blend: negativ.'
+          - call: '(blend(1.0, 2.0, 0.5, 0.5, 2.0)).round(3) + 0.0'
+            expect: '1.0'
+            say: 'Weit weg von beiden sind beide Gewichte 0; dann gilt das Minimum.'
+          - call: '(blend(0.2, 0.2, 0.5, 0.5, 8.0)).round(3) + 0.0'
+            expect: '0.173'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `blend(fa, fb, ra, rb, p)` nach Anhang D.2: die Gewichte aus
+        Gleichung (42), dann Gleichung (43). Sind beide Gewichte 0, gib das
+        Minimum von `fa` und `fb` zurück. Danach: Führ `python3 run.py light blended` aus und öffne `result.png`.
+      hint:
+        - |
+          Gleichung (42): `ga = max(1 - fa / ra, 0)`, ebenso `gb`.
+        - |
+          Gleichung (43): der gewichtete Mittelwert der Radien,
+          `(ga · ra + gb · rb) / (ga + gb)`, mal `1` minus die p-te Wurzel aus
+          \\(\\mathit{ga}^p + \\mathit{gb}^p\\).
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(blend(0.3, 5.0, 0.6, 0.6, 2.0), 3) + 0.0'
+            expect: '0.3'
+            say: 'Weit weg von b ist der Blend genau der Abstand zu a.'
+          - call: 'round(blend(0.1, 0.2, 0.6, 0.6, 2.0), 3) + 0.0'
+            expect: '-0.04'
+          - call: 'round(blend(0.0, 0.0, 0.6, 0.6, 2.0), 3) + 0.0'
+            expect: '-0.249'
+            say: 'Wo beide Flächen sich treffen, liegt der Punkt im Blend: negativ.'
+          - call: 'round(blend(1.0, 2.0, 0.5, 0.5, 2.0), 3) + 0.0'
+            expect: '1.0'
+            say: 'Weit weg von beiden sind beide Gewichte 0; dann gilt das Minimum.'
+          - call: 'round(blend(0.2, 0.2, 0.5, 0.5, 8.0), 3) + 0.0'
+            expect: '0.173'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `blend(fa, fb, ra, rb, p)` nach Anhang D.2: die Gewichte aus
+        Gleichung (42), dann Gleichung (43). Sind beide Gewichte 0, gib das
+        Minimum von `fa` und `fb` zurück. Danach: Führ `dart run run.dart light blended` aus und öffne `result.png`.
+      hint:
+        - |
+          Gleichung (42): `ga = max(1 - fa / ra, 0)`, ebenso `gb`.
+        - |
+          Gleichung (43): der gewichtete Mittelwert der Radien,
+          `(ga · ra + gb · rb) / (ga + gb)`, mal `1` minus die p-te Wurzel aus
+          \\(\\mathit{ga}^p + \\mathit{gb}^p\\).
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(blend(0.3, 5.0, 0.6, 0.6, 2.0) * 1000).round() / 1000'
+            expect: '0.3'
+            say: 'Weit weg von b ist der Blend genau der Abstand zu a.'
+          - call: '(blend(0.1, 0.2, 0.6, 0.6, 2.0) * 1000).round() / 1000'
+            expect: '-0.04'
+          - call: '(blend(0.0, 0.0, 0.6, 0.6, 2.0) * 1000).round() / 1000'
+            expect: '-0.249'
+            say: 'Wo beide Flächen sich treffen, liegt der Punkt im Blend: negativ.'
+          - call: '(blend(1.0, 2.0, 0.5, 0.5, 2.0) * 1000).round() / 1000'
+            expect: '1.0'
+            say: 'Weit weg von beiden sind beide Gewichte 0; dann gilt das Minimum.'
+          - call: '(blend(0.2, 0.2, 0.5, 0.5, 8.0) * 1000).round() / 1000'
+            expect: '0.173'
+
+  - id: steigung
+    title: Wie steil ist der Blend?
+    prompt: |
+      Mit `p = 2` und `ra = rb = r` ist der Blend innen \\(r - \\sqrt{(r - a)^2 + (r - b)^2}\\),
+      wobei a und b die beiden Abstände sind. Wie steil kann er höchstens
+      werden, wenn a und b selbst höchstens um 1 je Längeneinheit steigen? Gib
+      die Zahl auf drei Stellen an.
+    hint:
+      - |
+        Ändert sich der Punkt ein kleines Stück, ändern sich a und b jeweils
+        höchstens um dasselbe Stück. Am steilsten wird es, wenn beide
+        gleich stark in dieselbe Richtung steigen.
+      - |
+        Steigen beide um \\(s\\), wird der Punkt im Kreis um \\((r, r)\\) diagonal
+        verschoben, also um \\(\\sqrt{s^2 + s^2}\\).
+    check:
+      type: number
+      expect: 1.414
+      tolerance: 0.005
+    feedback:
+      - when: { between: [1.99, 2.01] }
+        say: Zwei wäre es, wenn sich die Wirkung beider Abstände einfach addierte. Hier liegt sie im Kreis, diagonal.
+
+  - id: teilen
+    title: Eine Schranke für den Blend
+    file: spheres/tracing.js
+    prompt: |
+      Ändere `blended(p)` so, dass der Blend durch die Zahl geteilt wird, die
+      du eben gefunden hast. Danach: Wähl in `index.html` »light« und »blended«.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(blended([0.3, 0.5, 1.0]) * 1000) / 1000 + 0'
+          expect: '-0.369'
+        - call: 'Math.round(blended([-0.2, 2.3, 1.0]) * 1000) / 1000 + 0'
+          expect: '0.212'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Ändere `blended(p)` so, dass der Blend durch die Zahl geteilt wird, die
+        du eben gefunden hast. Danach: Führ `ruby run.rb light blended` aus und öffne `result.png`.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(blended([0.3, 0.5, 1.0])).round(3) + 0.0'
+            expect: '-0.369'
+          - call: '(blended([-0.2, 2.3, 1.0])).round(3) + 0.0'
+            expect: '0.212'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Ändere `blended(p)` so, dass der Blend durch die Zahl geteilt wird, die
+        du eben gefunden hast. Danach: Führ `python3 run.py light blended` aus und öffne `result.png`.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(blended([0.3, 0.5, 1.0]), 3) + 0.0'
+            expect: '-0.369'
+          - call: 'round(blended([-0.2, 2.3, 1.0]), 3) + 0.0'
+            expect: '0.212'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Ändere `blended(p)` so, dass der Blend durch die Zahl geteilt wird, die
+        du eben gefunden hast. Danach: Führ `dart run run.dart light blended` aus und öffne `result.png`.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(blended([0.3, 0.5, 1.0]) * 1000).round() / 1000'
+            expect: '-0.369'
+          - call: '(blended([-0.2, 2.3, 1.0]) * 1000).round() / 1000'
+            expect: '0.212'
+
+  - id: lipschitz
+    title: Wodurch teilen?
+    prompt: |
+      Die Lava ist der Abstand zur Kugel plus `0.3 · noise(2 · p)`. Die Kugel
+      steigt höchstens um 1 je Längeneinheit, Noise um 2,5. Durch welche Zahl
+      musst du nach Satz 1 teilen?
+    hint:
+      - |
+        Eine Summe ist höchstens so steil wie ihre Teile zusammen. Wie steil ist
+        `0.3 · noise(2 · p)`?
+      - |
+        `noise(2 · p)` ändert sich doppelt so schnell wie `noise(p)`, also um
+        höchstens \\(2 \\cdot 2{,}5\\); mal 0,3 ergibt das 1,5.
+    check:
+      type: number
+      expect: 2.5
+      tolerance: 0.005
+    feedback:
+      - when: { between: [1.74, 1.76] }
+        say: Fast. Noise wird bei `2 · p` ausgewertet und ändert sich dort doppelt so schnell.
+
+  - id: lava
+    title: Lava
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `lava(p)`: den Boden und eine Kugel um `[0, 1, 1]` mit dem Radius
+      1, zu deren Abstand `0.3 · noise(2 · p)` kommt, geteilt durch die Zahl
+      aus der Aufgabe davor. Danach: Wähl in `index.html` »light« und »lava«.
+    hint: |
+      Wie `blended`: erst die Kugel mit dem Noise, dann teilen, dann mit dem Boden
+      vereinigen.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(lava([0.2, 1.1, 0.4]) * 1000) / 1000 + 0'
+          expect: '-0.11'
+        - call: 'Math.round(lava([0.0, 2.6, 1.0]) * 1000) / 1000 + 0'
+          expect: '0.262'
+        - call: 'Math.round(lava([0.0, 0.1, -3.0]) * 1000) / 1000 + 0'
+          expect: '0.1'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `lava(p)`: den Boden und eine Kugel um `[0, 1, 1]` mit dem Radius
+        1, zu deren Abstand `0.3 · noise(2 · p)` kommt, geteilt durch die Zahl
+        aus der Aufgabe davor. Danach: Führ `ruby run.rb light lava` aus und öffne `result.png`.
+      hint: |
+        Wie `blended`: erst die Kugel mit dem Noise, dann teilen, dann mit dem Boden
+        vereinigen.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(lava([0.2, 1.1, 0.4])).round(3) + 0.0'
+            expect: '-0.11'
+          - call: '(lava([0.0, 2.6, 1.0])).round(3) + 0.0'
+            expect: '0.262'
+          - call: '(lava([0.0, 0.1, -3.0])).round(3) + 0.0'
+            expect: '0.1'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `lava(p)`: den Boden und eine Kugel um `[0, 1, 1]` mit dem Radius
+        1, zu deren Abstand `0.3 · noise(2 · p)` kommt, geteilt durch die Zahl
+        aus der Aufgabe davor. Danach: Führ `python3 run.py light lava` aus und öffne `result.png`.
+      hint: |
+        Wie `blended`: erst die Kugel mit dem Noise, dann teilen, dann mit dem Boden
+        vereinigen.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(lava([0.2, 1.1, 0.4]), 3) + 0.0'
+            expect: '-0.11'
+          - call: 'round(lava([0.0, 2.6, 1.0]), 3) + 0.0'
+            expect: '0.262'
+          - call: 'round(lava([0.0, 0.1, -3.0]), 3) + 0.0'
+            expect: '0.1'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `lava(p)`: den Boden und eine Kugel um `[0, 1, 1]` mit dem Radius
+        1, zu deren Abstand `0.3 · noise(2 · p)` kommt, geteilt durch die Zahl
+        aus der Aufgabe davor. Danach: Führ `dart run run.dart light lava` aus und öffne `result.png`.
+      hint: |
+        Wie `blended`: erst die Kugel mit dem Noise, dann teilen, dann mit dem Boden
+        vereinigen.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(lava([0.2, 1.1, 0.4]) * 1000).round() / 1000'
+            expect: '-0.11'
+          - call: '(lava([0.0, 2.6, 1.0]) * 1000).round() / 1000'
+            expect: '0.262'
+          - call: '(lava([0.0, 0.1, -3.0]) * 1000).round() / 1000'
+            expect: '0.1'
+
+  - id: shader-strahl
+    title: Strahlen auf dem Grafikchip
+    prompt: |
+      Schreib in `spheres/tracing.frag` die Funktionen `sphere`, `plane`, `torus`
+      und `trace` in GLSL, so wie in deinem Programm. `vec3` rechnet selbst mit
+      Vektoren: `p - center`, `length(q.xz)`. Die Schleife in `trace` braucht
+      eine feste Zahl von Runden: `for (int i = 0; i < 300; i++)`, und sie hört
+      mit `break` auf, sobald `t` `FAR` erreicht. Ohne Fläche gibt `trace`
+      `-1.0` zurück. Wenn es stimmt, zeigt `tracing.html` die Szene, noch ohne
+      Licht.
+    file: spheres/tracing.frag
+    check:
+      type: files
+      path: spheres/tracing.frag
+      expect:
+        format: text
+        compile: glsl
+        contains:
+          - { pattern: '\blength\s*\(\s*p\s*-\s*center\s*\)\s*-\s*radius\b', say: 'In `sphere` finde ich `length(p - center) - radius` noch nicht.' }
+          - { pattern: '\bp\.y\s*-\s*height\b', say: 'In `plane` fehlt noch `p.y - height`.' }
+          - { pattern: '\.xz\b', say: 'In `torus` fehlt noch der Abstand in x und z, `length(q.xz)`.' }
+          - { pattern: '\bfor\s*\(\s*int\b', say: '`trace` braucht eine Schleife mit fester Zahl von Runden: `for (int i = 0; i < 300; i++)`.' }
+          - { pattern: '\bt\s*\+=\s*\w+|\bt\s*=\s*t\s*\+', say: 'In `trace` geht `t` noch nicht um den Abstand weiter: `t += d`.' }
+          - { pattern: '<\s*EPSILON\b', say: 'In `trace` fehlt noch der Vergleich mit `EPSILON`.' }
+    feedback:
+      - when: { problem: missing }
+        say: 'Ich finde `/workspace/spheres/tracing.frag` nicht. Hast du die Dateien in `~/spheres` geholt?'
+
+  - id: shader-licht
+    title: Licht und Blend auf dem Grafikchip
+    prompt: |
+      Schreib in `spheres/tracing.frag` noch `blend`, `normal` und `light`, so
+      wie in deinem Programm. `scene` lässt die Kugel mit `iTime` in den Torus
+      wandern und teilt den Blend durch `sqrt(2.0)`. Wenn es stimmt, verschmilzt
+      die Kugel in `tracing.html` mit dem Torus, mit Licht und Schatten; mit der
+      Maus drehst du die Szene.
+    file: spheres/tracing.frag
+    check:
+      type: files
+      path: spheres/tracing.frag
+      expect:
+        format: text
+        compile: glsl
+        contains:
+          - { pattern: '\bpow\s*\(', say: '`blend` braucht `pow` für Gleichung (43).' }
+          - { pattern: '\bmax\s*\(\s*1\.0*\s*-\s*fa\s*/\s*ra', say: 'Die Gewichte aus Gleichung (42), `max(1.0 - fa / ra, 0.0)`, finde ich noch nicht.' }
+          - { pattern: '\bscene\s*\(\s*p\s*\+\s*vec3\s*\(', say: '`normal` rechnet die sechs Werte noch nicht mit `scene(p + vec3(h, 0.0, 0.0))` und so weiter.' }
+          - { pattern: '\btrace\s*\(\s*p\s*\+\s*n\b', say: '`light` schickt noch keinen Strahl von `p + n * 0.01` zum Licht.' }
+          - { pattern: '\bdot\s*\(\s*n\s*,\s*LIGHT\s*\)|\bdot\s*\(\s*LIGHT\s*,\s*n\s*\)', say: '`light` braucht noch `dot(n, LIGHT)`.' }
+    feedback:
+      - when: { problem: missing }
+        say: 'Ich finde `/workspace/spheres/tracing.frag` nicht. Hast du die Dateien in `~/spheres` geholt?'
+
+  - id: schweigt
+    title: EPSILON und FAR
+    prompt: |
+      Hart nennt keine Zahlen für ε und D in Figure 1. Probier in deinem
+      Programm `EPSILON = 0.1` und `FAR = 8` aus. Was ändert sich im Bild, und
+      warum?
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Mit EPSILON = 0.1", "Mit FAR = 8", "Das liegt daran, dass"]
+    examples:
+      - |
+        Mit EPSILON = 0.1 werden die Körper ein wenig dicker und ihre Ränder
+        unscharf, und auch die Schatten werden größer. Mit FAR = 8 hört der
+        Boden in einem Bogen auf, dahinter ist Himmel. Das liegt daran, dass
+        der Strahl schon 0,1 vor der Fläche aufhört und nach 8 Längeneinheiten
+        aufgibt.
+      - |
+        Mit EPSILON = 0.1 ist das Bild schneller fertig, aber Kanten werden
+        rund. Mit FAR = 8 sieht man den Horizont als Kreis um das Auge, wie
+        Hart es bei Figure 9 beschreibt. Das liegt daran, dass FAR der Radius
+        einer Kugel um das Auge ist, hinter der nichts mehr gezeichnet wird.
+
+  - id: steckbrief
+    title: Steckbrief
+    prompt: |
+      Fass das Paper in vier Sätzen zusammen: das Problem, die Idee, das
+      Ergebnis und eine Grenze, die du beim Nachbauen gefunden hast.
+    check:
+      type: reflection
+      min_words: 40
+    sentence_starters: ["Das Problem war, dass", "Harts Idee ist,", "Dabei kommt heraus, dass", "Eine Grenze ist,"]
+    examples:
+      - |
+        Das Problem war, dass man Flächen, die nur als Funktion gegeben sind,
+        mit Strahlen schwer trifft, vor allem mit Knicken und Rauschen. Harts
+        Idee ist, immer so weit zu springen, wie der Abstand zur nächsten
+        Fläche ist, denn näher kann keine sein. Dabei kommt heraus, dass Kugel,
+        Torus, Schnitt, Blend und sogar verbeulte Lava mit derselben kurzen
+        Schleife gezeichnet werden. Eine Grenze ist, dass Strahlen knapp an
+        Flächen vorbei sehr viele Schritte brauchen.
+      - |
+        Das Problem war, implizite Flächen ohne Ableitung sicher zu zeichnen.
+        Harts Idee ist, nur eine Schranke für die Steigung zu brauchen und durch
+        sie zu teilen. Dabei kommt heraus, dass jede Funktion mit bekannter
+        Schranke gezeichnet werden kann. Eine Grenze ist, dass der Blend selbst
+        keine Schranke ist; ich musste ihn durch √2 teilen.
+
+  - id: weich
+    title: Weiche Schatten
+    extra: true
+    file: spheres/tracing.js
+    prompt: |
+      Schreib `softShadow(p, k, distance)` nach Quilez: Lauf von `p` zum Licht
+      wie in `trace`, aber beginne bei `t = 0.02` und merk dir das kleinste
+      \\(k \\cdot d / t\\), höchstens 1. Triffst du eine Fläche, gib 0 zurück. Danach:
+      Wähl in `index.html` »soft« und »scene«.
+    check:
+      type: javascript
+      file: spheres/tracing.js
+      cases:
+        - call: 'Math.round(softShadow([-1.7, 0.001, 1.2], 4.0) * 1000) / 1000 + 0'
+          expect: '0.719'
+        - call: 'Math.round(softShadow([-0.9, 0.001, 2.5], 4.0) * 1000) / 1000 + 0'
+          expect: '0.294'
+    ruby:
+      file: spheres/tracing.rb
+      prompt: |
+        Schreib `soft_shadow(p, k, distance)` nach Quilez: Lauf von `p` zum Licht
+        wie in `trace`, aber beginne bei `t = 0.02` und merk dir das kleinste
+        \\(k \\cdot d / t\\), höchstens 1. Triffst du eine Fläche, gib 0 zurück. Danach:
+        Führ `ruby run.rb soft scene` aus und öffne `result.png`.
+      check:
+        type: ruby
+        file: spheres/tracing.rb
+        cases:
+          - call: '(soft_shadow([-1.7, 0.001, 1.2], 4.0)).round(3) + 0.0'
+            expect: '0.719'
+          - call: '(soft_shadow([-0.9, 0.001, 2.5], 4.0)).round(3) + 0.0'
+            expect: '0.294'
+    python:
+      file: spheres/tracing.py
+      prompt: |
+        Schreib `soft_shadow(p, k, distance)` nach Quilez: Lauf von `p` zum Licht
+        wie in `trace`, aber beginne bei `t = 0.02` und merk dir das kleinste
+        \\(k \\cdot d / t\\), höchstens 1. Triffst du eine Fläche, gib 0 zurück. Danach:
+        Führ `python3 run.py soft scene` aus und öffne `result.png`.
+      check:
+        type: python
+        file: spheres/tracing.py
+        cases:
+          - call: 'round(soft_shadow([-1.7, 0.001, 1.2], 4.0), 3) + 0.0'
+            expect: '0.719'
+          - call: 'round(soft_shadow([-0.9, 0.001, 2.5], 4.0), 3) + 0.0'
+            expect: '0.294'
+    dart:
+      file: spheres/tracing.dart
+      prompt: |
+        Schreib `softShadow(p, k, distance)` nach Quilez: Lauf von `p` zum Licht
+        wie in `trace`, aber beginne bei `t = 0.02` und merk dir das kleinste
+        \\(k \\cdot d / t\\), höchstens 1. Triffst du eine Fläche, gib 0 zurück. Danach:
+        Führ `dart run run.dart soft scene` aus und öffne `result.png`.
+      check:
+        type: dart
+        file: spheres/tracing.dart
+        cases:
+          - call: '(softShadow([-1.7, 0.001, 1.2], 4.0) * 1000).round() / 1000'
+            expect: '0.719'
+          - call: '(softShadow([-0.9, 0.001, 2.5], 4.0) * 1000).round() / 1000'
+            expect: '0.294'
+
+  - id: eigene
+    title: Eine eigene Szene
+    extra: true
+    prompt: |
+      Bau dir eine eigene Szene als neue Funktion, zum Beispiel einen
+      Schneemann aus drei Kugeln, einen Würfel mit einem Loch oder einen Ring
+      aus Lava. Nimm `union`, `intersection`, `difference` oder `blend`, und
+      teil durch eine Schranke, wo es nötig ist. Beschreib, was du gebaut hast
+      und wie.
+    check:
+      type: reflection
+      min_words: 20
+    sentence_starters: ["Meine Szene zeigt", "Gebaut habe ich sie aus", "Teilen musste ich"]
+    examples:
+      - |
+        Meine Szene zeigt einen Schneemann. Gebaut habe ich sie aus drei Kugeln
+        übereinander, verschmolzen mit `blend`, dazu ein Kegel als Nase. Teilen
+        musste ich den Blend durch √2.
+      - |
+        Meine Szene zeigt einen Würfel mit einem runden Loch. Gebaut habe ich
+        sie aus `box` und `difference` mit einem langen Zylinder. Teilen musste
+        ich nichts, weil Differenz eine Schranke ist.
