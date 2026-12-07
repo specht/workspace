@@ -179,7 +179,7 @@ float turbulence(vec2 p) {
 
 ## Marmor und Holz
 
-**Marmor**, wie Ken Perlin ihn 1985 in [»An Image Synthesizer«](https://dl.acm.org/doi/10.1145/325165.325247) beschrieb: Ein Sinus quer über die Fläche gibt gerade Streifen; eine Ader ist dort, wo er nahe null ist. Zählt man die Turbulenz dazu, verbiegen sich die Streifen zu Adern.
+**Marmor**, wie Ken Perlin ihn 1985 in [»An Image Synthesizer«](https://dl.acm.org/doi/10.1145/325165.325247) beschrieb: Ein Sinus quer über die Fläche gibt gerade Streifen; eine Ader ist dort, wo er nahe null ist. Zählt man die Turbulenz dazu, werden die Streifen zu Adern gewarpt.
 
 <div class='shader-lab' data-metres='2'>
 <textarea spellcheck='false'>vec3 color(vec2 p) {

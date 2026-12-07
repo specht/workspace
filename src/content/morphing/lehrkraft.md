@@ -14,7 +14,7 @@ Das vierte Paper des Journal Clubs: Lernende lesen Thaddeus Beiers und Shawn Nee
 <tr><th>Ablauf</th><td><ul>
 <li><b>1. Doppelstunde:</b> der Fund, Überblenden gegen Morph, der erste Durchgang, vorwärts oder rückwärts, Einrichten, <code>uv</code>, <code>sourcePoint</code>.</li>
 <li><b>2. Doppelstunde:</b> der Abstand zur Strecke, das Gewicht, <code>warpPoint</code> nach dem Pseudocode, die Zahl der Rechnungen bei Beier und Neely.</li>
-<li><b>3. Doppelstunde:</b> die wandernden Linien, Überblenden, das verbogene Gesicht, b = 0; der Morph.</li>
+<li><b>3. Doppelstunde:</b> die wandernden Linien, Überblenden, das gewarpte Gesicht, b = 0; der Morph.</li>
 <li><b>4. Doppelstunde:</b> der Shader, Geister, Steckbrief; für Schnelle die zweite Art, Linien zu bewegen.</li>
 </ul></td></tr>
 <tr><th>Dateien</th><td>Alles in <code>/workspace/morphing</code>: <code>morph.rb</code>, <code>.py</code>, <code>.dart</code> oder <code>.js</code> (oben gegeben: Vektoren und <code>perpendicular</code>), <code>face-a.png</code> und <code>face-b.png</code> (256 × 256, zwei erzeugte Porträts) und <code>lines.json</code> mit 57 Linienpaaren. In Ruby, Python und Dart dazu <code>run.rb</code>, <code>run.py</code> oder <code>run.dart</code>, das <code>result.png</code> schreibt (Ruby braucht <code>gem install chunky_png</code>, Dart <code>dart pub get</code>); in JS <code>index.html</code> und <code>viewer.js</code> mit »Go Live«. Für den Shader <code>morph.frag</code> und <code>morph.html</code>, eine Seite nach dem Vorbild des GLSL-Starters, die zusätzlich die Gesichter als Texturen und die Linien lädt (nur WebGL 2).</td></tr>

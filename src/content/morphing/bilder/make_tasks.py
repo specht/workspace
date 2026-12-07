@@ -88,7 +88,7 @@ CODE = {
     'quellpunkt': [('sourcePoint', [0.75, 1, [0, 0], [0, 8]]), ('sourcePoint', [0.5, 0, [2, 2], [6, 2]]), ('sourcePoint', [1, -1, [1, 1], [1, 5]])],
     'abstand': [('distanceToLine', [[2, -1.5], [0, 0], [4, 0]]), ('distanceToLine', [[5, 3], [0, 0], [4, 0]]), ('distanceToLine', [[-3, 4], [0, 0], [4, 0]])],
     'gewicht': [('weight', [16, 2, 1, 2, 0.5]), ('weight', [16, 0, 1, 2, 0.5]), ('weight', [16, 2, 1, 0, 0.5]), ('weight', [9, 1, 0.5, 2, 0])],
-    'verbiegen': [('warpPoint', [[3, 1], [[[0, 0], [4, 0]]], [[[0, 0], [0, 8]]], 1, 2, 0.5]),
+    'viele-linien': [('warpPoint', [[3, 1], [[[0, 0], [4, 0]]], [[[0, 0], [0, 8]]], 1, 2, 0.5]),
                   ('warpPoint', [[3, 4], TWO_D, TWO_D, 1, 2, 0.5]),
                   ('warpPoint', [[5, 5], TWO_D, TWO_S, 1, 2, 0.5]),
                   ('warpPoint', [[5, 1], TWO_D, TWO_S, 1, 2, 0.5])],
@@ -104,8 +104,8 @@ SAY = {
     ('abstand', 1): 'Hinter Q zählt der Abstand zu Q, nicht zur Verlängerung der Linie.',
     ('abstand', 2): 'Vor P zählt der Abstand zu P.',
     ('gewicht', 2): 'Mit b = 0 hat jede Linie das Gewicht 1, wie weit sie auch weg ist.',
-    ('verbiegen', 0): 'Mit einer Linie ist es dasselbe wie `sourcePoint` mit `uv`: eine Drehung und Streckung.',
-    ('verbiegen', 1): 'Sind die Linien im Ziel und in der Quelle dieselben, bleibt jeder Punkt, wo er ist.',
+    ('viele-linien', 0): 'Mit einer Linie ist es dasselbe wie `sourcePoint` mit `uv`: eine Drehung und Streckung.',
+    ('viele-linien', 1): 'Sind die Linien im Ziel und in der Quelle dieselben, bleibt jeder Punkt, wo er ist.',
     ('linien', 2): 'Bei t = 0 sind es die Linien des ersten Bilds.',
 }
 PROMPT = {
@@ -118,7 +118,7 @@ PROMPT = {
                 'Strecke von `p` nach `q`, so wie ihn die Fußnote des Papers beschreibt.'),
     'gewicht': ('Schreib `weight(lineLength, dist, a, b, p)`: Gleichung (4), das Gewicht\n'
                 'einer Linie der Länge `lineLength` für ein Pixel im Abstand `dist`.'),
-    'verbiegen': ('Schreib `{warpPoint}(x, dst, src, a, b, p)` nach dem Pseudocode für mehrere\n'
+    'viele-linien': ('Schreib `{warpPoint}(x, dst, src, a, b, p)` nach dem Pseudocode für mehrere\n'
                   'Linien: `dst` sind die Linien im Bild, das entsteht, `src` die passenden\n'
                   'Linien im Quellbild, in derselben Reihenfolge. Gib den Punkt X\' zurück,\n'
                   'an dem das Quellbild für das Pixel `x` gelesen wird.'),
@@ -143,7 +143,7 @@ senkrecht dazu: `perpendicular(d)` hat die Länge von `d`, also teilst du ihn
 durch `length(d)`.''']},
     'abstand': {'all': ['''Rechne zuerst u und v mit `uv` aus. Ist u kleiner als 0, liegt das Pixel vor
 P, ist u größer als 1, hinter Q; sonst ist der Abstand der Betrag von v.''']},
-    'verbiegen': {'all': ['''Für jedes Linienpaar: u und v an der Linie in `dst`, daraus mit
+    'viele-linien': {'all': ['''Für jedes Linienpaar: u und v an der Linie in `dst`, daraus mit
 `sourcePoint` der Punkt an der Linie in `src`. Die Verschiebung ist dieser
 Punkt minus `x`.''', '''Zähl die Verschiebungen mal ihrem Gewicht zusammen und die Gewichte für
 sich. Am Ende ist X' das Pixel `x` plus die Summe der Verschiebungen geteilt
@@ -239,10 +239,10 @@ RAW['rechnungen'] = '''  - id: rechnungen
       type: number
       expect: 34992000
 '''
-RAW['verbogen'] = '''  - id: verbogen
-    title: Nur verbogen
+RAW['nur-warp'] = '''  - id: nur-warp
+    title: Nur gewarpt
     prompt: |
-      Mach ein Bild mit »warp« bei `t = 1`: das erste Gesicht, verbogen auf die
+      Mach ein Bild mit »warp« bei `t = 1`: das erste Gesicht, gewarpt auf die
       Linien des zweiten. Was siehst du?
     check:
       type: choice
@@ -348,7 +348,7 @@ RAW['steckbrief'] = '''  - id: steckbrief
       - |
         Das Problem war, dass Überblenden zwei Gesichter nur übereinanderlegt.
         Die Idee von Beier und Neely ist, Linien auf Augen, Nase und Mund in
-        beiden Bildern zu legen und jedes Bild so zu verbiegen, dass die
+        beiden Bildern zu legen und jedes Bild so zu warpen, dass die
         Linien aufeinanderliegen, bevor man überblendet. Dabei kommt heraus,
         dass in der Mitte ein Gesicht entsteht, das keines der beiden ist.
         Eine Grenze ist, dass Teile, die nur ein Bild hat, wie Geister
@@ -363,8 +363,8 @@ RAW['steckbrief'] = '''  - id: steckbrief
 '''
 
 ORDER = ['vorhersage', 'rueckwaerts', ('uv', 'Wo liegt ein Punkt an einer Linie?'), ('quellpunkt', 'Derselbe Punkt an einer anderen Linie'),
-         ('abstand', 'Der Abstand zu einer Strecke'), ('gewicht', 'Das Gewicht einer Linie'), ('verbiegen', 'Viele Linien'),
-         'rechnungen', ('linien', 'Die Linien dazwischen'), ('mischen', 'Überblenden'), 'verbogen', 'gewicht-b',
+         ('abstand', 'Der Abstand zu einer Strecke'), ('gewicht', 'Das Gewicht einer Linie'), ('viele-linien', 'Viele Linien'),
+         'rechnungen', ('linien', 'Die Linien dazwischen'), ('mischen', 'Überblenden'), 'nur-warp', 'gewicht-b',
          'shader-linie', 'shader-morph', 'geister', 'steckbrief', ('polar', 'Mitte, Richtung, Länge')]
 out = ['# Aufgaben zu »Ein Gesicht wird ein anderes« (Journal Club 4: Beier und Neely 1992).',
        '# Erzeugt von bilder/make_tasks.py; die Texte dort ändern, nicht hier.',

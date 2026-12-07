@@ -3,7 +3,7 @@
 //
 //   dart run run.dart morph 0.5
 //
-// fade (nur überblenden), warp (nur das erste Gesicht verbiegen) oder morph,
+// fade (nur überblenden), warp (nur das erste Gesicht warpen) oder morph,
 // dann t von 0 bis 1. Das Bild steht danach in result.png, 256 × 256 Pixel.
 import 'dart:convert';
 import 'dart:io';

@@ -1,6 +1,6 @@
 // Der Morph auf dem Grafikchip: für jedes Pixel dieselbe Rechnung wie in
 // deinem Programm. morph.html zeigt diesen Shader. Bis du die Funktionen
-// geschrieben hast, verbiegt warpPoint nichts, und die Gesichter werden nur
+// geschrieben hast, warpt warpPoint nichts, und die Gesichter werden nur
 // überblendet.
 
 uniform sampler2D faceA;

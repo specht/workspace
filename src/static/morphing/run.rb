@@ -3,7 +3,7 @@
 #
 #   ruby run.rb morph 0.5
 #
-# fade (nur überblenden), warp (nur das erste Gesicht verbiegen) oder morph,
+# fade (nur überblenden), warp (nur das erste Gesicht warpen) oder morph,
 # dann t von 0 bis 1. Das Bild steht danach in result.png. Damit es nicht zu
 # lange dauert, rechnet run.rb mit 128 × 128 Pixeln statt 256 × 256.
 require 'chunky_png'

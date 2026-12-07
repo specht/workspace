@@ -1098,7 +1098,7 @@ Marmor ist schwieriger: Seine Adern sind keine Form, die man malen könnte. Für
 1. **Rauschen** (englisch Noise): Auf einem Gitter von 4 × 4 Punkten liegt je eine Zufallszahl, dazwischen wird weich gemischt.
 2. **Turbulenz:** dasselbe Rauschen in vier Größen, jede doppelt so fein und schwächer als die vorige, zusammengezählt.
 3. Ein Sinus quer über die Textur gibt gerade Streifen; eine Ader ist dort, wo er nahe null ist.
-4. Zählt man die Turbulenz zum Sinus dazu, verbiegen sich die Streifen zu Adern.
+4. Zählt man die Turbulenz zum Sinus dazu, werden die Streifen zu Adern gewarpt.
 
 <div class='gallery columns-4 tiles'>
 <figure>
@@ -1146,8 +1146,8 @@ zoom: 1
 hook: page textures.html?show=marble&step=4&bare
 crop-element: canvas
 -->
-<img src='textur-marmor-adern.webp' alt='Dieselben Linien, verbogen zu feinen, unregelmäßigen Adern wie in Marmor.'>
-<figcaption>4. der Sinus, von der Turbulenz verbogen</figcaption>
+<img src='textur-marmor-adern.webp' alt='Dieselben Linien, gewarpt zu feinen, unregelmäßigen Adern wie in Marmor.'>
+<figcaption>4. der Sinus, von der Turbulenz gewarpt</figcaption>
 </figure>
 </div>
 

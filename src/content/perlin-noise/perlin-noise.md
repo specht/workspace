@@ -1,6 +1,6 @@
 <div class='meta'>
 image: teaser.webp
-image_alt: "Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, verbogenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz."
+image_alt: "Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, geschwungenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz."
 kind: projekt
 languages: [ruby, python, dart, javascript]
 language: Ruby / Python / Dart / JS / GLSL
@@ -23,7 +23,7 @@ reference: [papers, prozedurale-texturen, glsl, workspace]
 1985 zeigte Ken Perlin Bilder einer Marmorvase, eines Sonnenuntergangs über dem Meer und einer brennenden Sonne, die kein Mensch gemalt hatte: Eine einzige Funktion, die Zufall glatt macht, steckte in allen. Du liest sein Paper im Original, baust diese Funktion nach, machst daraus Marmor, Wolken und eine Corona und bringst die Corona am Ende auf dem Grafikchip zum Lodern.
 </p>
 
-<img class='full' src='teaser.webp' alt='Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, verbogenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz.'>
+<img class='full' src='teaser.webp' alt='Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, geschwungenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz.'>
 
 ## Der Fund
 
@@ -263,9 +263,9 @@ _task(spline)
 
 ### Marmor
 
-Marmor, schreibt Perlin, besteht aus Schichten, die Strömungen verbogen haben,
-bevor sie hart wurden. Die Schichten allein sind ein Sinus quer über das
-Bild, sein `boring_marble`. Verbogen werden sie, wenn man die Turbulenz zu x
+Marmor, schreibt Perlin, besteht aus Schichten, die turbulente Kräfte verformt
+haben, bevor sie fest wurden. Die Schichten allein sind ein Sinus quer über das
+Bild, sein `boring_marble`. Gewarpt werden sie, wenn man die Turbulenz zu x
 dazuzählt.
 
 _task(langweilig)
@@ -274,7 +274,7 @@ _task(langweilig)
 
 Ein Sinus quer über das Bild gibt gerade Streifen, wo Marmor Adern hat. Die
 Turbulenz verschiebt jeden Punkt ein Stück nach links oder rechts, bevor der
-Sinus ihn färbt, und so verbiegen sich die Streifen.
+Sinus ihn färbt, und so werden die Streifen gewarpt.
 
 _task(marmor)
 

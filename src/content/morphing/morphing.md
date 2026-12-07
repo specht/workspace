@@ -47,16 +47,16 @@ _task(vorhersage)
 <img class='full' src='compare.webp' alt='Zweimal dieselbe Mitte zwischen dem Mädchen und der alten Frau. Links nur überblendet: zwei Paar Augen übereinander, ein doppelter Mund, ein doppeltes Kinn, zwei Kragen. Rechts gemorpht: ein einziges Gesicht einer Frau von etwa 50 Jahren.'>
 
 Links ist nur überblendet: Die Augen des Mädchens sitzen woanders als die der
-Frau, und so sieht man beide. Rechts sind beide Bilder vorher verbogen, so dass
+Frau, und so sieht man beide. Rechts sind beide Bilder vorher gewarpt, so dass
 Augen auf Augen, Mund auf Mund und Kinn auf Kinn liegen, und erst dann
-überblendet. Das ist **Morphing**, und das Verbiegen ist der schwierige Teil.
+überblendet. Das ist **Morphing**, und der Warp ist der schwierige Teil.
 <!-- /after -->
 
 ## Das Paper
 
 <div class='book'>
 <i class='bi bi-file-earmark-text'></i>
-<p><strong>Feature-Based Image Metamorphosis</strong>, Thaddeus Beier und Shawn Neely, Computer Graphics 26(2), SIGGRAPH ’92, 1992. Linienpaare auf den Merkmalen zweier Bilder bestimmen, wie jedes Bild verbogen wird; dann wird überblendet. Mit Gleichungen, Pseudocode und den Fehlern, die dabei passieren: <a href='https://doi.org/10.1145/133994.134003'>frei bei der ACM</a>.</p>
+<p><strong>Feature-Based Image Metamorphosis</strong>, Thaddeus Beier und Shawn Neely, Computer Graphics 26(2), SIGGRAPH ’92, 1992. Linienpaare auf den Merkmalen zweier Bilder bestimmen, wie jedes Bild gewarpt wird; dann wird überblendet. Mit Gleichungen, Pseudocode und den Fehlern, die dabei passieren: <a href='https://doi.org/10.1145/133994.134003'>frei bei der ACM</a>.</p>
 </div>
 
 Thaddeus Beier arbeitete bei Silicon Graphics, Shawn Neely bei Pacific Data
@@ -93,7 +93,7 @@ gem install chunky_png
 `perpendicular`. Darunter stehen die Funktionen, die du schreibst. `run.rb`
 liest die beiden Gesichter und die Linien, ruft deine Funktionen auf und
 speichert das Bild in `result.png`. Dafür braucht es das Gem `chunky_png`. Damit es nicht zu lange dauert, rechnet `run.rb` mit 128 × 128 Pixeln; ein Morph dauert so etwa 7 Sekunden. Ein Bild entsteht so, mit
-`fade` (nur überblenden), `warp` (nur das erste Gesicht verbiegen) oder
+`fade` (nur überblenden), `warp` (nur das erste Gesicht warpen) oder
 `morph`, und dem Zeitpunkt t von 0 bis 1:
 
 ```bash
@@ -118,7 +118,7 @@ wget ${web_root}/morphing/morph.py \
 `perpendicular`. Darunter stehen die Funktionen, die du schreibst. `run.py`
 liest die beiden Gesichter und die Linien, ruft deine Funktionen auf und
 speichert das Bild in `result.png`. Pillow ist im Workspace schon da. Damit es nicht zu lange dauert, rechnet `run.py` mit 128 × 128 Pixeln; ein Morph dauert so etwa 7 Sekunden. Ein Bild entsteht so, mit
-`fade` (nur überblenden), `warp` (nur das erste Gesicht verbiegen) oder
+`fade` (nur überblenden), `warp` (nur das erste Gesicht warpen) oder
 `morph`, und dem Zeitpunkt t von 0 bis 1:
 
 ```bash
@@ -145,7 +145,7 @@ dart pub get
 `perpendicular`. Darunter stehen die Funktionen, die du schreibst. `run.dart`
 liest die beiden Gesichter und die Linien, ruft deine Funktionen auf und
 speichert das Bild in `result.png`. Dafür braucht es das Paket `image` aus `pubspec.yaml`; `dart pub get` holt es. Ein Bild entsteht so, mit
-`fade` (nur überblenden), `warp` (nur das erste Gesicht verbiegen) oder
+`fade` (nur überblenden), `warp` (nur das erste Gesicht warpen) oder
 `morph`, und dem Zeitpunkt t von 0 bis 1:
 
 ```bash
@@ -171,7 +171,7 @@ wget ${web_root}/morphing/morph.js \
 `perpendicular`. Darunter stehen die Funktionen, die du schreibst. `index.html`
 zeigt die beiden Gesichter mit ihren Linien und dazwischen, was deine
 Funktionen daraus machen: `fade` (nur überblenden), `warp` (nur das erste
-Gesicht verbiegen) oder `morph`, zum Zeitpunkt t von 0 bis 1.
+Gesicht warpen) oder `morph`, zum Zeitpunkt t von 0 bis 1.
 
 _include(workspace#live-server)
 
@@ -195,8 +195,8 @@ zu einer Linie liegt: wie weit entlang der Linie (u) und wie weit daneben (v).
 
 u ist ein Anteil: 0 bei P, 1 bei Q. v ist ein Abstand in Pixeln, mit
 Vorzeichen, je nachdem, auf welcher Seite der Punkt liegt. Mit denselben u und v
-an einer anderen Linie bekommt man einen anderen Punkt, und das ist das ganze
-Verbiegen: Für jedes Pixel X des Bilds, das entsteht, sucht man den Punkt X' im
+an einer anderen Linie bekommt man einen anderen Punkt, und das ist der ganze
+Warp: Für jedes Pixel X des Bilds, das entsteht, sucht man den Punkt X' im
 Quellbild, der zu dessen Linie so liegt wie X zur eigenen.
 
 _task(uv)
@@ -242,9 +242,9 @@ vorgeschlagenen Punkte.
 <img class='drawing d-none d-lg-block' src='zwei-linien-wide.svg' alt='Links das Bild, das entsteht: zwei Linien, L1 waagerecht unten in Blau, L2 senkrecht rechts in Grün, und ein oranger Punkt X näher an L1. Rechts das Quellbild mit denselben Linien an anderen Stellen, L1 Strich schräg und L2 Strich steil. Ein blauer Kreis X1 Strich ist der Punkt, den L1 vorschlägt, ein grüner Kreis X2 Strich der von L2. Zwischen ihnen liegt der orange Punkt X Strich, viel näher an X1 Strich. Darunter: Gewichte 76 Prozent und 24 Prozent.'>
 <img class='drawing d-lg-none' src='zwei-linien.svg' alt='Oben das Bild, das entsteht: zwei Linien, L1 waagerecht unten in Blau, L2 senkrecht rechts in Grün, und ein oranger Punkt X näher an L1. Darunter das Quellbild mit denselben Linien an anderen Stellen, L1 Strich schräg und L2 Strich steil. Ein blauer Kreis X1 Strich ist der Punkt, den L1 vorschlägt, ein grüner Kreis X2 Strich der von L2. Zwischen ihnen liegt der orange Punkt X Strich, viel näher an X1 Strich. Darunter: Gewichte 76 Prozent und 24 Prozent.'>
 
-_task(verbiegen)
+_task(viele-linien)
 
-Mit `warpPoint` lässt sich ein Gesicht schon verbiegen, gemorpht ist aber noch
+Mit `warpPoint` lässt sich ein Gesicht schon warpen, gemorpht ist aber noch
 nichts. Vorher eine Rechnung: Wie viel Arbeit war ein einziges Bild?
 
 _task(rechnungen)
@@ -252,7 +252,7 @@ _task(rechnungen)
 ## Der Morph
 
 Für einen Morph fehlen noch zwei Schritte (3.4 im Paper): Linien, die vom ersten Bild
-zum zweiten wandern, und das Überblenden. Zu jedem Zeitpunkt t verbiegt man
+zum zweiten wandern, und das Überblenden. Zu jedem Zeitpunkt t warpt man
 beide Bilder auf die Linien, die gerade dazwischen stehen, und mischt sie.
 
 _task(linien)
@@ -262,28 +262,28 @@ _task(linien)
 <img class='drawing d-lg-none' src='linien-t.svg' alt='Drei Quadrate untereinander mit den 57 Linien, die ein Gesicht nachzeichnen: Kopf, Haare, Augenbrauen, Augen, Nase, Mund, Kinn, Hals und Kragen. Oben in Blau bei t gleich 0 die Linien des Mädchens, unten in Orange bei t gleich 1 die der alten Frau mit dem Dutt, in der Mitte in Grün bei t gleich 0,5 die Linien dazwischen.'>
 
 Bei t = 0,5 steht jede Linie genau in der Mitte zwischen ihren beiden Lagen.
-Auf diese Linien werden beide Gesichter verbogen.
+Auf diese Linien werden beide Gesichter gewarpt.
 <!-- /after -->
 
-Ein Morph braucht neben dem Verbiegen das Überblenden: die Farben beider
+Ein Morph braucht neben dem Warp das Überblenden: die Farben beider
 Gesichter, Pixel für Pixel gemischt.
 
 _task(mischen)
 
 Überblenden allein gibt doppelte Augen, wie im Bild unter »Der Fund«. Jetzt
-das Gegenteil: nur verbiegen, ohne zu mischen.
+das Gegenteil: nur warpen, ohne zu mischen.
 
-_task(verbogen)
+_task(nur-warp)
 
-<!-- after: verbogen -->
+<!-- after: nur-warp -->
 <div class='gallery columns-3'>
 <figure>
 <img src='face-a.webp' alt='Das Mädchen mit schwarzem Pferdeschwanz und türkisem Oberteil, wie es ist.'>
 <figcaption>Das Mädchen</figcaption>
 </figure>
 <figure>
-<img src='verbogen.webp' alt='Dasselbe Mädchen, verbogen: Kopf und Haare reichen oben höher, Augen und Ohren liegen etwas höher. Gesicht, Haut, Haare und Oberteil sind noch die des Mädchens.'>
-<figcaption>verbogen auf die Linien der Frau</figcaption>
+<img src='warped.webp' alt='Dasselbe Mädchen, gewarpt: Kopf und Haare reichen oben höher, Augen und Ohren liegen etwas höher. Gesicht, Haut, Haare und Oberteil sind noch die des Mädchens.'>
+<figcaption>gewarpt auf die Linien der Frau</figcaption>
 </figure>
 <figure>
 <img src='face-b.webp' alt='Die alte Frau mit grauem Dutt und lila Oberteil.'>
@@ -291,9 +291,9 @@ _task(verbogen)
 </figure>
 </div>
 
-Das Verbiegen ändert nur, wo eine Farbe sitzt, nicht welche. Erst beides
+Der Warp ändert nur, wo eine Farbe sitzt, nicht welche. Erst beides
 zusammen ergibt den Morph: beide Gesichter auf die Linien zum Zeitpunkt t
-verbiegen, dann mit t mischen.
+warpen, dann mit t mischen.
 <!-- /after -->
 
 Zum Schluss noch einmal Gleichung (4) und die Frage, was b dort tut.
@@ -368,5 +368,5 @@ Wer eigene Gesichter morphen will, braucht eigene Linien. Ein Werkzeug dafür
 ist schnell gebaut: zwei Bilder nebeneinander, Klicks für P und Q, die Linien
 als `lines.json` gespeichert. Fotos von anderen Menschen gehören dabei nur in
 deinen eigenen Workspace, und nur, wenn sie zustimmen. Und wenn dich das
-Verbiegen von Bildern interessiert, das Rückwärts-Rechnen für jedes Pixel
+Warpen von Bildern interessiert, das Rückwärts-Rechnen für jedes Pixel
 steckt auch in Texturen auf Dreiecken: in [WebGL](/webgl).

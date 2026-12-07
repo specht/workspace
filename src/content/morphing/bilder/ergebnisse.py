@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The warped face of »Ein Gesicht wird ein anderes«: the girl (portrait-01)
 warped onto the lines of the old woman (portrait-05) at t = 1, 480 x 480
-pixels, as verbogen.webp. Gleichungen (1) to (4) and the pseudocode for many
+pixels, as warped.webp. Gleichungen (1) to (4) and the pseudocode for many
 lines as in stufen/morph.py, with numpy for all pixels at once; a few pixels
 are compared with warp_point of stufen/morph.py.
 
@@ -48,7 +48,7 @@ for k in (0, 12345, 100000, SIZE * SIZE - 1):
     assert np.allclose(ref, pts[k]), (k, ref, pts[k])
 img = face('portrait-01')
 ix = np.clip(np.rint(pts[:, 0]), 0, SIZE - 1).astype(int); iy = np.clip(np.rint(pts[:, 1]), 0, SIZE - 1).astype(int)
-Image.fromarray(img[iy, ix].reshape(SIZE, SIZE, 3)).save(os.path.join(os.path.dirname(HERE), 'verbogen.webp'), quality=88)
+Image.fromarray(img[iy, ix].reshape(SIZE, SIZE, 3)).save(os.path.join(os.path.dirname(HERE), 'warped.webp'), quality=88)
 for name, out in [('portrait-01', 'face-a.webp'), ('portrait-05', 'face-b.webp')]:
     Image.fromarray(face(name)).save(os.path.join(os.path.dirname(HERE), out), quality=88)
-print('verbogen.webp, face-a.webp, face-b.webp')
+print('warped.webp, face-a.webp, face-b.webp')

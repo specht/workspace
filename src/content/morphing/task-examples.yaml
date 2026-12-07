@@ -84,7 +84,7 @@ examples:
         - files: { morphing/morph.dart: stufen/morph.dart }
       fail:
         - files: { morphing/morph.dart: ../../static/morphing/morph.dart }
-  verbiegen:
+  viele-linien:
     pass:
       - files: { morphing/morph.js: stufen/morph.js }
     fail:

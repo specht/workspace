@@ -141,6 +141,12 @@ class WordingTest < Minitest::Test
         assert_empty hits(/\bSchachteln?\b/)
     end
 
+    # a picture or a texture is warped, as German graphics people say:
+    # warpen, gewarpt, der Warp; never »verbiegen« (docs/checkliste.md)
+    def test_warp_not_verbiegen
+        assert_empty hits(/\b[Vv]erb(ieg|og|ög)/)
+    end
+
     # the server opens links to other sites in a new tab (ExternalLinks)
     # The paragraph right after <div class='hint …'> is HTML: Markdown in it
     # stays as it is, and backticks show up on the page. Code there is <code>.

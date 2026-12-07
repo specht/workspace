@@ -871,7 +871,7 @@ tasks:
     prompt: |
       Schreib `marble(x, y, pixel)`: wie `boringMarble`, nur mit
       `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
-      Marmors verbiegt. Danach: Wähl in `index.html` die Textur `marble`.
+      Marmors warpt. Danach: Wähl in `index.html` die Textur `marble`.
     check:
       type: javascript
       file: perlin/textures.js
@@ -887,7 +887,7 @@ tasks:
       prompt: |
         Schreib `marble(x, y, pixel)`: wie `boring_marble`, nur mit
         `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
-        Marmors verbiegt. Danach: Führ `ruby run.rb marble` aus und öffne `result.png`.
+        Marmors warpt. Danach: Führ `ruby run.rb marble` aus und öffne `result.png`.
       check:
         type: ruby
         file: perlin/textures.rb
@@ -903,7 +903,7 @@ tasks:
       prompt: |
         Schreib `marble(x, y, pixel)`: wie `boring_marble`, nur mit
         `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
-        Marmors verbiegt. Danach: Führ `python3 run.py marble` aus und öffne `result.png`.
+        Marmors warpt. Danach: Führ `python3 run.py marble` aus und öffne `result.png`.
       check:
         type: python
         file: perlin/textures.py
@@ -919,7 +919,7 @@ tasks:
       prompt: |
         Schreib `marble(x, y, pixel)`: wie `boringMarble`, nur mit
         `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
-        Marmors verbiegt. Danach: Führ `dart run run.dart marble` aus und öffne `result.png`.
+        Marmors warpt. Danach: Führ `dart run run.dart marble` aus und öffne `result.png`.
       check:
         type: dart
         file: perlin/textures.dart

@@ -380,7 +380,7 @@ tasks:
           - call: '(weight(9, 1, 0.5, 2, 0) * 1000).round() / 1000'
             expect: '0.444'
 
-  - id: verbiegen
+  - id: viele-linien
     title: Viele Linien
     file: morphing/morph.js
     prompt: |
@@ -636,10 +636,10 @@ tasks:
           - call: 'blend([10, 20, 30], [50, 60, 70], 1).map((x) => (x * 1000).round() / 1000).toList()'
             expect: '[50.0, 60.0, 70.0]'
 
-  - id: verbogen
-    title: Nur verbogen
+  - id: nur-warp
+    title: Nur gewarpt
     prompt: |
-      Mach ein Bild mit »warp« bei `t = 1`: das erste Gesicht, verbogen auf die
+      Mach ein Bild mit »warp« bei `t = 1`: das erste Gesicht, gewarpt auf die
       Linien des zweiten. Was siehst du?
     check:
       type: choice
@@ -745,7 +745,7 @@ tasks:
       - |
         Das Problem war, dass Überblenden zwei Gesichter nur übereinanderlegt.
         Die Idee von Beier und Neely ist, Linien auf Augen, Nase und Mund in
-        beiden Bildern zu legen und jedes Bild so zu verbiegen, dass die
+        beiden Bildern zu legen und jedes Bild so zu warpen, dass die
         Linien aufeinanderliegen, bevor man überblendet. Dabei kommt heraus,
         dass in der Mitte ein Gesicht entsteht, das keines der beiden ist.
         Eine Grenze ist, dass Teile, die nur ein Bild hat, wie Geister

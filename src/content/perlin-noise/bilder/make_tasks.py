@@ -232,7 +232,7 @@ Schreib `{boringMarble}(x, y)`, Perlins `boring_marble`: die Farbe aus
     dict(id='marmor', title='Marmor', code='marmor', prompt='''
 Schreib `marble(x, y, pixel)`: wie `{boringMarble}`, nur mit
 `sin(3 * (x + turbulence(x, y, pixel)))`, so wie Perlin die Schichten des
-Marmors verbiegt. Danach: {run}''', run='marble'),
+Marmors warpt. Danach: {run}''', run='marble'),
     dict(id='wolken', title='Wolken', code='wolken', prompt='''
 Schreib `clouds(x, y, pixel)`: `spline(turbulence(x / 2, y / 2, pixel), {SKY})`.
 Danach: {run}''', run='clouds'),

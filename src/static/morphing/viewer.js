@@ -86,7 +86,7 @@ function draw() {
     } catch (e) {
         return say(`Fehler: ${e.message}`, true);
     }
-    document.getElementById('caption').textContent = { morph: 'Morph', warp: 'Das erste Gesicht, verbogen', fade: 'Überblendet' }[mode] + ` bei t = ${t.toFixed(2)}`;
+    document.getElementById('caption').textContent = { morph: 'Morph', warp: 'Das erste Gesicht, gewarpt', fade: 'Überblendet' }[mode] + ` bei t = ${t.toFixed(2)}`;
     say(`${SIZE * SIZE} Pixel in ${Math.round(performance.now() - started)} ms.`, false);
 }
 
