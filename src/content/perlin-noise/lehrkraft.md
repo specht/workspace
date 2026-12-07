@@ -10,7 +10,7 @@ Das zweite Paper des Journal Clubs: Lernende lesen Ken Perlins »An Image Synthe
 <tr><th>Voraussetzungen</th><td>Das erste Paper, <a href='/median-cut-dithering'>Median Cut und Dithering</a>, für das Lesen in Durchgängen und die Arbeit mit Runner und Bild. Eine der vier Sprachen mit Funktionen, Schleifen und Listen; Ableitungen von Polynomen für die Kurve (die Tipps rechnen den Weg vor). Für den Shader genügt, was die Seite sagt; wer die Aktivität <a href='/glsl'>GLSL</a> kennt, ist schneller.</td></tr>
 <tr><th>Sprache</th><td>Ruby oder Python stellst du auf der <a href='/klasse'>Klassenseite</a> unter »Sprachen der Klasse« ein, auch Dart oder JavaScript an die erste Stelle. Eine Aufgabe, in einer Sprache gelöst, gilt in jeder. Der Shader ist für alle GLSL.</td></tr>
 <tr><th>Ablauf</th><td><ul>
-<li><b>1. Doppelstunde:</b> der Fund, die Vorhersage, der erste Durchgang (drei Eigenschaften, Reihenfolge), Einrichten, <code>fade</code> aus den vier Bedingungen, <code>lerp</code>, <code>corner</code>.</li>
+<li><b>1. Doppelstunde:</b> der Fund, die Vorhersage, der erste Durchgang (drei Eigenschaften, Reihenfolge), Einrichten, das Gleichungssystem für die Kurve und <code>fade</code>, <code>lerp</code>, <code>corner</code>.</li>
 <li><b>2. Doppelstunde:</b> Noise, das Bild davon, warum Mischen und Auswerten vertauscht werden dürfen; Oktaven und Turbulenz, der Unterschied im Bild.</li>
 <li><b>3. Doppelstunde:</b> die Farbkurve, langweiliger Marmor, Marmor, Wolken, Corona.</li>
 <li><b>4. Doppelstunde:</b> der Shader, die wandernde Corona; Wo das Paper schweigt, was danach kam, der Steckbrief; für Schnelle die Kurve von 2002 und ein eigenes Holz.</li>
@@ -19,6 +19,7 @@ Das zweite Paper des Journal Clubs: Lernende lesen Ken Perlins »An Image Synthe
 <tr><th>Prüfung</th><td><ul>
 <li>Dreizehn Aufgaben rufen Funktionen aus <code>perlin/textures.*</code> im Workspace auf, als Gast, der nichts verändern kann, und vergleichen auf drei Stellen gerundet; Farben auf ganze Zahlen. Eine prüft, ob Noise an einer Grenze zwischen zwei Zellen keinen Sprung macht.</li>
 <li>Zwei Aufgaben lesen <code>noise.frag</code>: Der Shader muss sich übersetzen lassen, und bestimmte Teile müssen darin stehen (die Kurve, <code>lattice</code>, <code>floor</code>, <code>fade</code>, der Betrag, <code>iTime</code>). Ob die Corona schön aussieht, sieht man in der Vorschau.</li>
+<li>Eine Rechnung: Aus den vier Bedingungen an die Kurve stellen die Lernenden ein Gleichungssystem auf und geben den Koeffizienten von \\(t^3\\) ein (−2); die Tipps führen in drei Stufen hin. Danach schreiben sie <code>fade</code> mit ihrem Polynom. Die Kurve mit ihrer Formel zeigt die Seite erst, wenn <code>fade</code> gelöst ist.</li>
 <li>Zwei Fragen zum Text, zwei Vorhersagen, eine Frage zum Bild, drei Reflexionen.</li>
 </ul></td></tr>
 </table>

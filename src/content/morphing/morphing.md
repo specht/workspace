@@ -23,7 +23,7 @@ reference: [papers, vektoren, glsl, workspace]
 1991 verwandelte sich am Ende eines Musikvideos ein Gesicht ins nächste, so glatt, dass man kaum sagen konnte, wann das eine aufhört und das andere anfängt. Ein Jahr später beschrieben die beiden Männer hinter dem Verfahren es auf der SIGGRAPH. Du liest ihr Paper, baust ihre Linien nach, verwandelst ein Mädchen in eine alte Frau und lässt das am Ende auf dem Grafikchip hin und her laufen.
 </p>
 
-<img class='full' src='teaser.webp' alt='Drei Porträts nebeneinander vor grauem Grund: links ein Mädchen von etwa 15 Jahren mit schwarzem Pferdeschwanz und türkisem Oberteil, rechts eine Frau von etwa 80 Jahren mit grauem Dutt und lila Oberteil, in der Mitte eine Frau von etwa 50 mit grauschwarzem Haar und blauem Oberteil, die aus beiden gemischt ist.'>
+<img class='full fit-width' src='teaser.webp' alt='Drei Porträts nebeneinander vor grauem Grund: links ein Mädchen von etwa 15 Jahren mit schwarzem Pferdeschwanz und türkisem Oberteil, rechts eine Frau von etwa 80 Jahren mit grauem Dutt und lila Oberteil, in der Mitte eine Frau von etwa 50 mit grauschwarzem Haar und blauem Oberteil, die aus beiden gemischt ist.'>
 
 <p class='small text-body-secondary'>Die beiden Porträts sind mit einem Programm erzeugt; die Menschen darauf gibt es nicht.</p>
 
@@ -44,7 +44,7 @@ Pixel langsam von seiner Farbe im ersten Bild zu seiner Farbe im zweiten.
 _task(vorhersage)
 
 <!-- after: vorhersage -->
-<img class='full' src='compare.webp' alt='Zweimal dieselbe Mitte zwischen dem Mädchen und der alten Frau. Links nur überblendet: zwei Paar Augen übereinander, ein doppelter Mund, ein doppeltes Kinn, zwei Kragen. Rechts gemorpht: ein einziges Gesicht einer Frau von etwa 50 Jahren.'>
+<img class='full fit-width' src='compare.webp' alt='Zweimal dieselbe Mitte zwischen dem Mädchen und der alten Frau. Links nur überblendet: zwei Paar Augen übereinander, ein doppelter Mund, ein doppeltes Kinn, zwei Kragen. Rechts gemorpht: ein einziges Gesicht einer Frau von etwa 50 Jahren.'>
 
 Links ist nur überblendet: Die Augen des Mädchens sitzen woanders als die der
 Frau, und so sieht man beide. Rechts sind beide Bilder vorher gewarpt, so dass

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Drawings of »Perlin Noise«:
 
+- bedingungen.svg: what the smooth curve must do, without the curve: the
+  value 0 at t = 0 and 1 at t = 1, horizontal at both ends
 - fade.svg: the curve 3t² - 2t³ beside the straight line from 0 to 1
 - gitter.svg: one cell of the grid, a gradient at each corner, the point
   (x, y) and its offsets to the corner bottom left
@@ -61,6 +63,24 @@ el.append(text(10, 320, 'mit Knick an jedem Gitterpunkt', color=NOTE))
 el.append(text(10, 352, 'blau: an beiden Enden waagerecht', color=BLUE))
 el.append(text(10, 372, '(orange), kein Knick', color=BLUE))
 save('fade.svg', 340, 384, el)
+
+# --- bedingungen.svg ---
+el = []
+X0, Y0, S = 46, 250, 220
+el.append(f'<line x1="{X0}" y1="{Y0}" x2="{X0 + S + 20}" y2="{Y0}" stroke="{LINE}" stroke-width="1.5"/>')
+el.append(f'<line x1="{X0}" y1="{Y0}" x2="{X0}" y2="{Y0 - S - 20}" stroke="{LINE}" stroke-width="1.5"/>')
+for v, lab in [(0, '0'), (1, '1')]:
+    el.append(text(X0 + v * S, Y0 + 22, lab, anchor='middle', color=NOTE))
+    el.append(text(X0 - 12, Y0 - v * S + 5, lab, anchor='end', color=NOTE))
+el.append(math('t', X0 + S + 24, Y0 + 5, color=NOTE))
+for v in (0, 1):
+    x, y = X0 + v * S, Y0 - v * S
+    el.append(f'<line x1="{x - (0 if v == 0 else 40)}" y1="{y}" x2="{x + (40 if v == 0 else 30)}" y2="{y}" stroke="{AMBER}" stroke-width="3"/>')
+    el.append(f'<circle cx="{x}" cy="{y}" r="6" fill="{BLUE}"/>')
+el.append(text(X0 + 14, Y0 - 16, 'Wert 0, waagerecht', color=BLUE))
+el.append(text(X0 + S - 14, Y0 - S + 28, 'Wert 1, waagerecht', color=BLUE, anchor='end'))
+el.append(text(X0 + S / 2, Y0 - S / 2 + 16, '?', size=46, color=NOTE, anchor='middle'))
+save('bedingungen.svg', 340, 284, el)
 
 # --- gitter.svg ---
 el = []

@@ -22,7 +22,7 @@ reference: [papers, vektoren, workspace]
 Kein Vogel kennt den ganzen Schwarm, und keiner führt ihn. Craig Reynolds ließ 1987 jeden Vogel nur auf seine Nachbarn achten, nach drei Regeln, die er in Worten aufschrieb, ohne eine einzige Formel. Du liest sein Paper, machst aus den Worten Funktionen, lässt einen Schwarm entstehen und siehst, was passiert, wenn eine Regel fehlt.
 </p>
 
-<img class='full' src='teaser.webp' alt='Zwei Schwärme aus kleinen weißen und einigen gelben Dreiecken auf dunklem Grund, aus der Nähe: Von links oben und links unten fliegen sie aufeinander zu, ihre blauen Spuren laufen in der Mitte zusammen, und rechts fliegen alle als ein Schwarm, der eine Kurve nach oben zieht.'>
+<img class='full fit-width' src='teaser.webp' alt='Zwei Schwärme aus kleinen weißen und einigen gelben Dreiecken auf dunklem Grund, aus der Nähe: Von links oben und links unten fliegen sie aufeinander zu, ihre blauen Spuren laufen in der Mitte zusammen, und rechts fliegen alle als ein Schwarm, der eine Kurve nach oben zieht.'>
 
 ## Der Fund
 
@@ -203,7 +203,7 @@ Centering.
 _task(ganze-mitte)
 
 <!-- after: ganze-mitte -->
-<img class='full' src='ganze-mitte.webp' alt='Der Himmel nach 900 Schritten mit Flock Centering zur Mitte des ganzen Schwarms: alle 150 Boids in einer einzigen runden Gruppe rechts unten, alle in dieselbe Richtung.'>
+<img class='full fit-width' src='ganze-mitte.webp' alt='Der Himmel nach 900 Schritten mit Flock Centering zur Mitte des ganzen Schwarms: alle 150 Boids in einer einzigen runden Gruppe rechts unten, alle in dieselbe Richtung.'>
 
 Genau das passierte Reynolds mit einer frühen Fassung: Zieht jeder Boid zur
 Mitte aller, laufen auch weit verstreute Boids alle zugleich auf einen Punkt

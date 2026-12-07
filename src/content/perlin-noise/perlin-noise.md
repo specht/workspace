@@ -23,7 +23,7 @@ reference: [papers, prozedurale-texturen, glsl, workspace]
 1985 zeigte Ken Perlin Bilder einer Marmorvase, eines Sonnenuntergangs über dem Meer und einer brennenden Sonne, die kein Mensch gemalt hatte: Eine einzige Funktion, die Zufall glatt macht, steckte in allen. Du liest sein Paper im Original, baust diese Funktion nach, machst daraus Marmor, Wolken und eine Corona und bringst die Corona am Ende auf dem Grafikchip zum Lodern.
 </p>
 
-<img class='full' src='teaser.webp' alt='Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, geschwungenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz.'>
+<img class='full fit-width' src='teaser.webp' alt='Drei hohe Bilder nebeneinander, alle aus derselben Funktion gerechnet: links weißer Marmor mit zwei dunklen, geschwungenen Adern, in der Mitte weiße Wolken auf blauem Himmel, rechts eine Sonne, umgeben von orangen und roten Flammen auf Schwarz.'>
 
 ## Der Fund
 
@@ -183,13 +183,29 @@ Zwischen den Gitterpunkten mischt Perlin die Gleichungen mit einer glatten
 Kurve, »eg. cubic polynomial«. Auch welche, sagt er nicht. Das findest du
 selbst heraus.
 
+Die Kurve gibt das Gewicht beim Mischen: bei 0 ganz die eine Gleichung, bei 1
+ganz die andere. Mischt man geradlinig, ist Noise an jedem Gitterpunkt
+geknickt, und man sähe das Gitter im Bild als Muster aus Quadraten. Die Kurve
+muss also bei \\(t = 0\\) den Wert 0 haben und bei \\(t = 1\\) den Wert 1, und an
+beiden Enden muss sie waagerecht sein, damit sie ohne Knick an die nächste
+Zelle anschließt.
+
+<img class='drawing' src='bedingungen.svg' alt='Ein Koordinatensystem mit t von 0 bis 1 nach rechts und den Werten 0 bis 1 nach oben. Unten links ein Punkt bei 0 mit einem kurzen waagerechten orangen Strich, beschriftet: Wert 0, waagerecht. Oben rechts ein Punkt bei 1, ebenso: Wert 1, waagerecht. Dazwischen ein Fragezeichen, keine Kurve.'>
+
+Ein Polynom dritten Grades hat vier Zahlen, die man wählen kann, und die
+Kurve hat vier Bedingungen. Das passt: Jede Bedingung wird eine Gleichung.
+
+_task(gleichungssystem)
+
 _task(fade)
 
+<!-- after: fade -->
 <img class='drawing' src='fade.svg' alt='Zwei Kurven von 0 bis 1: gestrichelt eine gerade Linie, blau die Kurve 3t² minus 2t³, die bei 0 und bei 1 waagerecht anfängt und endet, in der Mitte steiler als die Gerade.'>
 
-Mit einer Geraden statt dieser Kurve wäre Noise an jedem Gitterpunkt geknickt,
-und man sähe das Gitter im Bild als Muster aus Quadraten. Gemischt wird mit
-`fade` als Gewicht: erst die glatte Kurve, dann das Mischen selbst.
+Deine Kurve ist \\(3t^2 - 2t^3\\): an den Enden flach, in der Mitte steiler als
+die Gerade. Gemischt wird mit `fade` als Gewicht: erst die glatte Kurve, dann
+das Mischen selbst.
+<!-- /after -->
 
 _task(lerp)
 
@@ -212,7 +228,7 @@ bei, und `fade` gibt an dieser Ecke das volle Gewicht.
 
 _task(noise)
 
-<img class='full' src='noise.webp' alt='Ein graues Bild aus weichen hellen und dunklen Flecken, alle ungefähr gleich groß, ohne Kanten.' style='max-width: 400px'>
+<img class='full fit-width' src='noise.webp' alt='Ein graues Bild aus weichen hellen und dunklen Flecken, alle ungefähr gleich groß, ohne Kanten.' style='max-width: 400px'>
 
 So sieht Noise aus, x und y von 0 bis 6: weiche Flecken, ungefähr so groß wie
 eine Zelle des Gitters. Perlin rechnet dabei anders als du, mit den
@@ -230,7 +246,7 @@ jede doppelt so fein wie die vorige und halb so stark. Diese Summe nennt er ein
 
 _task(fractal)
 
-<img class='full' src='fractal.webp' alt='Ein graues Bild wie Wolken: große helle und dunkle Bereiche, darin kleinere Flecken und feine Fransen.' style='max-width: 400px'>
+<img class='full fit-width' src='fractal.webp' alt='Ein graues Bild wie Wolken: große helle und dunkle Bereiche, darin kleinere Flecken und feine Fransen.' style='max-width: 400px'>
 
 Mit sechs Oktaven hat das Bild Einzelheiten in vielen Größen, wie Wolken. Im
 Anhang macht Perlin daraus die **Turbulenz**, mit einem kleinen
@@ -270,7 +286,7 @@ dazuzählt.
 
 _task(langweilig)
 
-<img class='full' src='boring-marble.webp' alt='Gerade senkrechte Streifen: breite helle, cremeweiße Bänder und dazwischen schmale dunkle Linien.' style='max-width: 400px'>
+<img class='full fit-width' src='boring-marble.webp' alt='Gerade senkrechte Streifen: breite helle, cremeweiße Bänder und dazwischen schmale dunkle Linien.' style='max-width: 400px'>
 
 Ein Sinus quer über das Bild gibt gerade Streifen, wo Marmor Adern hat. Die
 Turbulenz verschiebt jeden Punkt ein Stück nach links oder rechts, bevor der

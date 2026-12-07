@@ -23,7 +23,7 @@ reference: [papers, farbraeume, workspace]
 1982 speicherten viele Bildspeicher für jedes Pixel nur 8 Bit: 256 Farben zugleich, und ein Foto hat Zehntausende. Welche nimmt man? Ein Student fand eine Antwort, und dieselbe Frage stellt sich bis heute bei jedem GIF. Du liest sein Paper im Original und baust nach, was darin steht: den Abstand zweier Farben, die häufigsten Farben, den Median Cut und das Dithering, bis eine Straße voller Leuchtschilder und ein Polarlicht mit 16 Farben fast wie das Foto aussehen.
 </p>
 
-<img class='full' src='teaser.webp' alt='Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen.'>
+<img class='full fit-width' src='teaser.webp' alt='Eine Straße in Tokio bei Nacht, voller leuchtender Schilder in Rot, Gelb und Weiß mit japanischer Schrift, darunter viele Menschen. Die linke Hälfte ist das Foto, die rechte zeigt die Straße aus 16 Farben, die auf den Schildern als feine Punkte nebeneinander stehen.'>
 
 <p class='small text-body-secondary'>Foto: Basile Morin, 2019, CC BY-SA 4.0, zugeschnitten, rechts mit 16 Farben (<a href='https://commons.wikimedia.org/wiki/File:Colorful_neon_street_signs_in_Kabukich%C5%8D,_Shinjuku,_Tokyo.jpg'>Wikimedia Commons</a>)</p>
 
@@ -269,7 +269,7 @@ Farben nur übrig, was in der Palette steht.
 
 _task(neu-zeichnen)
 
-<img class='full' src='street-fixed.webp' alt='Die Straße in Tokio mit acht festen Farben: Die Schilder leuchten grell in Rot, Gelb, Weiß und Magenta, alles andere, Häuser, Straße und Menschen, ist schwarz.'>
+<img class='full fit-width' src='street-fixed.webp' alt='Die Straße in Tokio mit acht festen Farben: Die Schilder leuchten grell in Rot, Gelb, Weiß und Magenta, alles andere, Häuser, Straße und Menschen, ist schwarz.'>
 
 Die feste Palette aus acht Farben, die Ecken des Farbwürfels (Schwarz, Weiß,
 Rot, Grün, Blau, Gelb, Magenta, Cyan), zeigt, warum man die Palette nach dem
@@ -312,7 +312,7 @@ in dünn besetzten Gegenden des Farbraums. Hier ist die
 Nacht die dicht besetzte Gegend: Sie bekommt viele fast gleiche dunkle Töne,
 und die Schilder gehen leer aus.
 
-<img class='full' src='street-popularity.webp' alt='Die Straße in Tokio mit 16 Farben nach dem Popularity Algorithm: Alles ist in dunklen Braun- und Grautönen, auch die Schilder; man erkennt sie kaum noch.'>
+<img class='full fit-width' src='street-popularity.webp' alt='Die Straße in Tokio mit 16 Farben nach dem Popularity Algorithm: Alles ist in dunklen Braun- und Grautönen, auch die Schilder; man erkennt sie kaum noch.'>
 <!-- /after -->
 
 ### Median Cut
@@ -367,7 +367,7 @@ wie die Palette Farben haben soll.
 
 _task(median-cut)
 
-<img class='full' src='street-median-cut.webp' alt='Die Straße in Tokio mit 16 Farben nach Median Cut: Die Schilder leuchten rot, gelb und weiß, die Häuser und Menschen sind in dunklen Braun- und Grautönen zu erkennen. Nur feine Abstufungen fehlen.'>
+<img class='full fit-width' src='street-median-cut.webp' alt='Die Straße in Tokio mit 16 Farben nach Median Cut: Die Schilder leuchten rot, gelb und weiß, die Häuser und Menschen sind in dunklen Braun- und Grautönen zu erkennen. Nur feine Abstufungen fehlen.'>
 
 Mit denselben 16 Farben wie beim Popularity Algorithm leuchten die Schilder
 wieder. Probier jetzt das zweite Foto.
@@ -381,7 +381,7 @@ langsam von Violett zu Grün übergeht, springen alle Pixel an derselben Stelle
 zur nächsten Farbe. Mehr Farben machen die Streifen schmaler, aber sie
 verschwinden nicht.
 
-<img class='full' src='aurora-median-cut.webp' alt='Das Polarlicht mit 16 Farben nach Median Cut: Der Himmel besteht aus breiten, scharf begrenzten Flächen in Violett, Magenta, Rosa und Ocker, wo im Foto weiche Übergänge waren.'>
+<img class='full fit-width' src='aurora-median-cut.webp' alt='Das Polarlicht mit 16 Farben nach Median Cut: Der Himmel besteht aus breiten, scharf begrenzten Flächen in Violett, Magenta, Rosa und Ocker, wo im Foto weiche Übergänge waren.'>
 <!-- /after -->
 
 ## Dithering
@@ -402,7 +402,7 @@ _task(dither)
 Mach das Polarlicht noch einmal mit Median Cut, 16 Farben und Dithering. Die
 Streifen verschwinden, und an ihrer Stelle stehen feine Punkte.
 
-<img class='full' src='aurora-dither.webp' alt='Das Polarlicht mit denselben 16 Farben und Dithering: Die Übergänge im Himmel sind wieder weich, aus der Nähe sieht man feine Punkte in zwei Farben nebeneinander.'>
+<img class='full fit-width' src='aurora-dither.webp' alt='Das Polarlicht mit denselben 16 Farben und Dithering: Die Übergänge im Himmel sind wieder weich, aus der Nähe sieht man feine Punkte in zwei Farben nebeneinander.'>
 
 <!-- language: ruby -->
 <!-- stage: stufen/quantize-unclamped.rb as quantize.rb -->

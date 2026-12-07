@@ -121,15 +121,36 @@ TASKS = [
         - Erst entlang z, dann entlang y, dann entlang x
       correct: 0
 '''),
+    dict(id='gleichungssystem', title='Ein Gleichungssystem', raw='''
+    prompt: |
+      Ein Polynom dritten Grades ist \\\\(f(t) = a t^3 + b t^2 + c t + d\\\\), mit vier
+      Unbekannten. Stell für jede der vier Bedingungen eine Gleichung auf und
+      löse das Gleichungssystem. Welchen Wert hat a?
+    hint:
+      - |
+        Zwei Bedingungen handeln von Werten: \\\\(f(0) = 0\\\\) und \\\\(f(1) = 1\\\\). Zwei
+        handeln von der Steigung, der Ableitung \\\\(f'(t) = 3a t^2 + 2b t + c\\\\):
+        \\\\(f'(0) = 0\\\\) und \\\\(f'(1) = 0\\\\).
+      - |
+        Setz \\\\(t = 0\\\\) ein: Fast alles fällt weg, und es bleiben \\\\(d = 0\\\\) und
+        \\\\(c = 0\\\\). Bei \\\\(t = 1\\\\) bleiben zwei Gleichungen für a und b.
+      - |
+        Es sind \\\\(a + b = 1\\\\) und \\\\(3a + 2b = 0\\\\). Aus der ersten folgt
+        \\\\(b = 1 - a\\\\); setz das in die zweite ein.
+    check:
+      type: number
+      expect: -2
+    feedback:
+      - when: { equals: 2 }
+        say: Fast, aber das Vorzeichen stimmt nicht. Setz deine Zahlen in \\\\(3a + 2b = 0\\\\) ein.
+      - when: { equals: 3 }
+        say: Das ist b. Gefragt ist a, die Zahl vor \\\\(t^3\\\\).
+'''),
     dict(id='fade', title='Die glatte Kurve', code='fade', prompt='''
-Perlin mischt zwischen zwei Gitterpunkten mit einer glatten Kurve, »eg.
-cubic polynomial«, sagt aber nicht, mit welcher. Schreib in `{f}`
-die Funktion `fade(t)`: ein Polynom dritten Grades, das bei `t = 0` den Wert
-0 und bei `t = 1` den Wert 1 hat und an beiden Enden waagerecht ist.''',
-         hints=['''Ein Polynom dritten Grades ist \\\\(f(t) = a t^3 + b t^2 + c t + d\\\\).
-Schreib die vier Bedingungen als Gleichungen: \\\\(f(0) = 0\\\\), \\\\(f(1) = 1\\\\),
-\\\\(f'(0) = 0\\\\), \\\\(f'(1) = 0\\\\).''', '''Aus \\\\(f(0) = 0\\\\) und \\\\(f'(0) = 0\\\\) folgen \\\\(d = 0\\\\) und \\\\(c = 0\\\\). Bleiben
-\\\\(a + b = 1\\\\) und \\\\(3a + 2b = 0\\\\).''']),
+Schreib in `{f}` die Funktion `fade(t)`: das Polynom, das du eben bestimmt
+hast. Bei `t = 0` ist es 0, bei `t = 1` ist es 1, und an beiden Enden ist es
+waagerecht.''',
+         hints=['''Setz a und b aus dem Gleichungssystem in \\\\(a t^3 + b t^2\\\\) ein; \\\\(c\\\\) und \\\\(d\\\\) sind 0.''']),
     dict(id='lerp', title='Mischen', code='lerp', prompt='''
 Schreib die Funktion `lerp(a, b, t)`: bei `t = 0` ist sie `a`, bei `t = 1`
 ist sie `b`, dazwischen geht sie gleichmäßig von `a` nach `b`.'''),
