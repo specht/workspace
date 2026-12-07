@@ -190,7 +190,8 @@ groß und mit einem Programm erzeugt.
 Beier und Neely beschreiben einen Punkt nicht mit x und y, sondern so, wie er
 zu einer Linie liegt: wie weit entlang der Linie (u) und wie weit daneben (v).
 
-<img class='drawing' src='linienpaar.svg' alt='Links das Bild, das entsteht: eine blaue Linie von P nach Q, darüber ein oranger Punkt X. Eine grüne Strecke u läuft von P entlang der Linie bis zum Fußpunkt, eine gestrichelte grüne Strecke v steht dort senkrecht und reicht bis X. Rechts das Quellbild: eine steilere, längere Linie von P Strich nach Q Strich, und ein Punkt X Strich, der bei demselben Anteil u der Linie und demselben Abstand v in Pixeln liegt.'>
+<img class='drawing d-none d-lg-block' src='linienpaar-wide.svg' alt='Links das Bild, das entsteht: eine blaue Linie von P nach Q, darüber ein oranger Punkt X. Eine grüne Strecke u läuft von P entlang der Linie bis zum Fußpunkt, eine gestrichelte grüne Strecke v steht dort senkrecht und reicht bis X. Rechts das Quellbild: eine steilere, längere Linie von P Strich nach Q Strich, und ein Punkt X Strich, der bei demselben Anteil u der Linie und demselben Abstand v in Pixeln liegt.'>
+<img class='drawing d-lg-none' src='linienpaar.svg' alt='Oben das Bild, das entsteht: eine blaue Linie von P nach Q, darüber ein oranger Punkt X. Eine grüne Strecke u läuft von P entlang der Linie bis zum Fußpunkt, eine gestrichelte grüne Strecke v steht dort senkrecht und reicht bis X. Darunter das Quellbild: eine steilere, längere Linie von P Strich nach Q Strich, und ein Punkt X Strich, der bei demselben Anteil u der Linie und demselben Abstand v in Pixeln liegt.'>
 
 u ist ein Anteil: 0 bei P, 1 bei Q. v ist ein Abstand in Pixeln, mit
 Vorzeichen, je nachdem, auf welcher Seite der Punkt liegt. Mit denselben u und v
@@ -199,6 +200,9 @@ Verbiegen: Für jedes Pixel X des Bilds, das entsteht, sucht man den Punkt X' im
 Quellbild, der zu dessen Linie so liegt wie X zur eigenen.
 
 _task(uv)
+
+`uv` beschreibt das Pixel X durch die Linie im Bild, das entsteht. Gleichung (3)
+geht den Weg zurück: Aus u und v und der Linie im Quellbild wird der Punkt X'.
 
 _task(quellpunkt)
 
@@ -209,11 +213,39 @@ Linie strecken. Für ein Gesicht braucht man viele: Jede Linie schlägt für jed
 Pixel ihr eigenes X' vor, und das Paper mittelt diese Vorschläge. Eine Linie
 zählt umso mehr, je näher das Pixel an ihr liegt.
 
+Was »nah« heißt, steht in einer Fußnote: Die Linien sind Strecken mit einem
+Anfang P und einem Ende Q. Neben der Strecke ist der Abstand der Betrag von v,
+vor P der Abstand zu P und hinter Q der Abstand zu Q.
+
+<img class='drawing' src='strecke.svg' alt='Eine blaue Strecke von P nach Q, gestrichelte senkrechte Linien durch P und Q teilen die Ebene in drei Bereiche: u kleiner 0 links, u zwischen 0 und 1 in der Mitte, u größer 1 rechts. Links unten liegt ein Punkt X1, sein Abstand führt schräg zu P. In der Mitte liegt X2 über der Strecke, sein Abstand steht senkrecht auf ihr. Rechts unten liegt X3, sein Abstand führt schräg zu Q.'>
+
 _task(abstand)
+
+Aus dem Abstand macht Gleichung (4) ein Gewicht, mit drei Zahlen a, b und p,
+die man einstellen kann.
 
 _task(gewicht)
 
+<!-- after: gewicht -->
+<img class='drawing' src='gewicht.svg' alt='Ein Diagramm: nach rechts der Abstand des Pixels zur Linie von 0 bis 10 Pixeln, nach oben das Gewicht w von 0 bis 64, mit a gleich 1, b gleich 2 und p gleich 0,5. Eine blaue Kurve für eine Linie der Länge 64 beginnt bei 64, eine grüne für eine Linie der Länge 16 bei 16. Beide fallen steil ab und sind nach 4 Pixeln schon fast null.'>
+
+So sieht deine Funktion mit den Werten der Runner aus: Auf der Linie zählt
+eine Linie viel, schon wenige Pixel daneben kaum noch. Eine lange Linie zählt
+mehr als eine kurze, weil p größer als 0 ist.
+<!-- /after -->
+
+Jetzt der Pseudocode für mehrere Linien. Jede Linie schlägt ihr eigenes X'
+vor; das Paper rechnet mit den Verschiebungen von X zu diesen Punkten und
+mittelt sie, gewichtet. Das ist dasselbe wie der gewichtete Mittelwert der
+vorgeschlagenen Punkte.
+
+<img class='drawing d-none d-lg-block' src='zwei-linien-wide.svg' alt='Links das Bild, das entsteht: zwei Linien, L1 waagerecht unten in Blau, L2 senkrecht rechts in Grün, und ein oranger Punkt X näher an L1. Rechts das Quellbild mit denselben Linien an anderen Stellen, L1 Strich schräg und L2 Strich steil. Ein blauer Kreis X1 Strich ist der Punkt, den L1 vorschlägt, ein grüner Kreis X2 Strich der von L2. Zwischen ihnen liegt der orange Punkt X Strich, viel näher an X1 Strich. Darunter: Gewichte 76 Prozent und 24 Prozent.'>
+<img class='drawing d-lg-none' src='zwei-linien.svg' alt='Oben das Bild, das entsteht: zwei Linien, L1 waagerecht unten in Blau, L2 senkrecht rechts in Grün, und ein oranger Punkt X näher an L1. Darunter das Quellbild mit denselben Linien an anderen Stellen, L1 Strich schräg und L2 Strich steil. Ein blauer Kreis X1 Strich ist der Punkt, den L1 vorschlägt, ein grüner Kreis X2 Strich der von L2. Zwischen ihnen liegt der orange Punkt X Strich, viel näher an X1 Strich. Darunter: Gewichte 76 Prozent und 24 Prozent.'>
+
 _task(verbiegen)
+
+Mit `warpPoint` lässt sich ein Gesicht schon verbiegen, gemorpht ist aber noch
+nichts. Vorher eine Rechnung: Wie viel Arbeit war ein einziges Bild?
 
 _task(rechnungen)
 
@@ -225,9 +257,46 @@ beide Bilder auf die Linien, die gerade dazwischen stehen, und mischt sie.
 
 _task(linien)
 
+<!-- after: linien -->
+<img class='drawing d-none d-lg-block' src='linien-t-wide.svg' alt='Drei Quadrate nebeneinander mit den 57 Linien, die ein Gesicht nachzeichnen: Kopf, Haare, Augenbrauen, Augen, Nase, Mund, Kinn, Hals und Kragen. Links in Blau bei t gleich 0 die Linien des Mädchens, rechts in Orange bei t gleich 1 die der alten Frau mit dem Dutt oben, in der Mitte in Grün bei t gleich 0,5 die Linien dazwischen.'>
+<img class='drawing d-lg-none' src='linien-t.svg' alt='Drei Quadrate untereinander mit den 57 Linien, die ein Gesicht nachzeichnen: Kopf, Haare, Augenbrauen, Augen, Nase, Mund, Kinn, Hals und Kragen. Oben in Blau bei t gleich 0 die Linien des Mädchens, unten in Orange bei t gleich 1 die der alten Frau mit dem Dutt, in der Mitte in Grün bei t gleich 0,5 die Linien dazwischen.'>
+
+Bei t = 0,5 steht jede Linie genau in der Mitte zwischen ihren beiden Lagen.
+Auf diese Linien werden beide Gesichter verbogen.
+<!-- /after -->
+
+Ein Morph braucht neben dem Verbiegen das Überblenden: die Farben beider
+Gesichter, Pixel für Pixel gemischt.
+
 _task(mischen)
 
+Überblenden allein gibt doppelte Augen, wie im Bild unter »Der Fund«. Jetzt
+das Gegenteil: nur verbiegen, ohne zu mischen.
+
 _task(verbogen)
+
+<!-- after: verbogen -->
+<div class='gallery columns-3'>
+<figure>
+<img src='face-a.webp' alt='Das Mädchen mit schwarzem Pferdeschwanz und türkisem Oberteil, wie es ist.'>
+<figcaption>Das Mädchen</figcaption>
+</figure>
+<figure>
+<img src='verbogen.webp' alt='Dasselbe Mädchen, verbogen: Kopf und Haare reichen oben höher, Augen und Ohren liegen etwas höher. Gesicht, Haut, Haare und Oberteil sind noch die des Mädchens.'>
+<figcaption>verbogen auf die Linien der Frau</figcaption>
+</figure>
+<figure>
+<img src='face-b.webp' alt='Die alte Frau mit grauem Dutt und lila Oberteil.'>
+<figcaption>Die Frau</figcaption>
+</figure>
+</div>
+
+Das Verbiegen ändert nur, wo eine Farbe sitzt, nicht welche. Erst beides
+zusammen ergibt den Morph: beide Gesichter auf die Linien zum Zeitpunkt t
+verbiegen, dann mit t mischen.
+<!-- /after -->
+
+Zum Schluss noch einmal Gleichung (4) und die Frage, was b dort tut.
 
 _task(gewicht-b)
 
@@ -257,6 +326,10 @@ werden die Gesichter nur überblendet, hin und zurück. In GLSL rechnet `vec2`
 selbst mit Vektoren; wie GLSL funktioniert, steht unter [GLSL](/reference/glsl).
 
 _task(shader-linie)
+
+Mit diesen drei Funktionen fehlt nur noch die Schleife über alle Linien. Im
+Shader rechnet sie jedes Pixel für sich, so wie der Pseudocode, nur für alle
+Pixel zugleich.
 
 _task(shader-morph)
 

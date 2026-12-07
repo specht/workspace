@@ -6,7 +6,9 @@ the same u and v.
 
     src/content/morphing/bilder/linienpaar.py
 
-writes linienpaar.svg into the activity's folder; then
+writes linienpaar-wide.svg (side by side, for the desktop) and
+linienpaar.svg (one above the other, for narrow screens) into the
+activity's folder; then
 src/scripts/render-svg.rb embeds the fonts and writes the dark version.
 """
 import math as m
@@ -61,10 +63,18 @@ def panel(ox, p, q, u, v, names, title):
     return el
 
 
-el = []
-el += panel(10, (60, 250), (300, 220), 0.62, -95, ('P', 'Q', 'X'), 'Das Bild, das entsteht')
-el.append(f'<line x1="{W / 2}" y1="20" x2="{W / 2}" y2="{H - 10}" stroke="{LINE}" stroke-width="1.5"/>')
-el += panel(370, (110, 290), (250, 90), 0.62, -95, ("P'", "Q'", "X'"), 'Das Quellbild')
-svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
-       f'font-family="IBM Plex Sans, DejaVu Sans, sans-serif">\n' + '\n'.join(el) + '\n</svg>\n')
-open(os.path.join(os.path.dirname(HERE), 'linienpaar.svg'), 'w').write(svg)
+left = panel(10, (60, 250), (300, 220), 0.62, -95, ('P', 'Q', 'X'), 'Das Bild, das entsteht')
+right = panel(370, (110, 290), (250, 90), 0.62, -95, ("P'", "Q'", "X'"), 'Das Quellbild')
+
+
+def save(name, w, h, el):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+           f'font-family="IBM Plex Sans, DejaVu Sans, sans-serif">\n' + '\n'.join(el) + '\n</svg>\n')
+    open(os.path.join(os.path.dirname(HERE), name), 'w').write(svg)
+
+
+# the desktop: side by side
+save('linienpaar-wide.svg', W, H, left + [f'<line x1="{W / 2}" y1="20" x2="{W / 2}" y2="{H - 10}" stroke="{LINE}" stroke-width="1.5"/>'] + right)
+# narrow screens: one above the other
+save('linienpaar.svg', 360, 2 * H, left + [f'<line x1="10" y1="{H}" x2="350" y2="{H}" stroke="{LINE}" stroke-width="1.5"/>',
+                                            f'<g transform="translate(-360, {H})">'] + right + ['</g>'])
