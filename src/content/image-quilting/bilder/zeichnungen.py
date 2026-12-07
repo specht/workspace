@@ -60,6 +60,20 @@ def arrow(p, q, color, width=2, size=10):
             f'<polygon points="{q[0]:.1f},{q[1]:.1f} {l[0]:.1f},{l[1]:.1f} {r[0]:.1f},{r[1]:.1f}" fill="{color}"/>')
 
 
+def curved_arrow(p0, c1, c2, p3, color, width=2, size=10):
+    """a cubic Bézier from p0 to p3 whose head follows the end tangent (c2 to
+    p3), with the tip exactly on p3; the stroke stops inside the head"""
+    import math as m
+    a = m.atan2(p3[1] - c2[1], p3[0] - c2[0])
+    dx, dy = size * 0.8 * m.cos(a), size * 0.8 * m.sin(a)
+    end, c2s = (p3[0] - dx, p3[1] - dy), (c2[0] - dx, c2[1] - dy)
+    l = (p3[0] - size * m.cos(a) + size * 0.5 * m.sin(a), p3[1] - size * m.sin(a) - size * 0.5 * m.cos(a))
+    r = (p3[0] - size * m.cos(a) - size * 0.5 * m.sin(a), p3[1] - size * m.sin(a) + size * 0.5 * m.cos(a))
+    return (f'<path d="M {p0[0]:.1f} {p0[1]:.1f} C {c1[0]:.1f} {c1[1]:.1f}, {c2s[0]:.1f} {c2s[1]:.1f}, '
+            f'{end[0]:.1f} {end[1]:.1f}" fill="none" stroke="{color}" stroke-width="{width}"/>'
+            f'<polygon points="{p3[0]:.1f},{p3[1]:.1f} {l[0]:.1f},{l[1]:.1f} {r[0]:.1f},{r[1]:.1f}" fill="{color}"/>')
+
+
 MONO = '0xProto, DejaVu Sans Mono, monospace'
 
 # --- ueberlappung.svg --------------------------------------------------------
@@ -154,11 +168,11 @@ for c in range(COLS - 1):
 el.append(rect(X0 + W, Y0, OV * U, H + OV * U, fill=AMBER, opacity=0.35, stroke='none'))
 el.append(rect(X0, Y0 + H, W, OV * U, fill=AMBER, opacity=0.35, stroke='none'))
 el.append(rect(X0, Y0, W, H, stroke=TEXT, width=2.5))
-# arrows: right strip to the left edge (over the top), bottom strip to the top edge (on the left)
-el.append(f'<path d="M {X0 + W + OV * U / 2:.1f} {Y0 - 4:.1f} C {X0 + W - 20:.1f} {Y0 - 30:.1f}, {X0 + 40:.1f} {Y0 - 30:.1f}, {X0 + OV * U / 2 + 4:.1f} {Y0 - 10:.1f}" fill="none" stroke="{AMBER}" stroke-width="2"/>')
-el.append(arrow((X0 + OV * U / 2 + 10, Y0 - 18), (X0 + OV * U / 2 + 1, Y0 - 2), AMBER, 2))
-el.append(f'<path d="M {X0 - 4:.1f} {Y0 + H + OV * U / 2:.1f} C {X0 - 34:.1f} {Y0 + H - 20:.1f}, {X0 - 34:.1f} {Y0 + 40:.1f}, {X0 - 12:.1f} {Y0 + OV * U / 2 + 4:.1f}" fill="none" stroke="{AMBER}" stroke-width="2"/>')
-el.append(arrow((X0 - 20, Y0 + OV * U / 2 + 12), (X0 - 2, Y0 + OV * U / 2 + 1), AMBER, 2))
+# arrows: right strip to the left column (over the top, tip down onto the
+# strip), bottom strip to the top row (round the left, tip right onto it)
+M = OV * U / 2
+el.append(curved_arrow((X0 + W + M, Y0 - 2), (X0 + W + M, Y0 - 32), (X0 + M, Y0 - 32), (X0 + M, Y0), AMBER, 2))
+el.append(curved_arrow((X0 - 2, Y0 + H + M), (X0 - 32, Y0 + H + M), (X0 - 32, Y0 + M), (X0, Y0 + M), AMBER, 2))
 TY = Y0 + H + OV * U + 32
 el.append(text(X0 - 30, TY, 'Die letzte Spalte ragt rechts heraus und liegt'))
 el.append(text(X0 - 30, TY + 20, 'dort über der ersten, die letzte Zeile unten'))
