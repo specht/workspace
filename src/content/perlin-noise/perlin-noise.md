@@ -67,6 +67,10 @@ heute ein Shader auf dem Grafikchip. Was du nachbaust, steht in den Abschnitten
 
 _task(eigenschaften)
 
+Wie Noise gerechnet wird, beschreibt Perlin in einer Liste mit zwei Schritten:
+erst, was auf den Punkten des Gitters liegt, dann, was zwischen ihnen
+passiert.
+
 _task(reihenfolge)
 
 ## Einrichten
@@ -181,7 +185,18 @@ selbst heraus.
 
 _task(fade)
 
+<img class='drawing' src='fade.svg' alt='Zwei Kurven von 0 bis 1: gestrichelt eine gerade Linie, blau die Kurve 3t² minus 2t³, die bei 0 und bei 1 waagerecht anfängt und endet, in der Mitte steiler als die Gerade.'>
+
+Mit einer Geraden statt dieser Kurve wäre Noise an jedem Gitterpunkt geknickt,
+und man sähe das Gitter im Bild als Muster aus Quadraten. Gemischt wird mit
+`fade` als Gewicht: erst die glatte Kurve, dann das Mischen selbst.
+
 _task(lerp)
+
+Bleiben die Gleichungen an den Ecken. Jede Zelle des Gitters hat vier Ecken,
+und jede Ecke hat ihre eigene Gleichung.
+
+<img class='drawing' src='gitter.svg' alt='Ein Quadrat, eine Zelle des Gitters. An jeder der vier Ecken, beschriftet mit i x, i y und ihren Nachbarn, ein blauer Pfeil in eine andere Richtung: der Gradient. Im Inneren ein oranger Punkt x, y; grün sind sein Abstand zur Ecke unten links eingezeichnet, x minus i x nach rechts und y minus i y nach oben.'>
 
 _task(corner)
 
@@ -197,6 +212,12 @@ bei, und `fade` gibt an dieser Ecke das volle Gewicht.
 
 _task(noise)
 
+<img class='full' src='noise.webp' alt='Ein graues Bild aus weichen hellen und dunklen Flecken, alle ungefähr gleich groß, ohne Kanten.' style='max-width: 400px'>
+
+So sieht Noise aus, x und y von 0 bis 6: weiche Flecken, ungefähr so groß wie
+eine Zelle des Gitters. Perlin rechnet dabei anders als du, mit den
+Koeffizienten der Gleichungen statt mit ihren Werten.
+
 _task(gleich)
 
 ## Oktaven und Turbulenz
@@ -209,10 +230,15 @@ jede doppelt so fein wie die vorige und halb so stark. Diese Summe nennt er ein
 
 _task(fractal)
 
-Im Anhang macht Perlin daraus die **Turbulenz**, mit einem kleinen
+<img class='full' src='fractal.webp' alt='Ein graues Bild wie Wolken: große helle und dunkle Bereiche, darin kleinere Flecken und feine Fransen.' style='max-width: 400px'>
+
+Mit sechs Oktaven hat das Bild Einzelheiten in vielen Größen, wie Wolken. Im
+Anhang macht Perlin daraus die **Turbulenz**, mit einem kleinen
 Unterschied, der viel ausmacht.
 
 _task(turbulence)
+
+Zeichne die Turbulenz und leg sie neben das Bild der Oktaven oben.
 
 _task(knicke)
 
@@ -221,6 +247,8 @@ Das macht der Betrag. Perlin erklärt es im Anhang: Wo Noise das Vorzeichen
 wechselt, knickt der Betrag ab, und weil das in jeder Oktave passiert, gibt
 es Kanten in allen Größen. Das Auge sieht darin eine Strömung mit Brüchen,
 eben Turbulenz.
+
+<img class='drawing' src='betrag.svg' alt='Oben eine Strecke Noise entlang einer Linie, eine weiche Kurve, die mehrmals durch 0 geht. Darunter ihr Betrag: dieselbe Kurve, die Teile unter 0 nach oben geklappt; an jeder Stelle, wo Noise durch 0 ging, hat sie eine scharfe Spitze nach unten, orange markiert.'>
 <!-- /after -->
 
 ## Marmor, Wolken und Feuer
@@ -241,6 +269,12 @@ Bild, sein `boring_marble`. Verbogen werden sie, wenn man die Turbulenz zu x
 dazuzählt.
 
 _task(langweilig)
+
+<img class='full' src='boring-marble.webp' alt='Gerade senkrechte Streifen: breite helle, cremeweiße Bänder und dazwischen schmale dunkle Linien.' style='max-width: 400px'>
+
+Ein Sinus quer über das Bild gibt gerade Streifen, wo Marmor Adern hat. Die
+Turbulenz verschiebt jeden Punkt ein Stück nach links oder rechts, bevor der
+Sinus ihn färbt, und so verbiegen sich die Streifen.
 
 _task(marmor)
 
@@ -286,6 +320,10 @@ entsteht genauso.
 
 _task(shader-noise)
 
+Noise allein ändert das Bild noch nicht: `mainImage` benutzt es nicht. Erst
+die Turbulenz, an einer Stelle, die mit der Zeit wandert, bringt die Corona zum
+Lodern.
+
 _task(shader-corona)
 
 ## Wo das Paper schweigt
@@ -327,7 +365,12 @@ _task(steckbrief)
 
 ## Üben und knobeln
 
+Unter »Was danach kam« steht, wie Perlin seine Kurve 2002 selbst verbessert
+hat. Probier sie aus.
+
 _task(glatter)
+
+Holz zählt Perlin in der Zusammenfassung auf, ohne Rezept.
 
 _task(holz)
 
