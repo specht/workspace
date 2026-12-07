@@ -76,6 +76,11 @@ den ersten Durchgang vorschlägt: Titel, Abstract, Introduction, die
 
 _task(phasen)
 
+Eine Phase sagt, was zu tun ist, nicht wie: Phase 2 wählt die Farben der
+Palette, und dafür beschreibt Heckbert gleich mehrere Verfahren, die du
+nacheinander baust. Vorher erklärt er in der Introduction, wie viel Speicher
+ein Farbbild braucht und warum das 1982 ein Problem war.
+
 _task(bits)
 
 Du baust Heckberts vier Phasen nicht in seiner Reihenfolge, sondern so, dass
@@ -236,6 +241,13 @@ Lies den Abschnitt und schreib ihn als Funktion.
 
 _task(abstand)
 
+<img class='drawing' src='abstand.svg' alt='Ein Koordinatensystem mit Rot nach rechts und Grün nach oben. Zwei Farben als Punkte: a, fast schwarz, bei Rot 60 und Grün 50, und b, ein Ocker, bei Rot 220 und Grün 170. Zwischen ihnen ein rechtwinkliges Dreieck: waagerecht der Unterschied im Rot, 160, senkrecht der im Grün, 120, gestrichelt die Verbindung. Darunter: Blau ist gleich, also 0, und ohne Wurzel ist der Abstand 40.000.'>
+
+Jede Farbe ist ein Punkt in einem Würfel aus Rot, Grün und Blau, und der
+Abstand zweier Farben ist wie der zweier Punkte: drei Unterschiede, jeder im
+Quadrat, zusammengezählt. Der Satz des Pythagoras würde danach noch die Wurzel
+ziehen.
+
 _task(wurzel)
 
 ### Die nächste Farbe und das ganze Bild
@@ -244,9 +256,20 @@ Mit dem Abstand findest du zu jeder Farbe die nächste aus der Palette. Heckbert
 nennt das in Phase 3 eine Abbildung von jeder Farbe auf ihren Vertreter, \\(p(x)\\),
 und in Phase 4 zeichnet er damit das Bild neu.
 
+<img class='drawing' src='naechste.svg' alt='Links ein Orangebraun mit den Zahlen 200, 120, 60. Linien führen zu vier Farben einer Palette, mit ihrem Abstand: Schwarz 58.000, Rot 21.025, Gelb 24.850, Weiß 59.275. Rot hat den kleinsten Abstand und ist hervorgehoben.'>
+
+Für eine Farbe heißt das: zu jeder Farbe der Palette den Abstand ausrechnen
+und die mit dem kleinsten behalten. Ein Orangebraun wird so mit Schwarz, Rot,
+Gelb und Weiß zu Rot.
+
 _task(naechste)
 
+Zeichnet man jedes Pixel des Fotos so neu, bleibt von seinen Zehntausenden
+Farben nur übrig, was in der Palette steht.
+
 _task(neu-zeichnen)
+
+<img class='full' src='street-fixed.webp' alt='Die Straße in Tokio mit acht festen Farben: Die Schilder leuchten grell in Rot, Gelb, Weiß und Magenta, alles andere, Häuser, Straße und Menschen, ist schwarz.'>
 
 Die feste Palette aus acht Farben, die Ecken des Farbwürfels (Schwarz, Weiß,
 Rot, Grün, Blau, Gelb, Magenta, Cyan), zeigt, warum man die Palette nach dem
@@ -267,7 +290,15 @@ der Farben nicht zu groß wird, nimmt Heckbert in Phase 1 von jeder der drei
 Zahlen nur 5 der 8 Bit. Nebenbei werden so Farben, die sich kaum
 unterscheiden, zusammen gezählt. Lies dazu »Phase 1« und »The Popularity Algorithm«.
 
+<img class='drawing' src='grob.svg' alt='Ein Zahlenstrahl von 0 bis 40 mit großen Strichen bei 0, 8, 16, 24, 32 und 40. Bögen führen von 7 zu 0, von 13 zu 8, von 21 zu 16 und von 39 zu 32.'>
+
+Mit 5 Bit bleiben von den 256 Werten jeder Zahl nur 32 übrig, jeder achte.
+Alles dazwischen wird auf den nächsten kleineren abgerundet.
+
 _task(grob)
+
+Jetzt lassen sich die Farben zählen: Farben, die sich nur in den letzten drei
+Bit unterscheiden, zählen als dieselbe.
 
 _task(popularitaet)
 
@@ -280,6 +311,8 @@ wenn man wenige Farben verlangt, weniger als etwa 50; er übergehe oft Farben
 in dünn besetzten Gegenden des Farbraums. Hier ist die
 Nacht die dicht besetzte Gegend: Sie bekommt viele fast gleiche dunkle Töne,
 und die Schilder gehen leer aus.
+
+<img class='full' src='street-popularity.webp' alt='Die Straße in Tokio mit 16 Farben nach dem Popularity Algorithm: Alles ist in dunklen Braun- und Grautönen, auch die Schilder; man erkennt sie kaum noch.'>
 <!-- /after -->
 
 ### Median Cut
@@ -315,11 +348,29 @@ Box und das Ganze.
 
 _task(laengste-seite)
 
+Kennt man die längste Seite, sortiert man die Farben nach dieser Zahl und
+schneidet die Liste in der Mitte durch, am Median. So liegen in beiden Hälften
+gleich viele Farben, auch wenn die eine Hälfte einen viel kleineren Teil des
+Würfels ausfüllt.
+
+<img class='drawing' src='teilen.svg' alt='Oben sechs Farben in zufälliger Reihenfolge mit ihrem Rotwert: 30, 240, 90, 200, 150, 250; Rot reicht von 30 bis 250, die längste Seite. Darunter dieselben sechs nach Rot sortiert, 30, 90, 150, 200, 240, 250, und eine rote gestrichelte Linie in der Mitte zwischen 150 und 200: links die untere, rechts die obere Hälfte.'>
+
 _task(teilen)
+
+Jede Box wird am Ende eine Farbe der Palette. Welche? Die, die ihre Farben im
+Mittel am besten vertritt.
 
 _task(mittelwert)
 
+Jetzt fehlt nur noch, die Box immer wieder zu teilen, bis es so viele sind,
+wie die Palette Farben haben soll.
+
 _task(median-cut)
+
+<img class='full' src='street-median-cut.webp' alt='Die Straße in Tokio mit 16 Farben nach Median Cut: Die Schilder leuchten rot, gelb und weiß, die Häuser und Menschen sind in dunklen Braun- und Grautönen zu erkennen. Nur feine Abstufungen fehlen.'>
+
+Mit denselben 16 Farben wie beim Popularity Algorithm leuchten die Schilder
+wieder. Probier jetzt das zweite Foto.
 
 _task(streifen)
 
@@ -329,6 +380,8 @@ Palette deckt eine ganze Gegend des Farbraums ab, und wo der Himmel ganz
 langsam von Violett zu Grün übergeht, springen alle Pixel an derselben Stelle
 zur nächsten Farbe. Mehr Farben machen die Streifen schmaler, aber sie
 verschwinden nicht.
+
+<img class='full' src='aurora-median-cut.webp' alt='Das Polarlicht mit 16 Farben nach Median Cut: Der Himmel besteht aus breiten, scharf begrenzten Flächen in Violett, Magenta, Rosa und Ocker, wo im Foto weiche Übergänge waren.'>
 <!-- /after -->
 
 ## Dithering
@@ -348,6 +401,8 @@ _task(dither)
 
 Mach das Polarlicht noch einmal mit Median Cut, 16 Farben und Dithering. Die
 Streifen verschwinden, und an ihrer Stelle stehen feine Punkte.
+
+<img class='full' src='aurora-dither.webp' alt='Das Polarlicht mit denselben 16 Farben und Dithering: Die Übergänge im Himmel sind wieder weich, aus der Nähe sieht man feine Punkte in zwei Farben nebeneinander.'>
 
 ## Wo das Paper schweigt
 
@@ -391,7 +446,13 @@ _task(steckbrief)
 
 ## Üben und knobeln
 
+Heckbert nennt sein Dithering Floyd-Steinberg, aber er verteilt den Fehler
+anders als die Lehrbücher von heute. Wie viel macht das aus?
+
 _task(lehrbuch)
+
+Median Cut wählt eine gute Palette, aber nicht die beste. Heckbert beschreibt
+selbst, wie man sie danach noch verbessert.
 
 _task(verbessern)
 

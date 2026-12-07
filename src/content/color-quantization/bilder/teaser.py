@@ -74,18 +74,19 @@ def dither(image, palette):
     return out.astype(np.uint8)
 
 
-photo = Image.open(os.path.join(HERE, 'kabukicho-2019.jpg')).convert('RGB')
-# 16:9 out of the 3:2 photo, a little more of the signs than of the street
-crop = photo.crop((0, 60, 2000, 60 + 1125)).resize((W, H), Image.LANCZOS)
-pixels = np.asarray(crop)
-# the palette from the whole picture, computed on a quarter of the pixels (every second row and column)
-palette = median_cut(pixels[::2, ::2].reshape(-1, 3).astype(np.int64), K)
-# dithered at half size, then enlarged, so that the dots stay visible on the card
-small = np.asarray(crop.resize((W // 2, H // 2), Image.LANCZOS))
-quantized = Image.fromarray(dither(small, palette)).resize((W, H), Image.NEAREST)
+if __name__ == '__main__':
+    photo = Image.open(os.path.join(HERE, 'kabukicho-2019.jpg')).convert('RGB')
+    # 16:9 out of the 3:2 photo, a little more of the signs than of the street
+    crop = photo.crop((0, 60, 2000, 60 + 1125)).resize((W, H), Image.LANCZOS)
+    pixels = np.asarray(crop)
+    # the palette from the whole picture, computed on a quarter of the pixels (every second row and column)
+    palette = median_cut(pixels[::2, ::2].reshape(-1, 3).astype(np.int64), K)
+    # dithered at half size, then enlarged, so that the dots stay visible on the card
+    small = np.asarray(crop.resize((W // 2, H // 2), Image.LANCZOS))
+    quantized = Image.fromarray(dither(small, palette)).resize((W, H), Image.NEAREST)
 
-card = crop.copy()
-card.paste(quantized.crop((W // 2, 0, W, H)), (W // 2, 0))
-d = ImageDraw.Draw(card)
-d.line([(W // 2, 0), (W // 2, H)], fill=(255, 255, 255), width=4)
-card.save(os.path.join(os.path.dirname(HERE), 'teaser.webp'), quality=90)
+    card = crop.copy()
+    card.paste(quantized.crop((W // 2, 0, W, H)), (W // 2, 0))
+    d = ImageDraw.Draw(card)
+    d.line([(W // 2, 0), (W // 2, H)], fill=(255, 255, 255), width=4)
+    card.save(os.path.join(os.path.dirname(HERE), 'teaser.webp'), quality=90)
