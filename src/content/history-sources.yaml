@@ -577,3 +577,31 @@ two-triangles:
         quote: "Make the complete demo self-contained in no more 4096 bytes (that includes the “engine”, music, shaders, animations, textures and everything)."
   - text: Lies die Folien des Vortrags
     none: eine Einladung zum Lesen, der Link führt zu den Folien auf der Seite des Vortragenden
+
+content-aware-fill:
+  - text: Content-Aware Fill, Photoshop CS5, 2010
+    sources:
+      - url: https://en.wikipedia.org/wiki/Adobe_Photoshop_version_history
+        quote: "CS5 introduces new tools such as the Content-Aware Fill, Refine Edge, Mixer Brush, Bristle Tips and Puppet Warp."
+  - text: 2009 stellten Connelly Barnes, Eli Shechtman, Adam Finkelstein und Dan Goldman »PatchMatch« vor
+    sources:
+      - url: https://gfx.cs.princeton.edu/pubs/Barnes_2009_PAR/
+        quote: "PatchMatch: A Randomized Correspondence Algorithm for Structural Image Editing … Connelly Barnes, Eli Shechtman, Adam Finkelstein, Dan B Goldman … ACM Transactions on Graphics (Proc. SIGGRAPH), August 2009"
+  - text: ein Verfahren, das mit Zufall sehr schnell zu kleinen Stücken eines Bildes ähnliche Stücke findet
+    sources:
+      - url: https://gfx.cs.princeton.edu/pubs/Barnes_2009_PAR/
+        quote: "a new randomized algorithm for quickly finding approximate nearest neighbor matches between image patches"
+  - text: Damit lassen sich unter anderem Löcher in einem Bild füllen
+    sources:
+      - url: https://gfx.cs.princeton.edu/pubs/Barnes_2009_PAR/
+        quote: "This one simple algorithm forms the basis for a variety of tools … image retargeting, completion and reshuffling"
+  - text: Barnes hatte PatchMatch für seine Promotion erforscht, und Adobe nahm es als »Content-Aware Fill« in Photoshop CS5 auf
+    sources:
+      - url: http://www.connellybarnes.com/work/
+        quote: "The PatchMatch technology that I researched for my Ph.D. was incorporated into Adobe Photoshop CS5 as content-aware fill"
+  - text: Photoshop CS5 erschien am 12. April 2010
+    sources:
+      - url: https://en.wikipedia.org/wiki/Adobe_Photoshop_version_history
+        quote: "Photoshop CS5 was launched on April 12, 2010."
+  - text: Lies das Paper zu PatchMatch
+    none: eine Einladung zum Lesen, der Link führt zur Seite des Papers bei der Princeton University

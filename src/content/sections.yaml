@@ -340,6 +340,7 @@
     - boids
     - morphing
     - sphere-tracing
+    - image-quilting
 
 - key: terminal
   label: Terminal & Git

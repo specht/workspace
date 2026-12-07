@@ -1,0 +1,7 @@
+name: quilting
+description: Image Quilting, nach Efros und Freeman (SIGGRAPH 2001)
+publish_to: none
+environment:
+  sdk: ^3.5.0
+dependencies:
+  image: ^4.2.0

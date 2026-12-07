@@ -1,0 +1,1329 @@
+# Aufgaben zu »Image Quilting« (Journal Club 6: Efros und Freeman 2001).
+# Erzeugt von bilder/make_tasks.py; die Texte dort ändern, nicht hier.
+format: 1
+activity: image-quilting
+tasks:
+  - id: vorhersage
+    title: Mehr Mauer
+    prediction: true
+    prompt: |
+      Du hast ein kleines Foto einer Mauer und brauchst eine große Fläche
+      davon, für den Hintergrund einer Website oder eine Wand in einem Spiel.
+      Wie wird die Fläche am ehesten so, dass man keine Stelle als Wiederholung
+      oder Kante erkennt?
+    check:
+      type: choice
+      options:
+        - Stücke aus dem Foto nehmen, die an ihren Rändern zu ihren Nachbarn passen
+        - Das Foto mehrmals nebeneinanderlegen
+        - Zufällige Stücke aus dem Foto nebeneinanderlegen und die Kanten weichzeichnen
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Dann sieht man das Foto in regelmäßigen Abständen wieder und dort, wo seine Ränder aneinanderstoßen, eine Kante.
+      - when: { picked: 2 }
+        say: Weichzeichnen macht die Kanten unscharf, aber die Stücke passen trotzdem nicht zueinander. Das Paper zeigt das in Figure 2 (a).
+
+  - id: motivation
+    title: Warum Blöcke?
+    prompt: |
+      Lies »1.2 Motivation«. Warum setzen Efros und Freeman ganze Blöcke statt,
+      wie Efros und Leung 1999, ein Pixel nach dem anderen?
+    check:
+      type: choice
+      options:
+        - Die meisten Pixel stehen durch ihre Nachbarn ohnehin schon fest; für jedes einzeln zu suchen ist verschwendete Arbeit
+        - Blöcke brauchen weniger Speicher als einzelne Pixel
+        - Einzelne Pixel lassen sich nicht zufällig auswählen
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Vom Speicher steht in 1.2 nichts. Lies den Satz mit »know their fate«.
+      - when: { picked: 2 }
+        say: Efros und Leung wählen ihre Pixel durchaus zufällig, aus allen, deren Umgebung passt.
+
+  - id: block
+    title: Ein Block
+    file: quilt/quilting.js
+    prompt: |
+      Schreib in `quilt/quilting.js` die Funktion `block(image, y, x, size)`: den
+      quadratischen Block aus `image`, dessen Ecke links oben in Zeile `y`
+      und Spalte `x` liegt, mit `size` Zeilen und `size` Spalten. Danach:
+      Wähl in `index.html` »Mauer« und »random: Blöcke ohne Wahl«.
+    hint: |
+      Die Zeilen von `y` bis `y + size - 1`, und aus jeder davon die Farben
+      von `x` bis `x + size - 1`.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); block(s, 2, 3, 2)'
+          expect: '[[[133, 42, 81], [170, 56, 90]], [[144, 63, 108], [181, 84, 117]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); block(s, 0, 9, 3)'
+          expect: '[[[77, 0, 81], [114, 0, 90], [151, 0, 99]], [[88, 63, 108], [125, 70, 117], [162, 77, 126]], [[99, 126, 135], [136, 140, 144], [173, 154, 153]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); block(s, 4, 0, 5).length'
+          expect: '5'
+          say: 'Ein Block mit der Größe 5 hat 5 Zeilen.'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib in `quilt/quilting.rb` die Funktion `block(image, y, x, size)`: den
+        quadratischen Block aus `image`, dessen Ecke links oben in Zeile `y`
+        und Spalte `x` liegt, mit `size` Zeilen und `size` Spalten. Danach:
+        Führ `ruby run.rb bricks random` aus und öffne `result.png`.
+      hint: |
+        Die Zeilen von `y` bis `y + size - 1`, und aus jeder davon die Farben
+        von `x` bis `x + size - 1`.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; block(s, 2, 3, 2)'
+            expect: '[[[133, 42, 81], [170, 56, 90]], [[144, 63, 108], [181, 84, 117]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; block(s, 0, 9, 3)'
+            expect: '[[[77, 0, 81], [114, 0, 90], [151, 0, 99]], [[88, 63, 108], [125, 70, 117], [162, 77, 126]], [[99, 126, 135], [136, 140, 144], [173, 154, 153]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; block(s, 4, 0, 5).size'
+            expect: '5'
+            say: 'Ein Block mit der Größe 5 hat 5 Zeilen.'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib in `quilt/quilting.py` die Funktion `block(image, y, x, size)`: den
+        quadratischen Block aus `image`, dessen Ecke links oben in Zeile `y`
+        und Spalte `x` liegt, mit `size` Zeilen und `size` Spalten. Danach:
+        Führ `python3 run.py bricks random` aus und öffne `result.png`.
+      hint: |
+        Die Zeilen von `y` bis `y + size - 1`, und aus jeder davon die Farben
+        von `x` bis `x + size - 1`.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; block(s, 2, 3, 2)'
+            expect: '[[[133, 42, 81], [170, 56, 90]], [[144, 63, 108], [181, 84, 117]]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; block(s, 0, 9, 3)'
+            expect: '[[[77, 0, 81], [114, 0, 90], [151, 0, 99]], [[88, 63, 108], [125, 70, 117], [162, 77, 126]], [[99, 126, 135], [136, 140, 144], [173, 154, 153]]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; len(block(s, 4, 0, 5))'
+            expect: '5'
+            say: 'Ein Block mit der Größe 5 hat 5 Zeilen.'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib in `quilt/quilting.dart` die Funktion `block(image, y, x, size)`: den
+        quadratischen Block aus `image`, dessen Ecke links oben in Zeile `y`
+        und Spalte `x` liegt, mit `size` Zeilen und `size` Spalten. Danach:
+        Führ `dart run run.dart bricks random` aus und öffne `result.png`.
+      hint: |
+        Die Zeilen von `y` bis `y + size - 1`, und aus jeder davon die Farben
+        von `x` bis `x + size - 1`.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); block(s, 2, 3, 2)'
+            expect: '[[[133, 42, 81], [170, 56, 90]], [[144, 63, 108], [181, 84, 117]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); block(s, 0, 9, 3)'
+            expect: '[[[77, 0, 81], [114, 0, 90], [151, 0, 99]], [[88, 63, 108], [125, 70, 117], [162, 77, 126]], [[99, 126, 135], [136, 140, 144], [173, 154, 153]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); block(s, 4, 0, 5).length'
+            expect: '5'
+            say: 'Ein Block mit der Größe 5 hat 5 Zeilen.'
+
+  - id: abstand
+    title: Wie verschieden?
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `difference(a, b)`: wie verschieden zwei Farben sind, die
+      Summe der Quadrate der Unterschiede in Rot, Grün und Blau. Das ist
+      der Fehler eines Pixels, wie im Paper mit der L2-Norm.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'difference([10, 20, 30], [13, 16, 30])'
+          expect: '25'
+        - call: 'difference([0, 0, 0], [255, 255, 255])'
+          expect: '195075'
+        - call: 'difference([200, 100, 50], [200, 100, 50])'
+          expect: '0'
+        - call: 'difference([5, 90, 7], [9, 80, 3])'
+          expect: '132'
+          say: 'Ein Unterschied kann negativ sein; erst das Quadrat macht ihn positiv.'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `difference(a, b)`: wie verschieden zwei Farben sind, die
+        Summe der Quadrate der Unterschiede in Rot, Grün und Blau. Das ist
+        der Fehler eines Pixels, wie im Paper mit der L2-Norm.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 'difference([10, 20, 30], [13, 16, 30])'
+            expect: '25'
+          - call: 'difference([0, 0, 0], [255, 255, 255])'
+            expect: '195075'
+          - call: 'difference([200, 100, 50], [200, 100, 50])'
+            expect: '0'
+          - call: 'difference([5, 90, 7], [9, 80, 3])'
+            expect: '132'
+            say: 'Ein Unterschied kann negativ sein; erst das Quadrat macht ihn positiv.'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `difference(a, b)`: wie verschieden zwei Farben sind, die
+        Summe der Quadrate der Unterschiede in Rot, Grün und Blau. Das ist
+        der Fehler eines Pixels, wie im Paper mit der L2-Norm.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 'difference([10, 20, 30], [13, 16, 30])'
+            expect: '25'
+          - call: 'difference([0, 0, 0], [255, 255, 255])'
+            expect: '195075'
+          - call: 'difference([200, 100, 50], [200, 100, 50])'
+            expect: '0'
+          - call: 'difference([5, 90, 7], [9, 80, 3])'
+            expect: '132'
+            say: 'Ein Unterschied kann negativ sein; erst das Quadrat macht ihn positiv.'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `difference(a, b)`: wie verschieden zwei Farben sind, die
+        Summe der Quadrate der Unterschiede in Rot, Grün und Blau. Das ist
+        der Fehler eines Pixels, wie im Paper mit der L2-Norm.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'difference([10, 20, 30], [13, 16, 30])'
+            expect: '25'
+          - call: 'difference([0, 0, 0], [255, 255, 255])'
+            expect: '195075'
+          - call: 'difference([200, 100, 50], [200, 100, 50])'
+            expect: '0'
+          - call: 'difference([5, 90, 7], [9, 80, 3])'
+            expect: '132'
+            say: 'Ein Unterschied kann negativ sein; erst das Quadrat macht ihn positiv.'
+
+  - id: links
+    title: Der Streifen links
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `overlapError(out, y, x, candidate, overlap)`: Der Block
+      `candidate` soll mit seiner Ecke links oben an Zeile `y` und Spalte `x`
+      in `out` liegen. Ist `x` größer als 0, liegen seine linken `overlap`
+      Spalten über dem Block links daneben: Gib die Summe von `difference`
+      über diese Pixel zurück, jedes Pixel des Blocks mit dem Pixel von
+      `out`, über dem es liegt. Ist `x` 0, gib 0 zurück.
+    hint: |
+      Zwei Schleifen: `i` über alle Zeilen des Blocks, `j` über die ersten
+      `overlap` Spalten. Das Pixel `candidate[i][j]` liegt über `out[y + i][x + j]`.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 0, 0, block(s, 3, 3, 4), 2)'
+          expect: '0'
+          say: 'Ganz links oben gibt es noch keinen Nachbarn: Der Fehler ist 0.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 0, 4, block(s, 3, 3, 4), 2)'
+          expect: '74724'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 0, 6, block(s, 1, 7, 5), 1)'
+          expect: '202175'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `overlap_error(out, y, x, candidate, overlap)`: Der Block
+        `candidate` soll mit seiner Ecke links oben an Zeile `y` und Spalte `x`
+        in `out` liegen. Ist `x` größer als 0, liegen seine linken `overlap`
+        Spalten über dem Block links daneben: Gib die Summe von `difference`
+        über diese Pixel zurück, jedes Pixel des Blocks mit dem Pixel von
+        `out`, über dem es liegt. Ist `x` 0, gib 0 zurück.
+      hint: |
+        Zwei Schleifen: `i` über alle Zeilen des Blocks, `j` über die ersten
+        `overlap` Spalten. Das Pixel `candidate[i][j]` liegt über `out[y + i][x + j]`.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; overlap_error(s, 0, 0, block(s, 3, 3, 4), 2)'
+            expect: '0'
+            say: 'Ganz links oben gibt es noch keinen Nachbarn: Der Fehler ist 0.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; overlap_error(s, 0, 4, block(s, 3, 3, 4), 2)'
+            expect: '74724'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; overlap_error(s, 0, 6, block(s, 1, 7, 5), 1)'
+            expect: '202175'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `overlap_error(out, y, x, candidate, overlap)`: Der Block
+        `candidate` soll mit seiner Ecke links oben an Zeile `y` und Spalte `x`
+        in `out` liegen. Ist `x` größer als 0, liegen seine linken `overlap`
+        Spalten über dem Block links daneben: Gib die Summe von `difference`
+        über diese Pixel zurück, jedes Pixel des Blocks mit dem Pixel von
+        `out`, über dem es liegt. Ist `x` 0, gib 0 zurück.
+      hint: |
+        Zwei Schleifen: `i` über alle Zeilen des Blocks, `j` über die ersten
+        `overlap` Spalten. Das Pixel `candidate[i][j]` liegt über `out[y + i][x + j]`.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; overlap_error(s, 0, 0, block(s, 3, 3, 4), 2)'
+            expect: '0'
+            say: 'Ganz links oben gibt es noch keinen Nachbarn: Der Fehler ist 0.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; overlap_error(s, 0, 4, block(s, 3, 3, 4), 2)'
+            expect: '74724'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; overlap_error(s, 0, 6, block(s, 1, 7, 5), 1)'
+            expect: '202175'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `overlapError(out, y, x, candidate, overlap)`: Der Block
+        `candidate` soll mit seiner Ecke links oben an Zeile `y` und Spalte `x`
+        in `out` liegen. Ist `x` größer als 0, liegen seine linken `overlap`
+        Spalten über dem Block links daneben: Gib die Summe von `difference`
+        über diese Pixel zurück, jedes Pixel des Blocks mit dem Pixel von
+        `out`, über dem es liegt. Ist `x` 0, gib 0 zurück.
+      hint: |
+        Zwei Schleifen: `i` über alle Zeilen des Blocks, `j` über die ersten
+        `overlap` Spalten. Das Pixel `candidate[i][j]` liegt über `out[y + i][x + j]`.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 0, 0, block(s, 3, 3, 4), 2)'
+            expect: '0'
+            say: 'Ganz links oben gibt es noch keinen Nachbarn: Der Fehler ist 0.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 0, 4, block(s, 3, 3, 4), 2)'
+            expect: '74724'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 0, 6, block(s, 1, 7, 5), 1)'
+            expect: '202175'
+
+  - id: oben
+    title: Auch oben
+    file: quilt/quilting.js
+    prompt: |
+      Erweitere `overlapError`: Ist `y` größer als 0, liegen auch die
+      oberen `overlap` Zeilen des Blocks über einem Block, und ihr Fehler
+      kommt dazu. Die Ecke, die zu beiden Streifen gehört, zählt nur einmal.
+    hint: |
+      Geh über alle Pixel des Blocks und frag für jedes, ob es in einem der
+      beiden Streifen liegt: links (`x > 0` und `j < overlap`) oder oben (`y > 0`
+      und `i < overlap`).
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 4, 0, block(s, 3, 3, 4), 2)'
+          expect: '127460'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 4, 4, block(s, 3, 3, 4), 2)'
+          expect: '259078'
+          say: 'Die Ecke links oben liegt in beiden Streifen. Zähl jedes Pixel nur einmal.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 0, 4, block(s, 3, 3, 4), 2)'
+          expect: '74724'
+          say: 'In der obersten Zeile gibt es keinen Streifen oben, nur links.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 2, 5, block(s, 5, 1, 5), 2)'
+          expect: '432101'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Erweitere `overlap_error`: Ist `y` größer als 0, liegen auch die
+        oberen `overlap` Zeilen des Blocks über einem Block, und ihr Fehler
+        kommt dazu. Die Ecke, die zu beiden Streifen gehört, zählt nur einmal.
+      hint: |
+        Geh über alle Pixel des Blocks und frag für jedes, ob es in einem der
+        beiden Streifen liegt: links (`x > 0` und `j < overlap`) oder oben (`y > 0`
+        und `i < overlap`).
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; overlap_error(s, 4, 0, block(s, 3, 3, 4), 2)'
+            expect: '127460'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; overlap_error(s, 4, 4, block(s, 3, 3, 4), 2)'
+            expect: '259078'
+            say: 'Die Ecke links oben liegt in beiden Streifen. Zähl jedes Pixel nur einmal.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; overlap_error(s, 0, 4, block(s, 3, 3, 4), 2)'
+            expect: '74724'
+            say: 'In der obersten Zeile gibt es keinen Streifen oben, nur links.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; overlap_error(s, 2, 5, block(s, 5, 1, 5), 2)'
+            expect: '432101'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Erweitere `overlap_error`: Ist `y` größer als 0, liegen auch die
+        oberen `overlap` Zeilen des Blocks über einem Block, und ihr Fehler
+        kommt dazu. Die Ecke, die zu beiden Streifen gehört, zählt nur einmal.
+      hint: |
+        Geh über alle Pixel des Blocks und frag für jedes, ob es in einem der
+        beiden Streifen liegt: links (`x > 0` und `j < overlap`) oder oben (`y > 0`
+        und `i < overlap`).
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; overlap_error(s, 4, 0, block(s, 3, 3, 4), 2)'
+            expect: '127460'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; overlap_error(s, 4, 4, block(s, 3, 3, 4), 2)'
+            expect: '259078'
+            say: 'Die Ecke links oben liegt in beiden Streifen. Zähl jedes Pixel nur einmal.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; overlap_error(s, 0, 4, block(s, 3, 3, 4), 2)'
+            expect: '74724'
+            say: 'In der obersten Zeile gibt es keinen Streifen oben, nur links.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; overlap_error(s, 2, 5, block(s, 5, 1, 5), 2)'
+            expect: '432101'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Erweitere `overlapError`: Ist `y` größer als 0, liegen auch die
+        oberen `overlap` Zeilen des Blocks über einem Block, und ihr Fehler
+        kommt dazu. Die Ecke, die zu beiden Streifen gehört, zählt nur einmal.
+      hint: |
+        Geh über alle Pixel des Blocks und frag für jedes, ob es in einem der
+        beiden Streifen liegt: links (`x > 0` und `j < overlap`) oder oben (`y > 0`
+        und `i < overlap`).
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 4, 0, block(s, 3, 3, 4), 2)'
+            expect: '127460'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 4, 4, block(s, 3, 3, 4), 2)'
+            expect: '259078'
+            say: 'Die Ecke links oben liegt in beiden Streifen. Zähl jedes Pixel nur einmal.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 0, 4, block(s, 3, 3, 4), 2)'
+            expect: '74724'
+            say: 'In der obersten Zeile gibt es keinen Streifen oben, nur links.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); overlapError(s, 2, 5, block(s, 5, 1, 5), 2)'
+            expect: '432101'
+
+  - id: auswahl
+    title: Fast die besten
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `choose(errors, tolerance)`: die Indizes aller Fehler, die
+      höchstens um den Anteil `tolerance` größer sind als der kleinste, in
+      aufsteigender Reihenfolge. Mit `tolerance` 0.1 ist das jeder Fehler
+      bis zum 1,1-Fachen des kleinsten, wie in Abschnitt 2.2.
+    hint: |
+      Erst der kleinste Fehler `best`, dann jeder Index `i` mit
+      `errors[i] <= best * (1 + tolerance)`.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'choose([10, 12, 11, 30], 0.1)'
+          expect: '[0, 2]'
+        - call: 'choose([20, 100, 21, 22, 23], 0.1)'
+          expect: '[0, 2, 3]'
+        - call: 'choose([0, 0, 4], 0.1)'
+          expect: '[0, 1]'
+          say: 'Ist der beste Fehler 0, passen nur Blöcke, deren Fehler auch 0 ist.'
+        - call: 'choose([7, 5, 5, 9], 0.0)'
+          expect: '[1, 2]'
+          say: 'Mit der Toleranz 0 kommen nur die Blöcke mit dem kleinsten Fehler infrage.'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `choose(errors, tolerance)`: die Indizes aller Fehler, die
+        höchstens um den Anteil `tolerance` größer sind als der kleinste, in
+        aufsteigender Reihenfolge. Mit `tolerance` 0.1 ist das jeder Fehler
+        bis zum 1,1-Fachen des kleinsten, wie in Abschnitt 2.2.
+      hint: |
+        Erst der kleinste Fehler `best`, dann jeder Index `i` mit
+        `errors[i] <= best * (1 + tolerance)`.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 'choose([10, 12, 11, 30], 0.1)'
+            expect: '[0, 2]'
+          - call: 'choose([20, 100, 21, 22, 23], 0.1)'
+            expect: '[0, 2, 3]'
+          - call: 'choose([0, 0, 4], 0.1)'
+            expect: '[0, 1]'
+            say: 'Ist der beste Fehler 0, passen nur Blöcke, deren Fehler auch 0 ist.'
+          - call: 'choose([7, 5, 5, 9], 0.0)'
+            expect: '[1, 2]'
+            say: 'Mit der Toleranz 0 kommen nur die Blöcke mit dem kleinsten Fehler infrage.'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `choose(errors, tolerance)`: die Indizes aller Fehler, die
+        höchstens um den Anteil `tolerance` größer sind als der kleinste, in
+        aufsteigender Reihenfolge. Mit `tolerance` 0.1 ist das jeder Fehler
+        bis zum 1,1-Fachen des kleinsten, wie in Abschnitt 2.2.
+      hint: |
+        Erst der kleinste Fehler `best`, dann jeder Index `i` mit
+        `errors[i] <= best * (1 + tolerance)`.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 'choose([10, 12, 11, 30], 0.1)'
+            expect: '[0, 2]'
+          - call: 'choose([20, 100, 21, 22, 23], 0.1)'
+            expect: '[0, 2, 3]'
+          - call: 'choose([0, 0, 4], 0.1)'
+            expect: '[0, 1]'
+            say: 'Ist der beste Fehler 0, passen nur Blöcke, deren Fehler auch 0 ist.'
+          - call: 'choose([7, 5, 5, 9], 0.0)'
+            expect: '[1, 2]'
+            say: 'Mit der Toleranz 0 kommen nur die Blöcke mit dem kleinsten Fehler infrage.'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `choose(errors, tolerance)`: die Indizes aller Fehler, die
+        höchstens um den Anteil `tolerance` größer sind als der kleinste, in
+        aufsteigender Reihenfolge. Mit `tolerance` 0.1 ist das jeder Fehler
+        bis zum 1,1-Fachen des kleinsten, wie in Abschnitt 2.2.
+      hint: |
+        Erst der kleinste Fehler `best`, dann jeder Index `i` mit
+        `errors[i] <= best * (1 + tolerance)`.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'choose([10, 12, 11, 30], 0.1)'
+            expect: '[0, 2]'
+          - call: 'choose([20, 100, 21, 22, 23], 0.1)'
+            expect: '[0, 2, 3]'
+          - call: 'choose([0, 0, 4], 0.1)'
+            expect: '[0, 1]'
+            say: 'Ist der beste Fehler 0, passen nur Blöcke, deren Fehler auch 0 ist.'
+          - call: 'choose([7, 5, 5, 9], 0.0)'
+            expect: '[1, 2]'
+            say: 'Mit der Toleranz 0 kommen nur die Blöcke mit dem kleinsten Fehler infrage.'
+
+  - id: quilt
+    title: Der Quilt
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `quilt(sample, size, overlap, columns, rows)` nach Abschnitt
+      2.2: ein Bild aus `rows` Zeilen und `columns` Spalten von Blöcken, die
+      sich um `overlap` Pixel überlappen. Die Kandidaten sind die Blöcke an
+      den Ecken `positions(sample, size, STRIDE)`, in dieser Reihenfolge. Geh
+      die Blöcke Zeile für Zeile durch, jede von links nach rechts; für jeden
+      nimm `pick(choose(errors, TOLERANCE))` als Index des Kandidaten und setz
+      ihn mit `paste` ins Bild. Danach: Wähl in `index.html` »Kiesel« und »quilt«.
+    hint:
+      - |
+        Zwei Blöcke nebeneinander liegen `size - overlap` Pixel auseinander. Das
+        Bild ist `rows · (size - overlap) + overlap` Pixel hoch und
+        `columns · (size - overlap) + overlap` breit; `blank` legt es an.
+      - |
+        Mach aus jeder Ecke von `positions` einmal vorher einen Block mit `block`.
+        Für jede Stelle im Bild: der Fehler jedes Blocks mit `overlapError`, dann
+        `pick(choose(...))` als Index in diese Liste.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quilt(s, 6, 2, 3, 2); [r.length, r[0].length]'
+          expect: '[10, 14]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quilt(s, 6, 2, 3, 2); block(r, 0, 0, 4)'
+          expect: '[[[118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153]], [[129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180]], [[140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207]], [[151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quilt(s, 6, 2, 3, 2); block(r, 0, 6, 2)'
+          expect: '[[[84, 224, 180], [121, 252, 189]], [[95, 24, 207], [132, 59, 216]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quilt(s, 6, 2, 3, 2); block(r, 0, 10, 4)'
+          expect: '[[[192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]]'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `quilt(sample, size, overlap, columns, rows)` nach Abschnitt
+        2.2: ein Bild aus `rows` Zeilen und `columns` Spalten von Blöcken, die
+        sich um `overlap` Pixel überlappen. Die Kandidaten sind die Blöcke an
+        den Ecken `positions(sample, size, STRIDE)`, in dieser Reihenfolge. Geh
+        die Blöcke Zeile für Zeile durch, jede von links nach rechts; für jeden
+        nimm `pick(choose(errors, TOLERANCE))` als Index des Kandidaten und setz
+        ihn mit `paste` ins Bild. Danach: Führ `ruby run.rb pebbles quilt` aus und öffne `result.png`.
+      hint:
+        - |
+          Zwei Blöcke nebeneinander liegen `size - overlap` Pixel auseinander. Das
+          Bild ist `rows · (size - overlap) + overlap` Pixel hoch und
+          `columns · (size - overlap) + overlap` breit; `blank` legt es an.
+        - |
+          Mach aus jeder Ecke von `positions` einmal vorher einen Block mit `block`.
+          Für jede Stelle im Bild: der Fehler jedes Blocks mit `overlap_error`, dann
+          `pick(choose(...))` als Index in diese Liste.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt(s, 6, 2, 3, 2); [r.size, r[0].size]'
+            expect: '[10, 14]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt(s, 6, 2, 3, 2); block(r, 0, 0, 4)'
+            expect: '[[[118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153]], [[129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180]], [[140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207]], [[151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt(s, 6, 2, 3, 2); block(r, 0, 6, 2)'
+            expect: '[[[84, 224, 180], [121, 252, 189]], [[95, 24, 207], [132, 59, 216]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt(s, 6, 2, 3, 2); block(r, 0, 10, 4)'
+            expect: '[[[192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]]'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `quilt(sample, size, overlap, columns, rows)` nach Abschnitt
+        2.2: ein Bild aus `rows` Zeilen und `columns` Spalten von Blöcken, die
+        sich um `overlap` Pixel überlappen. Die Kandidaten sind die Blöcke an
+        den Ecken `positions(sample, size, STRIDE)`, in dieser Reihenfolge. Geh
+        die Blöcke Zeile für Zeile durch, jede von links nach rechts; für jeden
+        nimm `pick(choose(errors, TOLERANCE))` als Index des Kandidaten und setz
+        ihn mit `paste` ins Bild. Danach: Führ `python3 run.py pebbles quilt` aus und öffne `result.png`.
+      hint:
+        - |
+          Zwei Blöcke nebeneinander liegen `size - overlap` Pixel auseinander. Das
+          Bild ist `rows · (size - overlap) + overlap` Pixel hoch und
+          `columns · (size - overlap) + overlap` breit; `blank` legt es an.
+        - |
+          Mach aus jeder Ecke von `positions` einmal vorher einen Block mit `block`.
+          Für jede Stelle im Bild: der Fehler jedes Blocks mit `overlap_error`, dann
+          `pick(choose(...))` als Index in diese Liste.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt(s, 6, 2, 3, 2); [len(r), len(r[0])]'
+            expect: '[10, 14]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt(s, 6, 2, 3, 2); block(r, 0, 0, 4)'
+            expect: '[[[118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153]], [[129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180]], [[140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207]], [[151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234]]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt(s, 6, 2, 3, 2); block(r, 0, 6, 2)'
+            expect: '[[[84, 224, 180], [121, 252, 189]], [[95, 24, 207], [132, 59, 216]]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt(s, 6, 2, 3, 2); block(r, 0, 10, 4)'
+            expect: '[[[192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]]'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `quilt(sample, size, overlap, columns, rows)` nach Abschnitt
+        2.2: ein Bild aus `rows` Zeilen und `columns` Spalten von Blöcken, die
+        sich um `overlap` Pixel überlappen. Die Kandidaten sind die Blöcke an
+        den Ecken `positions(sample, size, stride)`, in dieser Reihenfolge. Geh
+        die Blöcke Zeile für Zeile durch, jede von links nach rechts; für jeden
+        nimm `pick(choose(errors, tolerance))` als Index des Kandidaten und setz
+        ihn mit `paste` ins Bild. Danach: Führ `dart run run.dart pebbles quilt` aus und öffne `result.png`.
+      hint:
+        - |
+          Zwei Blöcke nebeneinander liegen `size - overlap` Pixel auseinander. Das
+          Bild ist `rows · (size - overlap) + overlap` Pixel hoch und
+          `columns · (size - overlap) + overlap` breit; `blank` legt es an.
+        - |
+          Mach aus jeder Ecke von `positions` einmal vorher einen Block mit `block`.
+          Für jede Stelle im Bild: der Fehler jedes Blocks mit `overlapError`, dann
+          `pick(choose(...))` als Index in diese Liste.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quilt(s, 6, 2, 3, 2); [r.length, r[0].length]'
+            expect: '[10, 14]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quilt(s, 6, 2, 3, 2); block(r, 0, 0, 4)'
+            expect: '[[[118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153]], [[129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180]], [[140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207]], [[151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quilt(s, 6, 2, 3, 2); block(r, 0, 6, 2)'
+            expect: '[[[84, 224, 180], [121, 252, 189]], [[95, 24, 207], [132, 59, 216]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quilt(s, 6, 2, 3, 2); block(r, 0, 10, 4)'
+            expect: '[[[192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]]'
+
+  - id: wo-schneiden
+    title: Wo schneiden?
+    prediction: true
+    prompt: |
+      Zwei Blöcke überlappen sich, und einer muss im Streifen aufhören, wo der
+      andere beginnt. Wo sollte die Grenze verlaufen, damit man sie am
+      wenigsten sieht?
+    check:
+      type: choice
+      options:
+        - Wo sich die beiden Blöcke am wenigsten unterscheiden, auch wenn die Grenze dabei krumm wird
+        - Gerade in der Mitte des Streifens
+        - Am Rand des neuen Blocks, so dass er ganz bleibt
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Eine gerade Grenze schneidet mitten durch Steine und Ziegel, wo die Blöcke gerade nicht zueinander passen.
+      - when: { picked: 2 }
+        say: So entsteht dein Bild bisher, mit den geraden Kanten, die du siehst.
+
+  - id: kumuliert
+    title: Gleichung (1)
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `cumulative(e)` nach Gleichung (1): `e` ist eine Liste von
+      Zeilen mit Fehlern. Gib `E` zurück: Die erste Zeile ist die von `e`,
+      in jeder weiteren kommt zu `e[i][j]` das kleinste der höchstens drei
+      Felder darüber, `E[i - 1][j - 1]`, `E[i - 1][j]` und `E[i - 1][j + 1]`,
+      soweit es sie gibt.
+    hint: |
+      Am Rand gibt es nur zwei Felder darüber: In Spalte 0 fehlt das linke, in
+      der letzten Spalte das rechte.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'cumulative([[4, 1, 5], [2, 6, 3], [7, 2, 8]])'
+          expect: '[[4, 1, 5], [3, 7, 4], [10, 5, 12]]'
+        - call: 'cumulative([[3, 8], [1, 1], [9, 2], [4, 6]])'
+          expect: '[[3, 8], [4, 4], [13, 6], [10, 12]]'
+        - call: 'cumulative([[5, 2, 7, 1], [3, 3, 9, 4]])'
+          expect: '[[5, 2, 7, 1], [5, 5, 10, 5]]'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `cumulative(e)` nach Gleichung (1): `e` ist eine Liste von
+        Zeilen mit Fehlern. Gib `E` zurück: Die erste Zeile ist die von `e`,
+        in jeder weiteren kommt zu `e[i][j]` das kleinste der höchstens drei
+        Felder darüber, `E[i - 1][j - 1]`, `E[i - 1][j]` und `E[i - 1][j + 1]`,
+        soweit es sie gibt.
+      hint: |
+        Am Rand gibt es nur zwei Felder darüber: In Spalte 0 fehlt das linke, in
+        der letzten Spalte das rechte.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 'cumulative([[4, 1, 5], [2, 6, 3], [7, 2, 8]])'
+            expect: '[[4, 1, 5], [3, 7, 4], [10, 5, 12]]'
+          - call: 'cumulative([[3, 8], [1, 1], [9, 2], [4, 6]])'
+            expect: '[[3, 8], [4, 4], [13, 6], [10, 12]]'
+          - call: 'cumulative([[5, 2, 7, 1], [3, 3, 9, 4]])'
+            expect: '[[5, 2, 7, 1], [5, 5, 10, 5]]'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `cumulative(e)` nach Gleichung (1): `e` ist eine Liste von
+        Zeilen mit Fehlern. Gib `E` zurück: Die erste Zeile ist die von `e`,
+        in jeder weiteren kommt zu `e[i][j]` das kleinste der höchstens drei
+        Felder darüber, `E[i - 1][j - 1]`, `E[i - 1][j]` und `E[i - 1][j + 1]`,
+        soweit es sie gibt.
+      hint: |
+        Am Rand gibt es nur zwei Felder darüber: In Spalte 0 fehlt das linke, in
+        der letzten Spalte das rechte.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 'cumulative([[4, 1, 5], [2, 6, 3], [7, 2, 8]])'
+            expect: '[[4, 1, 5], [3, 7, 4], [10, 5, 12]]'
+          - call: 'cumulative([[3, 8], [1, 1], [9, 2], [4, 6]])'
+            expect: '[[3, 8], [4, 4], [13, 6], [10, 12]]'
+          - call: 'cumulative([[5, 2, 7, 1], [3, 3, 9, 4]])'
+            expect: '[[5, 2, 7, 1], [5, 5, 10, 5]]'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `cumulative(e)` nach Gleichung (1): `e` ist eine Liste von
+        Zeilen mit Fehlern. Gib `E` zurück: Die erste Zeile ist die von `e`,
+        in jeder weiteren kommt zu `e[i][j]` das kleinste der höchstens drei
+        Felder darüber, `E[i - 1][j - 1]`, `E[i - 1][j]` und `E[i - 1][j + 1]`,
+        soweit es sie gibt.
+      hint: |
+        Am Rand gibt es nur zwei Felder darüber: In Spalte 0 fehlt das linke, in
+        der letzten Spalte das rechte.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'cumulative([[4, 1, 5], [2, 6, 3], [7, 2, 8]])'
+            expect: '[[4, 1, 5], [3, 7, 4], [10, 5, 12]]'
+          - call: 'cumulative([[3, 8], [1, 1], [9, 2], [4, 6]])'
+            expect: '[[3, 8], [4, 4], [13, 6], [10, 12]]'
+          - call: 'cumulative([[5, 2, 7, 1], [3, 3, 9, 4]])'
+            expect: '[[5, 2, 7, 1], [5, 5, 10, 5]]'
+
+  - id: rueckweg
+    title: Der Weg zurück
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `cut(E)`: den billigsten Weg durch `E` als Liste mit einer
+      Spalte für jede Zeile, von oben nach unten. Er endet in der letzten
+      Zeile beim kleinsten Wert; von dort geht es Zeile für Zeile nach oben,
+      immer zum kleinsten der höchstens drei Felder darüber. Bei Gleichstand
+      nimm den kleineren Index.
+    hint: |
+      Merk dir die Spalte `j` der Zeile darunter. Darüber kommen nur `j - 1`,
+      `j` und `j + 1` infrage, soweit es sie gibt. Am Ende dreh die Liste um, so
+      dass sie oben beginnt.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'cut([[4, 1, 5], [3, 7, 4], [10, 5, 12]])'
+          expect: '[1, 0, 1]'
+        - call: 'cut([[3, 8], [4, 4], [13, 6], [10, 12]])'
+          expect: '[0, 0, 1, 0]'
+        - call: 'cut([[2, 2, 2], [5, 4, 4], [9, 8, 8]])'
+          expect: '[0, 1, 1]'
+          say: 'Bei Gleichstand nimm das linke Feld, den kleineren Index.'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `cut(E)`: den billigsten Weg durch `E` als Liste mit einer
+        Spalte für jede Zeile, von oben nach unten. Er endet in der letzten
+        Zeile beim kleinsten Wert; von dort geht es Zeile für Zeile nach oben,
+        immer zum kleinsten der höchstens drei Felder darüber. Bei Gleichstand
+        nimm den kleineren Index.
+      hint: |
+        Merk dir die Spalte `j` der Zeile darunter. Darüber kommen nur `j - 1`,
+        `j` und `j + 1` infrage, soweit es sie gibt. Am Ende dreh die Liste um, so
+        dass sie oben beginnt.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 'cut([[4, 1, 5], [3, 7, 4], [10, 5, 12]])'
+            expect: '[1, 0, 1]'
+          - call: 'cut([[3, 8], [4, 4], [13, 6], [10, 12]])'
+            expect: '[0, 0, 1, 0]'
+          - call: 'cut([[2, 2, 2], [5, 4, 4], [9, 8, 8]])'
+            expect: '[0, 1, 1]'
+            say: 'Bei Gleichstand nimm das linke Feld, den kleineren Index.'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `cut(E)`: den billigsten Weg durch `E` als Liste mit einer
+        Spalte für jede Zeile, von oben nach unten. Er endet in der letzten
+        Zeile beim kleinsten Wert; von dort geht es Zeile für Zeile nach oben,
+        immer zum kleinsten der höchstens drei Felder darüber. Bei Gleichstand
+        nimm den kleineren Index.
+      hint: |
+        Merk dir die Spalte `j` der Zeile darunter. Darüber kommen nur `j - 1`,
+        `j` und `j + 1` infrage, soweit es sie gibt. Am Ende dreh die Liste um, so
+        dass sie oben beginnt.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 'cut([[4, 1, 5], [3, 7, 4], [10, 5, 12]])'
+            expect: '[1, 0, 1]'
+          - call: 'cut([[3, 8], [4, 4], [13, 6], [10, 12]])'
+            expect: '[0, 0, 1, 0]'
+          - call: 'cut([[2, 2, 2], [5, 4, 4], [9, 8, 8]])'
+            expect: '[0, 1, 1]'
+            say: 'Bei Gleichstand nimm das linke Feld, den kleineren Index.'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `cut(E)`: den billigsten Weg durch `E` als Liste mit einer
+        Spalte für jede Zeile, von oben nach unten. Er endet in der letzten
+        Zeile beim kleinsten Wert; von dort geht es Zeile für Zeile nach oben,
+        immer zum kleinsten der höchstens drei Felder darüber. Bei Gleichstand
+        nimm den kleineren Index.
+      hint: |
+        Merk dir die Spalte `j` der Zeile darunter. Darüber kommen nur `j - 1`,
+        `j` und `j + 1` infrage, soweit es sie gibt. Am Ende dreh die Liste um, so
+        dass sie oben beginnt.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'cut([[4, 1, 5], [3, 7, 4], [10, 5, 12]])'
+            expect: '[1, 0, 1]'
+          - call: 'cut([[3, 8], [4, 4], [13, 6], [10, 12]])'
+            expect: '[0, 0, 1, 0]'
+          - call: 'cut([[2, 2, 2], [5, 4, 4], [9, 8, 8]])'
+            expect: '[0, 1, 1]'
+            say: 'Bei Gleichstand nimm das linke Feld, den kleineren Index.'
+
+  - id: naht
+    title: Entlang des Schnitts
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `pasteCut(out, y, x, candidate, overlap)`: Setz den Block
+      entlang des billigsten Schnitts ins Bild. Ist `x` größer als 0, ist die
+      Fehlerfläche des linken Streifens `e[i][j] = difference(candidate[i][j],
+      out[y + i][x + j])` für `j` unter `overlap`; links vom Schnitt in Zeile `i`
+      bleibt `out`, wie es ist. Ist `y` größer als 0, dasselbe oben, mit einer
+      Zeile von `e` für jede Spalte des Blocks; über dem Schnitt bleibt `out`.
+      Alle anderen Pixel kommen aus dem Block. Dann nimm in `quilt`
+      `pasteCut` statt `paste`. Danach: Wähl in `index.html` »Kiesel« und »quilt«.
+    hint:
+      - |
+        Merk dir in einer Tabelle `keep` mit `size` mal `size` Wahrheitswerten,
+        welche Pixel aus dem Block kommen. Am Anfang ist alles `true`.
+      - |
+        Links: `path = cut(cumulative(e))`, dann ist in Zeile `i` jedes Pixel mit
+        `j < path[i]` `false`. Oben ist `e[j][i]` der Fehler in Spalte `j`, Zeile `i`,
+        und in Spalte `j` ist jedes Pixel mit `i < path[j]` `false`.
+      - |
+        Zum Schluss: Jedes Pixel mit `keep[i][j]` kommt nach `out[y + i][x + j]`.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); pasteCut(o, 0, 4, block(s, 1, 3, 4), 2); block(o, 0, 4, 4)'
+          expect: '[[[122, 21, 54], [159, 28, 63], [196, 35, 72], [233, 42, 81]], [[133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108]], [[144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135]], [[155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162]]]'
+          say: 'Nur ein Streifen links: Links vom Schnitt bleibt, was schon da war.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); pasteCut(o, 4, 0, block(s, 2, 6, 4), 2); block(o, 4, 0, 4)'
+          expect: '[[[244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135]], [[255, 126, 135], [36, 147, 144], [73, 168, 153], [110, 189, 162]], [[10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189]], [[21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216]]]'
+          say: 'Nur ein Streifen oben: Über dem Schnitt bleibt, was schon da war.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); pasteCut(o, 2, 2, block(s, 4, 5, 6), 2); block(o, 2, 2, 6)'
+          expect: '[[[229, 140, 153], [10, 168, 162], [47, 196, 171], [207, 70, 99], [244, 84, 108], [25, 98, 117]], [[240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225]], [[251, 210, 207], [32, 252, 216], [69, 38, 225], [106, 80, 234], [143, 122, 243], [180, 164, 252]], [[129, 70, 153], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23]], [[140, 84, 180], [54, 80, 14], [91, 136, 23], [128, 192, 32], [165, 248, 41], [202, 48, 50]], [[151, 98, 207], [65, 122, 41], [102, 185, 50], [139, 248, 59], [176, 55, 68], [213, 118, 77]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quilt(s, 6, 2, 3, 2); r[5]'
+          expect: '[[181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144], [73, 168, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225], [206, 129, 234]]'
+          say: '`quilt` setzt die Blöcke jetzt mit `pasteCut` statt mit `paste`.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quilt(s, 6, 2, 3, 2); r[9]'
+          expect: '[[225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [210, 189, 14], [247, 252, 23], [28, 59, 32], [65, 122, 41], [102, 185, 50], [139, 248, 59], [176, 55, 68], [213, 118, 77], [250, 181, 86]]'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `paste_cut(out, y, x, candidate, overlap)`: Setz den Block
+        entlang des billigsten Schnitts ins Bild. Ist `x` größer als 0, ist die
+        Fehlerfläche des linken Streifens `e[i][j] = difference(candidate[i][j],
+        out[y + i][x + j])` für `j` unter `overlap`; links vom Schnitt in Zeile `i`
+        bleibt `out`, wie es ist. Ist `y` größer als 0, dasselbe oben, mit einer
+        Zeile von `e` für jede Spalte des Blocks; über dem Schnitt bleibt `out`.
+        Alle anderen Pixel kommen aus dem Block. Dann nimm in `quilt`
+        `paste_cut` statt `paste`. Danach: Führ `ruby run.rb pebbles quilt` aus und öffne `result.png`.
+      hint:
+        - |
+          Merk dir in einer Tabelle `keep` mit `size` mal `size` Wahrheitswerten,
+          welche Pixel aus dem Block kommen. Am Anfang ist alles `true`.
+        - |
+          Links: `path = cut(cumulative(e))`, dann ist in Zeile `i` jedes Pixel mit
+          `j < path[i]` `false`. Oben ist `e[j][i]` der Fehler in Spalte `j`, Zeile `i`,
+          und in Spalte `j` ist jedes Pixel mit `i < path[j]` `false`.
+        - |
+          Zum Schluss: Jedes Pixel mit `keep[i][j]` kommt nach `out[y + i][x + j]`.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); paste_cut(o, 0, 4, block(s, 1, 3, 4), 2); block(o, 0, 4, 4)'
+            expect: '[[[122, 21, 54], [159, 28, 63], [196, 35, 72], [233, 42, 81]], [[133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108]], [[144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135]], [[155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162]]]'
+            say: 'Nur ein Streifen links: Links vom Schnitt bleibt, was schon da war.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); paste_cut(o, 4, 0, block(s, 2, 6, 4), 2); block(o, 4, 0, 4)'
+            expect: '[[[244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135]], [[255, 126, 135], [36, 147, 144], [73, 168, 153], [110, 189, 162]], [[10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189]], [[21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216]]]'
+            say: 'Nur ein Streifen oben: Über dem Schnitt bleibt, was schon da war.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); paste_cut(o, 2, 2, block(s, 4, 5, 6), 2); block(o, 2, 2, 6)'
+            expect: '[[[229, 140, 153], [10, 168, 162], [47, 196, 171], [207, 70, 99], [244, 84, 108], [25, 98, 117]], [[240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225]], [[251, 210, 207], [32, 252, 216], [69, 38, 225], [106, 80, 234], [143, 122, 243], [180, 164, 252]], [[129, 70, 153], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23]], [[140, 84, 180], [54, 80, 14], [91, 136, 23], [128, 192, 32], [165, 248, 41], [202, 48, 50]], [[151, 98, 207], [65, 122, 41], [102, 185, 50], [139, 248, 59], [176, 55, 68], [213, 118, 77]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt(s, 6, 2, 3, 2); r[5]'
+            expect: '[[181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144], [73, 168, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225], [206, 129, 234]]'
+            say: '`quilt` setzt die Blöcke jetzt mit `paste_cut` statt mit `paste`.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt(s, 6, 2, 3, 2); r[9]'
+            expect: '[[225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [210, 189, 14], [247, 252, 23], [28, 59, 32], [65, 122, 41], [102, 185, 50], [139, 248, 59], [176, 55, 68], [213, 118, 77], [250, 181, 86]]'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `paste_cut(out, y, x, candidate, overlap)`: Setz den Block
+        entlang des billigsten Schnitts ins Bild. Ist `x` größer als 0, ist die
+        Fehlerfläche des linken Streifens `e[i][j] = difference(candidate[i][j],
+        out[y + i][x + j])` für `j` unter `overlap`; links vom Schnitt in Zeile `i`
+        bleibt `out`, wie es ist. Ist `y` größer als 0, dasselbe oben, mit einer
+        Zeile von `e` für jede Spalte des Blocks; über dem Schnitt bleibt `out`.
+        Alle anderen Pixel kommen aus dem Block. Dann nimm in `quilt`
+        `paste_cut` statt `paste`. Danach: Führ `python3 run.py pebbles quilt` aus und öffne `result.png`.
+      hint:
+        - |
+          Merk dir in einer Tabelle `keep` mit `size` mal `size` Wahrheitswerten,
+          welche Pixel aus dem Block kommen. Am Anfang ist alles `True`.
+        - |
+          Links: `path = cut(cumulative(e))`, dann ist in Zeile `i` jedes Pixel mit
+          `j < path[i]` `False`. Oben ist `e[j][i]` der Fehler in Spalte `j`, Zeile `i`,
+          und in Spalte `j` ist jedes Pixel mit `i < path[j]` `False`.
+        - |
+          Zum Schluss: Jedes Pixel mit `keep[i][j]` kommt nach `out[y + i][x + j]`.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); paste_cut(o, 0, 4, block(s, 1, 3, 4), 2); block(o, 0, 4, 4)'
+            expect: '[[[122, 21, 54], [159, 28, 63], [196, 35, 72], [233, 42, 81]], [[133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108]], [[144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135]], [[155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162]]]'
+            say: 'Nur ein Streifen links: Links vom Schnitt bleibt, was schon da war.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); paste_cut(o, 4, 0, block(s, 2, 6, 4), 2); block(o, 4, 0, 4)'
+            expect: '[[[244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135]], [[255, 126, 135], [36, 147, 144], [73, 168, 153], [110, 189, 162]], [[10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189]], [[21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216]]]'
+            say: 'Nur ein Streifen oben: Über dem Schnitt bleibt, was schon da war.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); paste_cut(o, 2, 2, block(s, 4, 5, 6), 2); block(o, 2, 2, 6)'
+            expect: '[[[229, 140, 153], [10, 168, 162], [47, 196, 171], [207, 70, 99], [244, 84, 108], [25, 98, 117]], [[240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225]], [[251, 210, 207], [32, 252, 216], [69, 38, 225], [106, 80, 234], [143, 122, 243], [180, 164, 252]], [[129, 70, 153], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23]], [[140, 84, 180], [54, 80, 14], [91, 136, 23], [128, 192, 32], [165, 248, 41], [202, 48, 50]], [[151, 98, 207], [65, 122, 41], [102, 185, 50], [139, 248, 59], [176, 55, 68], [213, 118, 77]]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt(s, 6, 2, 3, 2); r[5]'
+            expect: '[[181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144], [73, 168, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225], [206, 129, 234]]'
+            say: '`quilt` setzt die Blöcke jetzt mit `paste_cut` statt mit `paste`.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt(s, 6, 2, 3, 2); r[9]'
+            expect: '[[225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [210, 189, 14], [247, 252, 23], [28, 59, 32], [65, 122, 41], [102, 185, 50], [139, 248, 59], [176, 55, 68], [213, 118, 77], [250, 181, 86]]'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `pasteCut(out, y, x, candidate, overlap)`: Setz den Block
+        entlang des billigsten Schnitts ins Bild. Ist `x` größer als 0, ist die
+        Fehlerfläche des linken Streifens `e[i][j] = difference(candidate[i][j],
+        out[y + i][x + j])` für `j` unter `overlap`; links vom Schnitt in Zeile `i`
+        bleibt `out`, wie es ist. Ist `y` größer als 0, dasselbe oben, mit einer
+        Zeile von `e` für jede Spalte des Blocks; über dem Schnitt bleibt `out`.
+        Alle anderen Pixel kommen aus dem Block. Dann nimm in `quilt`
+        `pasteCut` statt `paste`. Danach: Führ `dart run run.dart pebbles quilt` aus und öffne `result.png`.
+      hint:
+        - |
+          Merk dir in einer Tabelle `keep` mit `size` mal `size` Wahrheitswerten,
+          welche Pixel aus dem Block kommen. Am Anfang ist alles `true`.
+        - |
+          Links: `path = cut(cumulative(e))`, dann ist in Zeile `i` jedes Pixel mit
+          `j < path[i]` `false`. Oben ist `e[j][i]` der Fehler in Spalte `j`, Zeile `i`,
+          und in Spalte `j` ist jedes Pixel mit `i < path[j]` `false`.
+        - |
+          Zum Schluss: Jedes Pixel mit `keep[i][j]` kommt nach `out[y + i][x + j]`.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); pasteCut(o, 0, 4, block(s, 1, 3, 4), 2); block(o, 0, 4, 4)'
+            expect: '[[[122, 21, 54], [159, 28, 63], [196, 35, 72], [233, 42, 81]], [[133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108]], [[144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135]], [[155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162]]]'
+            say: 'Nur ein Streifen links: Links vom Schnitt bleibt, was schon da war.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); pasteCut(o, 4, 0, block(s, 2, 6, 4), 2); block(o, 4, 0, 4)'
+            expect: '[[[244, 84, 108], [25, 98, 117], [62, 112, 126], [99, 126, 135]], [[255, 126, 135], [36, 147, 144], [73, 168, 153], [110, 189, 162]], [[10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189]], [[21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216]]]'
+            say: 'Nur ein Streifen oben: Über dem Schnitt bleibt, was schon da war.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); pasteCut(o, 2, 2, block(s, 4, 5, 6), 2); block(o, 2, 2, 6)'
+            expect: '[[[229, 140, 153], [10, 168, 162], [47, 196, 171], [207, 70, 99], [244, 84, 108], [25, 98, 117]], [[240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225]], [[251, 210, 207], [32, 252, 216], [69, 38, 225], [106, 80, 234], [143, 122, 243], [180, 164, 252]], [[129, 70, 153], [43, 38, 243], [80, 87, 252], [117, 136, 5], [154, 185, 14], [191, 234, 23]], [[140, 84, 180], [54, 80, 14], [91, 136, 23], [128, 192, 32], [165, 248, 41], [202, 48, 50]], [[151, 98, 207], [65, 122, 41], [102, 185, 50], [139, 248, 59], [176, 55, 68], [213, 118, 77]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quilt(s, 6, 2, 3, 2); r[5]'
+            expect: '[[181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144], [73, 168, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198], [95, 24, 207], [132, 59, 216], [169, 94, 225], [206, 129, 234]]'
+            say: '`quilt` setzt die Blöcke jetzt mit `pasteCut` statt mit `paste`.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quilt(s, 6, 2, 3, 2); r[9]'
+            expect: '[[225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252], [117, 136, 5], [210, 189, 14], [247, 252, 23], [28, 59, 32], [65, 122, 41], [102, 185, 50], [139, 248, 59], [176, 55, 68], [213, 118, 77], [250, 181, 86]]'
+
+  - id: kleine-bloecke
+    title: Kleine Blöcke
+    prediction: true
+    prompt: |
+      Die Ziegel im Foto der Mauer sind etwa 20 Pixel lang. Was passiert, wenn
+      du die Mauer mit Blöcken von 8 Pixeln quiltest?
+    check:
+      type: choice
+      options:
+        - Die Ziegel haben nicht mehr die richtige Länge, weil kein Block einen ganzen Ziegel enthält
+        - Die Mauer wird genauer, weil kleine Blöcke besser zu ihren Nachbarn passen
+        - Es ändert sich nichts, nur das Rechnen dauert länger
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Kleine Blöcke passen gut zu ihren Nachbarn, aber keiner weiß mehr, wo ein Ziegel aufhört.
+      - when: { picked: 2 }
+        say: Probier es aus, mit der Blockgröße 8 und 24 Blöcken je Zeile.
+
+  - id: kacheln
+    title: Zwei mal zwei
+    prediction: true
+    prompt: |
+      Leg dein Bild aus `quilt` viermal nebeneinander, zwei mal zwei, wie ein
+      Hintergrund einer Website, der sich wiederholt. Was wirst du sehen?
+    check:
+      type: choice
+      options:
+        - Kanten, wo die vier Bilder aneinanderstoßen
+        - Keine Kanten, weil jedes Bild aus demselben Foto stammt
+        - Kanten zwischen allen Blöcken
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Innen passt jeder Block zu seinen Nachbarn. Der rechte Rand des Bildes aber wurde nie mit dem linken verglichen.
+      - when: { picked: 2 }
+        say: Innen sind die Blöcke entlang ihrer Schnitte zusammengesetzt. Kanten bleiben nur dort, wo nie geschnitten wurde.
+
+  - id: ringsum
+    title: Über den Rand
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `wrappedError(out, y, x, candidate, overlap)` für eine
+      nahtlose Textur: wie `overlapError`, aber ein Pixel jenseits des
+      rechten oder unteren Rands von `out` liegt über
+      `out[(y + i) % height][(x + j) % width]`. Ragt der Block rechts über
+      den Rand, zählen auch seine rechten `overlap` Spalten, ragt er unten
+      heraus, seine unteren `overlap` Zeilen. Jedes Pixel zählt nur einmal.
+    hint: |
+      Der Block ragt rechts heraus, wenn `x + size` größer ist als die Breite
+      von `out`, unten, wenn `y + size` größer ist als die Höhe.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); wrappedError(o, 0, 6, block(s, 3, 3, 4), 2)'
+          expect: '801688'
+          say: 'Der Block ragt rechts über den Rand und liegt dort über der ersten Spalte.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); wrappedError(o, 6, 2, block(s, 3, 3, 4), 2)'
+          expect: '555496'
+          say: 'Der Block ragt unten über den Rand und liegt dort über der ersten Zeile.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); wrappedError(o, 6, 6, block(s, 3, 3, 4), 2)'
+          expect: '883496'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); wrappedError(o, 2, 2, block(s, 3, 3, 4), 2)'
+          expect: '116598'
+          say: 'Mitten im Bild ist es derselbe Fehler wie bei `overlapError`.'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `wrapped_error(out, y, x, candidate, overlap)` für eine
+        nahtlose Textur: wie `overlap_error`, aber ein Pixel jenseits des
+        rechten oder unteren Rands von `out` liegt über
+        `out[(y + i) % height][(x + j) % width]`. Ragt der Block rechts über
+        den Rand, zählen auch seine rechten `overlap` Spalten, ragt er unten
+        heraus, seine unteren `overlap` Zeilen. Jedes Pixel zählt nur einmal.
+      hint: |
+        Der Block ragt rechts heraus, wenn `x + size` größer ist als die Breite
+        von `out`, unten, wenn `y + size` größer ist als die Höhe.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); wrapped_error(o, 0, 6, block(s, 3, 3, 4), 2)'
+            expect: '801688'
+            say: 'Der Block ragt rechts über den Rand und liegt dort über der ersten Spalte.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); wrapped_error(o, 6, 2, block(s, 3, 3, 4), 2)'
+            expect: '555496'
+            say: 'Der Block ragt unten über den Rand und liegt dort über der ersten Zeile.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); wrapped_error(o, 6, 6, block(s, 3, 3, 4), 2)'
+            expect: '883496'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); wrapped_error(o, 2, 2, block(s, 3, 3, 4), 2)'
+            expect: '116598'
+            say: 'Mitten im Bild ist es derselbe Fehler wie bei `overlap_error`.'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `wrapped_error(out, y, x, candidate, overlap)` für eine
+        nahtlose Textur: wie `overlap_error`, aber ein Pixel jenseits des
+        rechten oder unteren Rands von `out` liegt über
+        `out[(y + i) % height][(x + j) % width]`. Ragt der Block rechts über
+        den Rand, zählen auch seine rechten `overlap` Spalten, ragt er unten
+        heraus, seine unteren `overlap` Zeilen. Jedes Pixel zählt nur einmal.
+      hint: |
+        Der Block ragt rechts heraus, wenn `x + size` größer ist als die Breite
+        von `out`, unten, wenn `y + size` größer ist als die Höhe.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); wrapped_error(o, 0, 6, block(s, 3, 3, 4), 2)'
+            expect: '801688'
+            say: 'Der Block ragt rechts über den Rand und liegt dort über der ersten Spalte.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); wrapped_error(o, 6, 2, block(s, 3, 3, 4), 2)'
+            expect: '555496'
+            say: 'Der Block ragt unten über den Rand und liegt dort über der ersten Zeile.'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); wrapped_error(o, 6, 6, block(s, 3, 3, 4), 2)'
+            expect: '883496'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); wrapped_error(o, 2, 2, block(s, 3, 3, 4), 2)'
+            expect: '116598'
+            say: 'Mitten im Bild ist es derselbe Fehler wie bei `overlap_error`.'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `wrappedError(out, y, x, candidate, overlap)` für eine
+        nahtlose Textur: wie `overlapError`, aber ein Pixel jenseits des
+        rechten oder unteren Rands von `out` liegt über
+        `out[(y + i) % height][(x + j) % width]`. Ragt der Block rechts über
+        den Rand, zählen auch seine rechten `overlap` Spalten, ragt er unten
+        heraus, seine unteren `overlap` Zeilen. Jedes Pixel zählt nur einmal.
+      hint: |
+        Der Block ragt rechts heraus, wenn `x + size` größer ist als die Breite
+        von `out`, unten, wenn `y + size` größer ist als die Höhe.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); wrappedError(o, 0, 6, block(s, 3, 3, 4), 2)'
+            expect: '801688'
+            say: 'Der Block ragt rechts über den Rand und liegt dort über der ersten Spalte.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); wrappedError(o, 6, 2, block(s, 3, 3, 4), 2)'
+            expect: '555496'
+            say: 'Der Block ragt unten über den Rand und liegt dort über der ersten Zeile.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); wrappedError(o, 6, 6, block(s, 3, 3, 4), 2)'
+            expect: '883496'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); wrappedError(o, 2, 2, block(s, 3, 3, 4), 2)'
+            expect: '116598'
+            say: 'Mitten im Bild ist es derselbe Fehler wie bei `overlapError`.'
+
+  - id: nahtlos
+    title: Nahtlos
+    file: quilt/quilting.js
+    prompt: |
+      Schreib `pasteSeamless(out, y, x, candidate, overlap)` wie
+      `pasteCut`, mit den Pixeln über den Rand hinweg wie eben. Ragt der
+      Block rechts heraus, bekommt auch sein rechter Streifen einen Schnitt,
+      und rechts davon bleibt `out`; ragt er unten heraus, ebenso unten. Dann
+      schreib `quiltSeamless(sample, size, overlap, columns, rows)` wie
+      `quilt`, aber das Bild ist nur `columns · (size - overlap)` Pixel breit
+      und `rows · (size - overlap)` hoch. Danach: Wähl in `index.html` »Mauer« und »seamless«.
+    hint:
+      - |
+        Der rechte Streifen sind die Spalten ab `first = size - overlap`. Sein
+        Schnitt `path[i]` zählt von dort; rechts davon, ab `first + path[i] + 1`, bleibt
+        `out`. Unten ebenso mit den Zeilen.
+      - |
+        `quiltSeamless` ist `quilt` mit `blank(rows * step, columns * step)`,
+        `wrappedError` und `pasteSeamless`.
+    check:
+      type: javascript
+      file: quilt/quilting.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); pasteSeamless(o, 0, 6, block(s, 1, 2, 4), 2); o'
+          expect: '[[[159, 28, 63], [37, 0, 9], [74, 0, 18], [111, 0, 27], [148, 0, 36], [185, 0, 45], [222, 0, 54], [122, 21, 54]], [[170, 56, 90], [48, 7, 36], [85, 14, 45], [122, 21, 54], [159, 28, 63], [196, 35, 72], [233, 42, 81], [133, 42, 81]], [[181, 84, 117], [59, 14, 63], [96, 28, 72], [133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108], [144, 63, 108]], [[192, 112, 144], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [155, 84, 135]], [[44, 0, 108], [81, 28, 117], [118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[66, 0, 162], [103, 42, 171], [140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); const o = block(s, 0, 0, 8); pasteSeamless(o, 6, 6, block(s, 5, 7, 4), 2); o'
+          expect: '[[[154, 185, 14], [37, 0, 9], [74, 0, 18], [111, 0, 27], [148, 0, 36], [185, 0, 45], [222, 0, 54], [117, 136, 5]], [[11, 0, 27], [202, 48, 50], [85, 14, 45], [122, 21, 54], [159, 28, 63], [196, 35, 72], [91, 136, 23], [14, 49, 90]], [[22, 0, 54], [59, 14, 63], [96, 28, 72], [133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108], [25, 98, 117]], [[33, 0, 81], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144]], [[44, 0, 108], [81, 28, 117], [118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[132, 59, 216], [169, 94, 225], [140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[143, 122, 243], [180, 164, 252], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [69, 38, 225], [106, 80, 234]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quiltSeamless(s, 6, 2, 3, 2); [r.length, r[0].length]'
+          expect: '[8, 12]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quiltSeamless(s, 6, 2, 3, 2); r[0]'
+          expect: '[[128, 192, 32], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [236, 224, 252], [17, 24, 5], [54, 80, 14], [91, 136, 23]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); const r = quiltSeamless(s, 6, 2, 3, 2); r[7]'
+          expect: '[[117, 136, 5], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144], [73, 168, 153], [110, 189, 162], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]'
+    ruby:
+      file: quilt/quilting.rb
+      prompt: |
+        Schreib `paste_seamless(out, y, x, candidate, overlap)` wie
+        `paste_cut`, mit den Pixeln über den Rand hinweg wie eben. Ragt der
+        Block rechts heraus, bekommt auch sein rechter Streifen einen Schnitt,
+        und rechts davon bleibt `out`; ragt er unten heraus, ebenso unten. Dann
+        schreib `quilt_seamless(sample, size, overlap, columns, rows)` wie
+        `quilt`, aber das Bild ist nur `columns · (size - overlap)` Pixel breit
+        und `rows · (size - overlap)` hoch. Danach: Führ `ruby run.rb bricks seamless` aus und öffne `result.png`.
+      hint:
+        - |
+          Der rechte Streifen sind die Spalten ab `first = size - overlap`. Sein
+          Schnitt `path[i]` zählt von dort; rechts davon, ab `first + path[i] + 1`, bleibt
+          `out`. Unten ebenso mit den Zeilen.
+        - |
+          `quilt_seamless` ist `quilt` mit `blank(rows * step, columns * step)`,
+          `wrapped_error` und `paste_seamless`.
+      check:
+        type: ruby
+        file: quilt/quilting.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); paste_seamless(o, 0, 6, block(s, 1, 2, 4), 2); o'
+            expect: '[[[159, 28, 63], [37, 0, 9], [74, 0, 18], [111, 0, 27], [148, 0, 36], [185, 0, 45], [222, 0, 54], [122, 21, 54]], [[170, 56, 90], [48, 7, 36], [85, 14, 45], [122, 21, 54], [159, 28, 63], [196, 35, 72], [233, 42, 81], [133, 42, 81]], [[181, 84, 117], [59, 14, 63], [96, 28, 72], [133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108], [144, 63, 108]], [[192, 112, 144], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [155, 84, 135]], [[44, 0, 108], [81, 28, 117], [118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[66, 0, 162], [103, 42, 171], [140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; o = block(s, 0, 0, 8); paste_seamless(o, 6, 6, block(s, 5, 7, 4), 2); o'
+            expect: '[[[154, 185, 14], [37, 0, 9], [74, 0, 18], [111, 0, 27], [148, 0, 36], [185, 0, 45], [222, 0, 54], [117, 136, 5]], [[11, 0, 27], [202, 48, 50], [85, 14, 45], [122, 21, 54], [159, 28, 63], [196, 35, 72], [91, 136, 23], [14, 49, 90]], [[22, 0, 54], [59, 14, 63], [96, 28, 72], [133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108], [25, 98, 117]], [[33, 0, 81], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144]], [[44, 0, 108], [81, 28, 117], [118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[132, 59, 216], [169, 94, 225], [140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[143, 122, 243], [180, 164, 252], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [69, 38, 225], [106, 80, 234]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt_seamless(s, 6, 2, 3, 2); [r.size, r[0].size]'
+            expect: '[8, 12]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt_seamless(s, 6, 2, 3, 2); r[0]'
+            expect: '[[128, 192, 32], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [236, 224, 252], [17, 24, 5], [54, 80, 14], [91, 136, 23]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] } }; seed(3); r = quilt_seamless(s, 6, 2, 3, 2); r[7]'
+            expect: '[[117, 136, 5], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144], [73, 168, 153], [110, 189, 162], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]'
+    python:
+      file: quilt/quilting.py
+      prompt: |
+        Schreib `paste_seamless(out, y, x, candidate, overlap)` wie
+        `paste_cut`, mit den Pixeln über den Rand hinweg wie eben. Ragt der
+        Block rechts heraus, bekommt auch sein rechter Streifen einen Schnitt,
+        und rechts davon bleibt `out`; ragt er unten heraus, ebenso unten. Dann
+        schreib `quilt_seamless(sample, size, overlap, columns, rows)` wie
+        `quilt`, aber das Bild ist nur `columns · (size - overlap)` Pixel breit
+        und `rows · (size - overlap)` hoch. Danach: Führ `python3 run.py bricks seamless` aus und öffne `result.png`.
+      hint:
+        - |
+          Der rechte Streifen sind die Spalten ab `first = size - overlap`. Sein
+          Schnitt `path[i]` zählt von dort; rechts davon, ab `first + path[i] + 1`, bleibt
+          `out`. Unten ebenso mit den Zeilen.
+        - |
+          `quilt_seamless` ist `quilt` mit `blank(rows * step, columns * step)`,
+          `wrapped_error` und `paste_seamless`.
+      check:
+        type: python
+        file: quilt/quilting.py
+        cases:
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); paste_seamless(o, 0, 6, block(s, 1, 2, 4), 2); o'
+            expect: '[[[159, 28, 63], [37, 0, 9], [74, 0, 18], [111, 0, 27], [148, 0, 36], [185, 0, 45], [222, 0, 54], [122, 21, 54]], [[170, 56, 90], [48, 7, 36], [85, 14, 45], [122, 21, 54], [159, 28, 63], [196, 35, 72], [233, 42, 81], [133, 42, 81]], [[181, 84, 117], [59, 14, 63], [96, 28, 72], [133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108], [144, 63, 108]], [[192, 112, 144], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [155, 84, 135]], [[44, 0, 108], [81, 28, 117], [118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[66, 0, 162], [103, 42, 171], [140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; o = block(s, 0, 0, 8); paste_seamless(o, 6, 6, block(s, 5, 7, 4), 2); o'
+            expect: '[[[154, 185, 14], [37, 0, 9], [74, 0, 18], [111, 0, 27], [148, 0, 36], [185, 0, 45], [222, 0, 54], [117, 136, 5]], [[11, 0, 27], [202, 48, 50], [85, 14, 45], [122, 21, 54], [159, 28, 63], [196, 35, 72], [91, 136, 23], [14, 49, 90]], [[22, 0, 54], [59, 14, 63], [96, 28, 72], [133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108], [25, 98, 117]], [[33, 0, 81], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144]], [[44, 0, 108], [81, 28, 117], [118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[132, 59, 216], [169, 94, 225], [140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[143, 122, 243], [180, 164, 252], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [69, 38, 225], [106, 80, 234]]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt_seamless(s, 6, 2, 3, 2); [len(r), len(r[0])]'
+            expect: '[8, 12]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt_seamless(s, 6, 2, 3, 2); r[0]'
+            expect: '[[128, 192, 32], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [236, 224, 252], [17, 24, 5], [54, 80, 14], [91, 136, 23]]'
+          - call: 's = [[[(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256] for x in range(12)] for y in range(10)]; seed(3); r = quilt_seamless(s, 6, 2, 3, 2); r[7]'
+            expect: '[[117, 136, 5], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144], [73, 168, 153], [110, 189, 162], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]'
+    dart:
+      file: quilt/quilting.dart
+      prompt: |
+        Schreib `pasteSeamless(out, y, x, candidate, overlap)` wie
+        `pasteCut`, mit den Pixeln über den Rand hinweg wie eben. Ragt der
+        Block rechts heraus, bekommt auch sein rechter Streifen einen Schnitt,
+        und rechts davon bleibt `out`; ragt er unten heraus, ebenso unten. Dann
+        schreib `quiltSeamless(sample, size, overlap, columns, rows)` wie
+        `quilt`, aber das Bild ist nur `columns · (size - overlap)` Pixel breit
+        und `rows · (size - overlap)` hoch. Danach: Führ `dart run run.dart bricks seamless` aus und öffne `result.png`.
+      hint:
+        - |
+          Der rechte Streifen sind die Spalten ab `first = size - overlap`. Sein
+          Schnitt `path[i]` zählt von dort; rechts davon, ab `first + path[i] + 1`, bleibt
+          `out`. Unten ebenso mit den Zeilen.
+        - |
+          `quiltSeamless` ist `quilt` mit `blank(rows * step, columns * step)`,
+          `wrappedError` und `pasteSeamless`.
+      check:
+        type: dart
+        file: quilt/quilting.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); pasteSeamless(o, 0, 6, block(s, 1, 2, 4), 2); o'
+            expect: '[[[159, 28, 63], [37, 0, 9], [74, 0, 18], [111, 0, 27], [148, 0, 36], [185, 0, 45], [222, 0, 54], [122, 21, 54]], [[170, 56, 90], [48, 7, 36], [85, 14, 45], [122, 21, 54], [159, 28, 63], [196, 35, 72], [233, 42, 81], [133, 42, 81]], [[181, 84, 117], [59, 14, 63], [96, 28, 72], [133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108], [144, 63, 108]], [[192, 112, 144], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [155, 84, 135]], [[44, 0, 108], [81, 28, 117], [118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[66, 0, 162], [103, 42, 171], [140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[77, 0, 189], [114, 49, 198], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); final o = block(s, 0, 0, 8); pasteSeamless(o, 6, 6, block(s, 5, 7, 4), 2); o'
+            expect: '[[[154, 185, 14], [37, 0, 9], [74, 0, 18], [111, 0, 27], [148, 0, 36], [185, 0, 45], [222, 0, 54], [117, 136, 5]], [[11, 0, 27], [202, 48, 50], [85, 14, 45], [122, 21, 54], [159, 28, 63], [196, 35, 72], [91, 136, 23], [14, 49, 90]], [[22, 0, 54], [59, 14, 63], [96, 28, 72], [133, 42, 81], [170, 56, 90], [207, 70, 99], [244, 84, 108], [25, 98, 117]], [[33, 0, 81], [70, 21, 90], [107, 42, 99], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144]], [[44, 0, 108], [81, 28, 117], [118, 56, 126], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171]], [[55, 0, 135], [92, 35, 144], [129, 70, 153], [166, 105, 162], [203, 140, 171], [240, 175, 180], [21, 210, 189], [58, 245, 198]], [[132, 59, 216], [169, 94, 225], [140, 84, 180], [177, 126, 189], [214, 168, 198], [251, 210, 207], [32, 252, 216], [69, 38, 225]], [[143, 122, 243], [180, 164, 252], [151, 98, 207], [188, 147, 216], [225, 196, 225], [6, 245, 234], [69, 38, 225], [106, 80, 234]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quiltSeamless(s, 6, 2, 3, 2); [r.length, r[0].length]'
+            expect: '[8, 12]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quiltSeamless(s, 6, 2, 3, 2); r[0]'
+            expect: '[[128, 192, 32], [155, 84, 135], [192, 112, 144], [229, 140, 153], [10, 168, 162], [47, 196, 171], [84, 224, 180], [121, 252, 189], [236, 224, 252], [17, 24, 5], [54, 80, 14], [91, 136, 23]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 37 + y * 11) % 256, (x * y * 7) % 256, (x + 3 * y) * 9 % 256])); seed(3); final r = quiltSeamless(s, 6, 2, 3, 2); r[7]'
+            expect: '[[117, 136, 5], [144, 63, 108], [181, 84, 117], [218, 105, 126], [255, 126, 135], [36, 147, 144], [73, 168, 153], [110, 189, 162], [225, 196, 225], [6, 245, 234], [43, 38, 243], [80, 87, 252]]'
+
+  - id: schweigt
+    title: Die Toleranz
+    prompt: |
+      Das Paper wählt unter allen Blöcken bis zum 1,1-Fachen des besten
+      Fehlers. Setz `TOLERANCE` (in Dart `tolerance`) in deinem Programm einmal auf 1 und einmal auf
+      0 und quilte die Mauer jedes Mal mit zwei verschiedenen Zahlen für den
+      Zufall. Was ändert sich, und warum?
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Mit 1", "Mit 0", "Das liegt daran, dass"]
+    examples:
+      - |
+        Mit 1 passen die Fugen oft nicht mehr: Manche Ziegel sind versetzt
+        oder brechen mitten ab. Mit 0 sieht die Mauer gut aus, aber beide
+        Zahlen für den Zufall geben fast dieselbe Mauer. Das liegt daran,
+        dass bei 0 nur der erste Block zufällig ist; danach gibt es für jeden
+        Block nur einen besten.
+      - |
+        Mit 1 nimmt das Programm auch Blöcke, deren Fehler doppelt so groß ist,
+        und man sieht die Kanten. Mit 0 ist nach dem ersten Block alles
+        festgelegt. Das liegt daran, dass `choose` bei 0 nur den einen besten
+        Index zurückgibt und `pick` dann nichts mehr zu wählen hat.
+
+  - id: steckbrief
+    title: Steckbrief
+    prompt: |
+      Fass das Paper in vier Sätzen zusammen: das Problem, die Idee, das
+      Ergebnis und eine Grenze, die du beim Nachbauen gefunden hast.
+    check:
+      type: reflection
+      min_words: 40
+    sentence_starters: ["Das Problem war, dass", "Die Idee von Efros und Freeman ist,", "Dabei kommt heraus, dass", "Eine Grenze ist,"]
+    examples:
+      - |
+        Das Problem war, dass man aus einem kleinen Foto einer Textur mehr von
+        derselben Textur machen will, und die Verfahren mit einzelnen Pixeln
+        sehr langsam waren. Die Idee von Efros und Freeman ist, ganze Blöcke zu
+        nehmen, die im überlappenden Streifen zu ihren Nachbarn passen, und sie
+        entlang des billigsten Schnitts zusammenzusetzen. Dabei kommt heraus,
+        dass Mauern, Kiesel und Kaffeebohnen mit wenigen Zeilen Code gut
+        aussehen. Eine Grenze ist, dass die Blöcke groß genug für einen ganzen
+        Ziegel sein müssen.
+      - |
+        Das Problem war, neue Textur zu erzeugen, die aussieht wie ein Foto,
+        ohne es einfach zu wiederholen. Die Idee von Efros und Freeman ist ein
+        Quilt aus Blöcken mit krummen Rändern, die dynamische Programmierung
+        findet. Dabei kommt heraus, dass man kaum Nähte sieht. Eine Grenze ist,
+        dass der Rand des Bildes nicht zum anderen Rand passt; dafür musste ich
+        den Quilt um den Rand herum weiterführen.
+
+  - id: eigene
+    title: Ein eigener Hintergrund
+    extra: true
+    prompt: |
+      Mach ein Foto einer Textur, etwa von Holz, Rasen, Stoff oder einer
+      Wand, schneide ein Stück von etwa 120 Pixeln Breite heraus und speichere
+      es als PNG in deinem Ordner. Mach daraus mit `seamless` eine nahtlose
+      Kachel und leg sie auf einer Website als Hintergrund an, mit
+      `background-image: url(result.png);`. Beschreib, was du genommen hast,
+      welche Blockgröße passte und wie der Hintergrund aussieht.
+    check:
+      type: reflection
+      min_words: 20
+    sentence_starters: ["Mein Foto zeigt", "Die Blockgröße", "Als Hintergrund"]
+    examples:
+      - |
+        Mein Foto zeigt den Holztisch im Klassenraum. Die Blockgröße 20 war
+        zu klein für die Maserung, mit 32 passte es. Als Hintergrund sieht man
+        keine Kanten, aber wenn man genau hinschaut, wiederholt sich ein Astloch.
+      - |
+        Mein Foto zeigt Rasen. Die Blockgröße war fast egal, schon 12 sah gut
+        aus. Als Hintergrund wirkt die Seite wie eine Wiese, ohne Kanten.

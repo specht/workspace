@@ -1,0 +1,250 @@
+# Beispiele für die Prüfungen von »Image Quilting«: Die Lösung in stufen/
+# muss jede Prüfung bestehen, die Dateien vom Anfang (src/static/image-quilting)
+# keine. Erzeugt von bilder/make_tasks.py.
+format: 1
+activity: image-quilting
+examples:
+  block:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+  abstand:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+  links:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+  oben:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+  auswahl:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+  quilt:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+      - files: { quilt/quilting.js: stufen/quilting-whole.js }
+      - files: { quilt/quilting.js: stufen/quilting-cut.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+        - files: { quilt/quilting.rb: stufen/quilting-whole.rb }
+        - files: { quilt/quilting.rb: stufen/quilting-cut.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+        - files: { quilt/quilting.py: stufen/quilting-whole.py }
+        - files: { quilt/quilting.py: stufen/quilting-cut.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+        - files: { quilt/quilting.dart: stufen/quilting-whole.dart }
+        - files: { quilt/quilting.dart: stufen/quilting-cut.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+  kumuliert:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+  rueckweg:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+  naht:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+      - files: { quilt/quilting.js: stufen/quilting-cut.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+      - files: { quilt/quilting.js: stufen/quilting-whole.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+        - files: { quilt/quilting.rb: stufen/quilting-cut.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+        - files: { quilt/quilting.rb: stufen/quilting-whole.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+        - files: { quilt/quilting.py: stufen/quilting-cut.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+        - files: { quilt/quilting.py: stufen/quilting-whole.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+        - files: { quilt/quilting.dart: stufen/quilting-cut.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+        - files: { quilt/quilting.dart: stufen/quilting-whole.dart }
+  ringsum:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+      - files: { quilt/quilting.js: stufen/quilting-cut.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+        - files: { quilt/quilting.rb: stufen/quilting-cut.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+        - files: { quilt/quilting.py: stufen/quilting-cut.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+        - files: { quilt/quilting.dart: stufen/quilting-cut.dart }
+  nahtlos:
+    pass:
+      - files: { quilt/quilting.js: stufen/quilting.js }
+    fail:
+      - files: { quilt/quilting.js: ../../static/image-quilting/quilting.js }
+      - files: { quilt/quilting.js: stufen/quilting-cut.js }
+    ruby:
+      pass:
+        - files: { quilt/quilting.rb: stufen/quilting.rb }
+      fail:
+        - files: { quilt/quilting.rb: ../../static/image-quilting/quilting.rb }
+        - files: { quilt/quilting.rb: stufen/quilting-cut.rb }
+    python:
+      pass:
+        - files: { quilt/quilting.py: stufen/quilting.py }
+      fail:
+        - files: { quilt/quilting.py: ../../static/image-quilting/quilting.py }
+        - files: { quilt/quilting.py: stufen/quilting-cut.py }
+    dart:
+      pass:
+        - files: { quilt/quilting.dart: stufen/quilting.dart }
+      fail:
+        - files: { quilt/quilting.dart: ../../static/image-quilting/quilting.dart }
+        - files: { quilt/quilting.dart: stufen/quilting-cut.dart }

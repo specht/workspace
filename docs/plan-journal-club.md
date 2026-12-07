@@ -145,7 +145,7 @@ All are free to read. ACM has been fully open access since 1 January 2026
 | 3 | 1987 | Craig W. Reynolds, »Flocks, Herds, and Schools: A Distributed Behavioral Model«, Computer Graphics 21(4), SIGGRAPH ’87 | ACM, [10.1145/37402.37406](https://doi.org/10.1145/37402.37406); the author’s [HTML with figures](https://www.red3d.com/cwr/papers/1987/boids.html) | An algorithm from prose: the three rules are text, not pseudocode | A real starling murmuration (free licence) beside a frame of the simulation with trails |
 | 4 | 1992 | Thaddeus Beier, Shawn Neely, »Feature-Based Image Metamorphosis«, Computer Graphics 26(2), SIGGRAPH ’92 | ACM, [10.1145/133994.134003](https://doi.org/10.1145/133994.134003) | From formula to code: notation, parameters, the paper’s pseudocode | A strip of the portraits morphing into each other |
 | 5 | 1996 | John C. Hart, »Sphere Tracing: A Geometric Method for the Antialiased Ray Tracing of Implicit Surfaces«, The Visual Computer 12(10) | Springer is not free; the author’s manuscript of July 1994, uploaded by him to [ResearchGate](https://www.researchgate.net/publication/2792108) | Reading notation; a preprint is not the published version | A scene with soft shadows and shapes melting into each other |
-| 6 | 2001 | Alexei A. Efros, William T. Freeman, »Image Quilting for Texture Synthesis and Transfer«, SIGGRAPH 2001 | ACM, [10.1145/383259.383296](https://doi.org/10.1145/383259.383296); the author’s [PDF](https://people.eecs.berkeley.edu/~efros/research/quilting/quilting.pdf) | Reproducing a figure (the portrait in rice, texture transfer) | A photo rebuilt from a texture (rice, pebbles), from a free photo |
+| 6 | 2001 | Alexei A. Efros, William T. Freeman, »Image Quilting for Texture Synthesis and Transfer«, SIGGRAPH 2001 | ACM, [10.1145/383259.383296](https://doi.org/10.1145/383259.383296); the author’s [PDF](https://people.eecs.berkeley.edu/~efros/research/quilting/quilting.pdf) | Reproducing a figure (Figure 2 a, b, c), and going beyond the paper (seamless tiles) | Three bands (wall, pebbles, coffee), each a photo continued by quilting |
 | 7 | 2003 | Patrick Pérez, Michel Gangnet, Andrew Blake, »Poisson Image Editing«, ACM Transactions on Graphics 22(3), SIGGRAPH 2003 | ACM, [10.1145/882262.882269](https://doi.org/10.1145/882262.882269) | Hard maths with tips: gradients, a system of equations, iteration | Pasted directly with a visible frame beside seamless |
 | 8 | 2007 | Shai Avidan, Ariel Shamir, »Seam Carving for Content-Aware Image Resizing«, ACM Transactions on Graphics 26(3), SIGGRAPH 2007 | ACM, [10.1145/1276377.1276390](https://doi.org/10.1145/1276377.1276390) | Reading on their own, little guidance | A wide photo and its narrowed version, the seams in red between them |
 
@@ -159,8 +159,9 @@ All are free to read. ACM has been fully open access since 1 January 2026
   Heckbert first described median cut in his bachelor’s thesis (1980), as
   the paper says itself: a paper that grew from a student’s work. His
   dithering is not quite theirs (see »Median Cut und Dithering« above).
-- **Hart is the only optional paper**: it needs the GLSL activity
-  (`requires:`), so a course without shaders skips it without a gap.
+- **Hart needs Perlin Noise** (`requires:`), not the GLSL activity: its
+  shader part says what it needs, and the GLSL activity has ray marching
+  of its own.
 - **Later candidates:** Turner Whitted, »An Improved Illumination Model
   for Shaded Display« (1980), the original of recursive ray tracing, as a
   reading companion to `raytracing`.
@@ -359,7 +360,7 @@ first contact with ray marching on the GPU for those who come without it.
   (Appendix E) is left out: its Lipschitz formula is garbled in the scan of
   the manuscript.
 
-## Efros and Freeman (2001), the sixth activity (planned, 7 December 2026)
+## Efros and Freeman (2001), the sixth activity (built, 7 December 2026)
 
 »Image Quilting« (`image-quilting`), from the authors' PDF on Efros's page
 (six pages). Ruby, Python, Dart and JS; no shader: the blocks are placed
@@ -380,8 +381,21 @@ one after the other, each depending on those before it.
   Hopper, Alan Turing, Katherine Johnson; several coffee photos; equalised
   and contrast-boosted correspondence maps, four passes) and never looked
   convincing; the maintainer decided against it.
-- **Speed:** the runners try candidate blocks only every few pixels and
-  keep the textures small, so a quilt takes seconds in Python.
+- **Speed:** the candidates are every second position (`STRIDE = 2`), the
+  samples 120 pixels wide: a quilt of the wall takes about 7 s in Python,
+  6 s in Ruby, 0.3 s in Dart, 0.24 s in JS (measured).
+- **The same random numbers in every language:** a Park–Miller generator
+  (`seed`, `pick`) in the given part, so the checks of `quilt` and
+  `quilt_seamless` compare whole rows of pixels, computed by the Python
+  solution; all four solutions give the same quilt (compared by hash).
+- **The corner:** the paper only says the two paths »meet in the middle«;
+  a pixel comes from the new block when it lies behind both cuts.
+- **Stages for teachers:** `stufen/quilting-whole` (quilt with whole blocks,
+  Figure 2 b), `stufen/quilting-cut` (with the cut), `stufen/quilting`
+  (seamless), written by `bilder/starter.py` from the solution. The task
+  »Der Quilt« accepts whole blocks and the cut (it checks only the top row
+  of blocks outside the strips); »Entlang des Schnitts« needs the cut.
+- **No person boxes:** no free photo of Efros or Freeman on Commons.
 - **The card:** three bands (bricks, pebbles, coffee), each starting with
   the photo and continued to the right of a thin line with blocks from that
   photo alone.
@@ -521,8 +535,9 @@ licence.
 
 1. Heckbert, Perlin, Reynolds and Beier–Neely built, reviewed by the
    maintainer and deployed (7 December 2026).
-2. Hart (sphere tracing, 1996) built; the maintainer looks at it.
-3. Next: Efros and Freeman, »Image Quilting« (2001).
+2. Hart (sphere tracing, 1996) and Efros–Freeman (image quilting, 2001)
+   built; the maintainer looks at them.
+3. Next: Pérez, Gangnet and Blake, »Poisson Image Editing« (2003).
 
 ## Open
 
