@@ -21,7 +21,10 @@
 #
 # The palette maps the colours the diagrams use (Tailwind greys, the site's
 # blue). A colour that is not in it stops the script: add it here first, so
-# that nothing stays light by accident.
+# that nothing stays light by accident. Only hex colours are mapped: rgb(…)
+# passes unchanged into the dark picture, which suits the pixels of a picture
+# (median-cut swatches) but leaves a pale fill pale under light text. A
+# drawing's own colours are therefore hex.
 #
 # A shape that needs another opacity in the dark picture carries it as
 # data-dark-fill-opacity="0.3" right after its fill-opacity; the dark picture
@@ -40,6 +43,9 @@ DARK = {
     '#6b7280' => '#9aa1ac', # grey notes and dashed arrows
     '#d1d5db' => '#3a3f47', # separating lines
     '#f3f4f6' => '#202226', # a second pale area beside the pale blue (a ceiling over a floor)
+    '#dbe7fa' => '#1f3150', # pale blue behind a shape or a cell (Journal Club drawings)
+    '#d1f0da' => '#173d26', # pale green behind cells of a way or a seam
+    '#fde6be' => '#45330f', # pale amber behind cells beside the green
     '#dc2626' => '#f87171', # red: the x axis
     '#16a34a' => '#4ade80', # green: the y axis
     '#d97706' => '#fbbf24', # amber: the sun and rays towards it

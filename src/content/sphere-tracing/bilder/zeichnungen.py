@@ -59,7 +59,7 @@ def arrow_head(p, q, color, size=10):
 # --- abstand.svg -------------------------------------------------------------
 el = []
 C, R = (170, 130), 80
-el.append(circle(C, R, BLUE, fill='rgb(219,231,250)', width=2.5))
+el.append(circle(C, R, BLUE, fill='#dbe7fa', width=2.5))
 el.append(dot(C, BLUE, 3))
 for (ang, dist, label, colour, dx, dy) in [(-0.35, 70, '+0,9', GREEN, 10, 5), (2.6, 0, '0', TEXT, -12, 5),
                                            (0.75, -36, '−0,45', RED, 12, 5)]:
@@ -87,7 +87,7 @@ def dist2(x, y):
 
 el = [f'<clipPath id="frame"><rect x="0" y="0" width="480" height="{Y0}"/></clipPath>']
 el.append(line(P(-1, 0), P(10, 0), TEXT, 2))
-el.append(circle(P(*BALL[0]), BALL[1] * S, BLUE, fill='rgb(219,231,250)', width=2.5))
+el.append(circle(P(*BALL[0]), BALL[1] * S, BLUE, fill='#dbe7fa', width=2.5))
 eye = (0.2, 2.0)
 for k, (dx, dy, colour, label) in enumerate([(1.0, -0.03, GREEN, 'Treffer'), (1.0, 0.162, AMBER, 'vorbei')]):
     n = m.hypot(dx, dy); dx, dy = dx / n, dy / n
@@ -130,7 +130,7 @@ el.append(line(P(0, -0.9), P(0, 1.6), NOTE, 1.5, '6 5'))
 el.append(text(P(0, 1.6)[0] + 8, P(0, 1.6)[1] + 4, 'y-Achse', color=NOTE, size=14))
 el.append(line(P(-2.5, 0), P(2.6, 0), LINE, 1.5))
 for s in (-1, 1):
-    el.append(circle(P(s * big, 0), small * S, BLUE, fill='rgb(219,231,250)', width=2.5))
+    el.append(circle(P(s * big, 0), small * S, BLUE, fill='#dbe7fa', width=2.5))
     el.append(dot(P(s * big, 0), BLUE, 3))
 p = (2.3, 1.2)
 ring = p[0] - big

@@ -26,7 +26,7 @@ import seam as S  # noqa: E402
 
 OUT = os.path.dirname(HERE)
 TEXT, NOTE, BLUE, GREEN, AMBER, LINE, RED = '#1f2937', '#6b7280', '#2b5fb4', '#16a34a', '#d97706', '#d1d5db', '#dc2626'
-LIGHT_BLUE, LIGHT_AMBER, LIGHT_GREEN = 'rgb(219,231,250)', 'rgb(253,230,190)', 'rgb(209,240,218)'
+LIGHT_BLUE, LIGHT_AMBER, LIGHT_GREEN = '#dbe7fa', '#fde6be', '#d1f0da'
 HEAD = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="IBM Plex Sans, DejaVu Sans, sans-serif">\n'
 MONO = '0xProto, DejaVu Sans Mono, monospace'
 

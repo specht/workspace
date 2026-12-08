@@ -26,7 +26,7 @@ import quilting as Q  # noqa: E402
 
 OUT = os.path.dirname(HERE)
 TEXT, NOTE, BLUE, GREEN, AMBER, LINE, RED = '#1f2937', '#6b7280', '#2b5fb4', '#16a34a', '#d97706', '#d1d5db', '#dc2626'
-LIGHT_BLUE, LIGHT_AMBER, LIGHT_GREEN = 'rgb(219,231,250)', 'rgb(253,230,190)', 'rgb(209,240,218)'
+LIGHT_BLUE, LIGHT_AMBER, LIGHT_GREEN = '#dbe7fa', '#fde6be', '#d1f0da'
 HEAD = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="IBM Plex Sans, DejaVu Sans, sans-serif">\n'
 
 
@@ -99,8 +99,8 @@ el.append(text(nx + SIZE * U + 8, ny + OV * U / 2 + 5, 'oben', color=AMBER, weig
 el.append(text(nx - 6, ny + SIZE * U - 8, 'links', color=AMBER, anchor='end', weight='600'))
 LY = Y0 + (STEP + SIZE) * U + 30
 el.append(text(X0, LY, 'Der neue Block liegt links über Block 4 und'))
-el.append(text(X0, LY + 20, 'oben unter Block 2. Die dunkle Ecke gehört zu'))
-el.append(text(X0, LY + 40, 'beiden Streifen und zählt nur einmal.'))
+el.append(text(X0, LY + 20, 'oben unter Block 2. Die Ecke oben links gehört'))
+el.append(text(X0, LY + 40, 'zu beiden Streifen und zählt nur einmal.'))
 save('ueberlappung.svg', X0 + 2 * STEP * U + SIZE * U + 50, LY + 52, el)
 
 
