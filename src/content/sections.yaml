@@ -342,6 +342,7 @@
     - sphere-tracing
     - image-quilting
     - poisson-image-editing
+    - seam-carving
 
 - key: terminal
   label: Terminal & Git

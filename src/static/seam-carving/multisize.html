@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Bild für jede Breite</title>
+<style>
+    body { font-family: Georgia, serif; margin: 0; background: #e5e7eb; color: #1f2937; }
+    main { max-width: 760px; margin: 0 auto; padding: 1.5em 1em 3em; background: #fff; min-height: 100vh; box-sizing: border-box; }
+    h1 { font-size: 1.6em; margin: 0 0 0.4em; }
+    p { line-height: 1.5; }
+    .controls { font-family: system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 0.6em 1.2em; align-items: center; margin: 1em 0; }
+    .frame { resize: horizontal; overflow: hidden; border: 1px dashed #9ca3af; padding: 4px; min-width: 256px; max-width: 512px; width: 320px; }
+    canvas { display: block; image-rendering: pixelated; }
+    .caption { font-family: system-ui, sans-serif; font-size: 0.85em; color: #4b5563; margin: 0.3em 0 1.2em; }
+    .caption a { color: inherit; }
+    #status { font-family: system-ui, sans-serif; color: #b91c1c; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ein Bild für jede Breite</h1>
+<p>Zieh den Rahmen unten rechts an der Ecke schmaler oder breiter, oder nimm den Schieberegler. Das obere Bild setzt sich aus der Index-Karte zusammen, das untere ist nur skaliert.</p>
+
+<div class="controls">
+    <label for="width">Breite</label>
+    <input type="range" id="width" min="128" max="256" value="160">
+    <span id="width-value">160 Pixel</span>
+</div>
+
+<div class="frame" id="frame">
+    <canvas id="carved"></canvas>
+    <div class="caption">Seam Carving</div>
+    <canvas id="scaled"></canvas>
+    <div class="caption">Skaliert</div>
+</div>
+<p class="caption">Foto: <a href="https://commons.wikimedia.org/wiki/File:De_Cocksdorp_(NL),_Leuchtturm_--_2026_--_0325.jpg">Dietmar Rabich, 2026, CC BY-SA 4.0</a>, zugeschnitten und verkleinert.</p>
+<p id="status"></p>
+</main>
+
+<script src="seam.js"></script>
+<script>
+// Hier musst du nichts ändern. Die Seite liest lighthouse.png und index.json,
+// das run mit »index« schreibt. In JS rechnet sie die Index-Karte mit deinem
+// indexMap aus seam.js selbst aus.
+const SCALE = 2;
+let picture = null, index = null;
+
+function loadPicture(file) {
+    return new Promise((resolve, reject) => {
+        const photo = new Image();
+        photo.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = photo.width;
+            c.height = photo.height;
+            const g = c.getContext('2d');
+            g.drawImage(photo, 0, 0);
+            const data = g.getImageData(0, 0, photo.width, photo.height).data;
+            resolve(Array.from({ length: photo.height }, (_, y) => Array.from({ length: photo.width }, (_, x) => {
+                const i = (y * photo.width + x) * 4;
+                return [data[i], data[i + 1], data[i + 2]];
+            })));
+        };
+        photo.onerror = () => reject(new Error(`${file} lässt sich nicht laden. Öffne die Seite mit »Go Live«.`));
+        photo.src = file;
+    });
+}
+
+// Abschnitt 5 des Papers: in jeder Zeile die Pixel, deren Index mindestens
+// so groß ist wie die Breite des Bildes minus die gewünschte Breite.
+function gather(width) {
+    const limit = picture[0].length - width;
+    return picture.map((row, y) => row.filter((_, x) => index[y][x] >= limit));
+}
+
+function draw(canvas, rows, width) {
+    const small = document.createElement('canvas');
+    small.width = rows[0].length;
+    small.height = rows.length;
+    const image = small.getContext('2d').createImageData(small.width, small.height);
+    rows.forEach((row, y) => row.forEach((c, x) => image.data.set([c[0], c[1], c[2], 255], (y * small.width + x) * 4)));
+    small.getContext('2d').putImageData(image, 0, 0);
+    canvas.width = width * SCALE;
+    canvas.height = rows.length * SCALE;
+    const g = canvas.getContext('2d');
+    g.imageSmoothingEnabled = width !== rows[0].length;
+    g.drawImage(small, 0, 0, canvas.width, canvas.height);
+}
+
+function show(width) {
+    document.getElementById('width').value = width;
+    document.getElementById('width-value').textContent = `${width} Pixel`;
+    const rows = gather(width);
+    if (rows.some((row) => row.length !== width)) {
+        document.getElementById('status').textContent = 'Die Index-Karte passt nicht: Nicht jede Zeile hat gleich viele Pixel.';
+    }
+    draw(document.getElementById('carved'), rows, width);
+    draw(document.getElementById('scaled'), picture, width);
+}
+
+async function start() {
+    const status = document.getElementById('status');
+    try {
+        picture = await loadPicture('lighthouse.png');
+    } catch (e) {
+        status.textContent = e.message;
+        return;
+    }
+    let k = 0;
+    try {
+        const response = await fetch('index.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error();
+        const data = await response.json();
+        index = data.index;
+        k = data.k;
+    } catch (e) {
+        if (typeof indexMap !== 'function') {
+            status.textContent = 'index.json fehlt. Führ zuerst run mit »index« aus.';
+            return;
+        }
+        k = 128;
+        index = indexMap(picture.map((row) => row.map((c) => c.slice())), k);
+    }
+    if (!Array.isArray(index) || index.length !== picture.length) {
+        status.textContent = 'Die Index-Karte hat nicht so viele Zeilen wie das Bild.';
+        return;
+    }
+    const slider = document.getElementById('width');
+    slider.min = picture[0].length - k;
+    slider.max = picture[0].length;
+    const frame = document.getElementById('frame');
+    slider.addEventListener('input', () => {
+        frame.style.width = `${Number(slider.value) * SCALE}px`;
+        show(Number(slider.value));
+    });
+    new ResizeObserver((entries) => {
+        const width = Math.round(entries[0].contentRect.width / SCALE);
+        show(Math.max(Number(slider.min), Math.min(Number(slider.max), width)));
+    }).observe(frame);
+}
+
+start();
+</script>
+</body>
+</html>

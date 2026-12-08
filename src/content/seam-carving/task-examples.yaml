@@ -1,0 +1,362 @@
+# Beispiele für die Prüfungen von »Seam Carving«: Die Lösung in stufen/
+# muss jede Prüfung bestehen, die Dateien vom Anfang (src/static/seam-carving)
+# keine. Erzeugt von bilder/make_tasks.py.
+format: 1
+activity: seam-carving
+examples:
+  energie:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+  einfach:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+  kumuliert:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+  naht:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+  entfernen:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+  schmaler:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+  quer:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+  objekt:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+  erste-naehte:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+  breiter:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+  index:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+      - files: { seam/seam.js: stufen/seam-narrow.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-narrow.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+        - files: { seam/seam.py: stufen/seam-narrow.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-narrow.dart }
+  kosten:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }
+  vorwaerts:
+    pass:
+      - files: { seam/seam.js: stufen/seam.js }
+    fail:
+      - files: { seam/seam.js: ../../static/seam-carving/seam.js }
+      - files: { seam/seam.js: stufen/seam-insert.js }
+    ruby:
+      pass:
+        - files: { seam/seam.rb: stufen/seam.rb }
+      fail:
+        - files: { seam/seam.rb: ../../static/seam-carving/seam.rb }
+        - files: { seam/seam.rb: stufen/seam-insert.rb }
+    python:
+      pass:
+        - files: { seam/seam.py: stufen/seam.py }
+      fail:
+        - files: { seam/seam.py: ../../static/seam-carving/seam.py }
+        - files: { seam/seam.py: stufen/seam-insert.py }
+    dart:
+      pass:
+        - files: { seam/seam.dart: stufen/seam.dart }
+      fail:
+        - files: { seam/seam.dart: ../../static/seam-carving/seam.dart }
+        - files: { seam/seam.dart: stufen/seam-insert.dart }

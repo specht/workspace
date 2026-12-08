@@ -470,6 +470,63 @@ it would need Jacobi with two textures in turn, much machinery for this paper.
   pasted with the blue sky around it, on the right cloned, pink in the light
   of the sunset.
 
+## Avidan and Shamir (2007), the eighth activity (built, 8 December 2026)
+
+»Seam Carving« (`seam-carving`), from ACM ([10.1145/1276377.1276390](https://doi.org/10.1145/1276377.1276390);
+nine pages). Ruby, Python, Dart and JS; no shader: every seam depends on the
+picture the one before left. The last paper: the page explains less and sends
+students into the paper more often.
+
+- **What students build** (the paper's numbering): the energy e1, Equation
+  (1), with `difference` over the three channels (in the last column the
+  left neighbour, in the last row the one above); two strategies of Figure 2
+  (whole columns of least energy, the cheapest pixels of each row: the tower
+  falls apart in streaks); the cumulative M and the way back (the same as
+  `cumulative` and `cut` in Image Quilting, over the whole picture);
+  removing a seam from any grid, `carve` (Section 4.1, 112 seams, 256 to 144
+  pixels), horizontal seams by transposing; removing an object (4.6): the
+  radio mast left of the lighthouse, `REMOVE` = −1,000,000, gone after 8
+  seams; the first k seams in the original columns (a grid of column numbers
+  carved along with the picture); widening (4.3) by doubling them, then the
+  picture without the mast widened back to its size (Figure 12); the index
+  map of Section 5 (the first 128 seams, the rest 128) and `resize`, shown by
+  `multisize.html`, a page with a frame to drag and a slider, the picture
+  from the index map above, scaled below.
+- **Beyond the paper: forward energy** (Rubinstein, Shamir and Avidan,
+  »Improved Seam Carving for Video Retargeting«, SIGGRAPH 2008, Section 5.1,
+  read in the authors' copy at MIT): with e1 the left edge of the tower steps
+  out above the clouds after 112 seams (not yet after 80 on a 240-pixel
+  photo); with forward energy it stays straight. The costs C_L, C_U, C_R in a
+  drawing after their Figure 7 (letters a to e around p).
+- **Where both papers are silent:** ties (always the left column); the
+  border of e1; widening (4.3 averages with left and right, Section 5 keeps
+  the seam; ours keeps the pixel and inserts the rounded mean with its right
+  neighbour); for forward energy the first row (C_U), the border (a pixel
+  outside is replaced by the pixel itself) and the way back (the same sums as
+  M). With »outside counts 0« a seam along the left border costs nothing and
+  the program eats the picture from the side, into the tower (tried; a
+  reflection asks for it).
+- **Checks with exact numbers:** every value is a whole number. The sample
+  pictures of Poisson put every seam into column 0; the formulas here were
+  searched so that the seams wind through the middle and forward energy finds
+  another seam than e1 (asserted in the generator). 215 examples, the stages
+  `seam-narrow` (up to `carve_height`) and `seam-insert` (up to `resize`)
+  tell the chapters apart.
+- **Speed** (measured): `narrow` Python 2.8 s, Ruby 3.4 s, Dart 0.5 s;
+  `forward` Python 6.4 s, Ruby 6.5 s, Dart 0.3 s; `index` Python 3.1 s.
+- **The card:** the lighthouse (from 24 % to 95.5 % of the photo's width,
+  960 × 900) with the first 80 of 330 forward-energy seams in red, and the
+  photo after all 330. `bilder/teaser.py` computes it with numpy after the
+  rules of the solution and checks first that both choose the same seams.
+- **No person boxes:** no free photos of Avidan or Shamir on Commons.
+  **History box** »Content-Aware Scale«: Avidan at Adobe in the 2008 paper,
+  Adobe's non-exclusive licence from MERL and Photoshop CS4 (Wikipedia, a
+  review of November 2008 with the protection of skin tones), GIMP's Liquid
+  Rescale and ImageMagick's `-liquid-rescale`. Adobe's help page answers 403
+  to scripts: for the maintainer to check in a browser.
+- **Photo** (Wikimedia Commons): the lighthouse of De Cocksdorp on Texel,
+  Dietmar Rabich, 2026, CC BY-SA 4.0.
+
 ## The arc of every activity
 
 The same eight parts each time; the guidance gets thinner from paper to
@@ -598,10 +655,9 @@ licence.
   in the code, not yet looked at.
 - **Teasers from our own implementations**, rendered at full size by the
   code of the page, never pictures from the papers; 16:9 like every card.
-  Still needed besides the portraits: a wide photo with clear subjects
-  for seam carving (people on a beach or in a schoolyard, lots of sky;
-  generated or the maintainer’s), and a murmuration photo with a free
-  licence (Wikimedia Commons) for Reynolds.
+  Seam carving uses a free photo of a lighthouse (people on a beach did
+  not work: seams run through the beach chairs). Still open: a murmuration
+  photo with a free licence (Wikimedia Commons) for Reynolds.
 - Every activity: `curriculum:` (docs/lehrplan.md), `topics:`, a teacher
   note, `task-examples.yaml`; the /lehrplan graph is laid out again when
   the section enters the catalog.
@@ -614,7 +670,8 @@ licence.
    built; the maintainer looks at them.
 3. Pérez, Gangnet and Blake, »Poisson Image Editing« (2003): built; the
    maintainer looks at it.
-4. Next: Avidan and Shamir, »Seam Carving« (2007).
+4. Avidan and Shamir, »Seam Carving« (2007): built, the last of the eight;
+   the maintainer looks at it.
 
 ## Open
 

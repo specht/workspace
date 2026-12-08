@@ -605,6 +605,35 @@ content-aware-fill:
         quote: "Photoshop CS5 was launched on April 12, 2010."
   - text: Lies das Paper zu PatchMatch
     none: eine Einladung zum Lesen, der Link führt zur Seite des Papers bei der Princeton University
+content-aware-scale:
+  - text: Content-Aware Scale, Photoshop CS4, 2008
+    sources:
+      - url: https://en.wikipedia.org/wiki/Seam_carving
+        quote: "Adobe Systems acquired a non-exclusive license to seam carving technology from MERL, and implemented it as a feature in Photoshop CS4, where it is called Content Aware Scaling."
+      - url: https://www.provideocoalition.com/photoshop-cs4-has-some-amazing-new-features/
+        quote: "Content-aware Scaling, some may know it as “seam carving”, is a way that an image can be expanded horizontally or vertically (November 2, 2008)"
+  - text: Im Paper über Videos von 2008 steht Shai Avidan schon bei Adobe Systems; als die Arbeit begann, waren er und Ariel Shamir bei MERL
+    sources:
+      - url: https://people.csail.mit.edu/mrub/papers/vidret.pdf
+        quote: "Shai Avidan, Adobe Systems Inc. … Shamir and Avidan were researchers at MERL when this work began."
+  - text: Adobe erwarb von MERL eine Lizenz für Seam Carving und baute es in Photoshop CS4 ein, als »Content-Aware Scale«
+    sources:
+      - url: https://en.wikipedia.org/wiki/Seam_carving
+        quote: "Adobe Systems acquired a non-exclusive license to seam carving technology from MERL, and implemented it as a feature in Photoshop CS4, where it is called Content Aware Scaling."
+      - url: https://helpx.adobe.com/photoshop/using/content-aware-scaling.html
+        quote: "Content-Aware Scale (Adobe's help page; answers 403 to scripts, to be checked in a browser)"
+  - text: Eine Besprechung vom November 2008 erwähnt, dass man dort Hauttöne schützen kann, damit keine Naht durch einen Menschen läuft
+    sources:
+      - url: https://www.provideocoalition.com/photoshop-cs4-has-some-amazing-new-features/
+        quote: "There’s a control to allow you to protect skin tones, so it knows to not touch a person."
+  - text: Weil die Lizenz nicht exklusiv war, kann man Nähte auch in GIMP mit dem Plug-in Liquid Rescale entfernen und in ImageMagick mit -liquid-rescale
+    sources:
+      - url: https://en.wikipedia.org/wiki/Seam_carving
+        quote: "As the license is non-exclusive, other popular computer graphics applications (e. g. GIMP, digiKam, and ImageMagick) … Liquid Rescale, seam carving plug-in for GIMP"
+      - url: https://usage.imagemagick.org/resize/#liquid-rescale
+        quote: "magick logo_trimmed.jpg -liquid-rescale 75x100%\\! logo_lqr.jpg"
+  - text: Probier es mit einem eigenen Foto aus, nach den Beispielen von ImageMagick
+    none: eine Einladung zum Ausprobieren, der Link führt zu den Beispielen von ImageMagick
 healing-brush:
   - text: Healing Brush, Photoshop 7, 2002
     sources:

@@ -1,0 +1,1683 @@
+# Aufgaben zu »Seam Carving« (Journal Club 8: Avidan und Shamir 2007).
+# Erzeugt von bilder/make_tasks.py; die Texte dort ändern, nicht hier.
+format: 1
+activity: seam-carving
+tasks:
+  - id: vorhersage
+    title: Ein Drittel schmaler
+    prediction: true
+    prompt: |
+      Das Foto des Leuchtturms soll ein Drittel schmaler werden, ohne dass der
+      Leuchtturm dünner wird. Welche Idee verspricht am meisten?
+    check:
+      type: choice
+      options:
+        - In jeder Zeile ein Pixel weglassen, das sich kaum von seinen Nachbarn unterscheidet, auf einem zusammenhängenden Weg von oben nach unten, und das oft wiederholen
+        - Das ganze Foto auf zwei Drittel seiner Breite zusammendrücken
+        - Links und rechts je ein Sechstel abschneiden
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Dann wird der Leuchtturm genauso dünner wie alles andere.
+      - when: { picked: 2 }
+        say: Dann fehlen der Mast und das halbe Haus. Was am Rand liegt, ist beim Abschneiden immer weg, auch wenn es wichtig ist.
+
+  - id: figure-3
+    title: Figure 3
+    prompt: |
+      Lies den Abstract, die Introduction und Abschnitt 3 bis zu Gleichung (1)
+      und sieh dir Figure 2 und Figure 3 an. Welche Strategie behält am meisten
+      Energie, und warum nehmen Avidan und Shamir sie trotzdem nicht?
+    check:
+      type: choice
+      options:
+        - Überall die Pixel mit der kleinsten Energie wegzulassen, Figure 2 (f), aber dann hat jede Zeile eine andere Länge, und das Bild ist kein Rechteck mehr
+        - Nähte, Figure 2 (d), aber sie sind zu langsam
+        - Abschneiden, Figure 2 (b), aber dann fehlt der Rand
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Nähte behalten weniger Energie als (f) und (e). Avidan und Shamir nehmen sie, weil sie Energie und ein unversehrtes Bild am besten verbinden.
+      - when: { picked: 2 }
+        say: Abschneiden behält in Figure 3 am wenigsten Energie.
+
+  - id: energie
+    title: Die Energie
+    file: seam/seam.js
+    prompt: |
+      Schreib in `seam/seam.js` die Funktion `energy(picture)`: die Energie
+      \\(e\_1\\) aus Gleichung (1) für jedes Pixel, als Array von Zeilen mit ganzen
+      Zahlen. Die Energie eines Pixels ist `difference` zu seinem rechten
+      Nachbarn plus `difference` zu dem darunter. In der letzten Spalte nimm
+      statt des rechten den linken Nachbarn, in der letzten Zeile statt dem
+      darunter den darüber. Hat das Bild nur eine Spalte, fällt der erste Teil
+      weg, hat es nur eine Zeile, der zweite. Danach: Wähl in `index.html` »energy«.
+    hint: |
+      Zwei Schleifen, `y` außen, `x` innen. Der rechte Nachbar ist `picture[y][x + 1]`,
+      wenn `x + 1` kleiner ist als die Breite, sonst `picture[y][x - 1]`.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'energy([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]])'
+          expect: '[[69, 60, 0], [18, 120, 60]]'
+          say: 'In der letzten Spalte zählt der linke Nachbar, in der letzten Zeile der darüber.'
+        - call: 'energy([[[0, 0, 0], [9, 0, 0], [9, 0, 0]]])'
+          expect: '[[9, 0, 0]]'
+          say: 'Ein Bild mit nur einer Zeile hat keinen Nachbarn darunter oder darüber: Dieser Teil fällt weg.'
+        - call: 'energy([[[0, 0, 0]], [[40, 20, 0]], [[9, 0, 0]]])'
+          expect: '[[60], [51], [51]]'
+        - call: 'energy([[[40, 20, 0]]])'
+          expect: '[[0]]'
+          say: 'Ein einzelnes Pixel hat keine Nachbarn und die Energie 0.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = energy(s); r[0]'
+          expect: '[281, 358, 397, 308, 501, 490, 817, 384, 231, 362, 763, 600]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = energy(s); r[9]'
+          expect: '[480, 509, 474, 745, 812, 309, 286, 543, 446, 443, 732, 631]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib in `seam/seam.rb` die Funktion `energy(picture)`: die Energie
+        \\(e\_1\\) aus Gleichung (1) für jedes Pixel, als Array von Zeilen mit ganzen
+        Zahlen. Die Energie eines Pixels ist `difference` zu seinem rechten
+        Nachbarn plus `difference` zu dem darunter. In der letzten Spalte nimm
+        statt des rechten den linken Nachbarn, in der letzten Zeile statt dem
+        darunter den darüber. Hat das Bild nur eine Spalte, fällt der erste Teil
+        weg, hat es nur eine Zeile, der zweite. Danach: Führ `ruby run.rb energy` aus und öffne `result.png`.
+      hint: |
+        Zwei Schleifen, `y` außen, `x` innen. Der rechte Nachbar ist `picture[y][x + 1]`,
+        wenn `x + 1` kleiner ist als die Breite, sonst `picture[y][x - 1]`.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 'energy([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]])'
+            expect: '[[69, 60, 0], [18, 120, 60]]'
+            say: 'In der letzten Spalte zählt der linke Nachbar, in der letzten Zeile der darüber.'
+          - call: 'energy([[[0, 0, 0], [9, 0, 0], [9, 0, 0]]])'
+            expect: '[[9, 0, 0]]'
+            say: 'Ein Bild mit nur einer Zeile hat keinen Nachbarn darunter oder darüber: Dieser Teil fällt weg.'
+          - call: 'energy([[[0, 0, 0]], [[40, 20, 0]], [[9, 0, 0]]])'
+            expect: '[[60], [51], [51]]'
+          - call: 'energy([[[40, 20, 0]]])'
+            expect: '[[0]]'
+            say: 'Ein einzelnes Pixel hat keine Nachbarn und die Energie 0.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = energy(s); r[0]'
+            expect: '[281, 358, 397, 308, 501, 490, 817, 384, 231, 362, 763, 600]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = energy(s); r[9]'
+            expect: '[480, 509, 474, 745, 812, 309, 286, 543, 446, 443, 732, 631]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib in `seam/seam.py` die Funktion `energy(picture)`: die Energie
+        \\(e\_1\\) aus Gleichung (1) für jedes Pixel, als Liste von Zeilen mit ganzen
+        Zahlen. Die Energie eines Pixels ist `difference` zu seinem rechten
+        Nachbarn plus `difference` zu dem darunter. In der letzten Spalte nimm
+        statt des rechten den linken Nachbarn, in der letzten Zeile statt dem
+        darunter den darüber. Hat das Bild nur eine Spalte, fällt der erste Teil
+        weg, hat es nur eine Zeile, der zweite. Danach: Führ `python3 run.py energy` aus und öffne `result.png`.
+      hint: |
+        Zwei Schleifen, `y` außen, `x` innen. Der rechte Nachbar ist `picture[y][x + 1]`,
+        wenn `x + 1` kleiner ist als die Breite, sonst `picture[y][x - 1]`.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 'energy([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]])'
+            expect: '[[69, 60, 0], [18, 120, 60]]'
+            say: 'In der letzten Spalte zählt der linke Nachbar, in der letzten Zeile der darüber.'
+          - call: 'energy([[[0, 0, 0], [9, 0, 0], [9, 0, 0]]])'
+            expect: '[[9, 0, 0]]'
+            say: 'Ein Bild mit nur einer Zeile hat keinen Nachbarn darunter oder darüber: Dieser Teil fällt weg.'
+          - call: 'energy([[[0, 0, 0]], [[40, 20, 0]], [[9, 0, 0]]])'
+            expect: '[[60], [51], [51]]'
+          - call: 'energy([[[40, 20, 0]]])'
+            expect: '[[0]]'
+            say: 'Ein einzelnes Pixel hat keine Nachbarn und die Energie 0.'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = energy(s); r[0]'
+            expect: '[281, 358, 397, 308, 501, 490, 817, 384, 231, 362, 763, 600]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = energy(s); r[9]'
+            expect: '[480, 509, 474, 745, 812, 309, 286, 543, 446, 443, 732, 631]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib in `seam/seam.dart` die Funktion `energy(picture)`: die Energie
+        \\(e\_1\\) aus Gleichung (1) für jedes Pixel, als Liste von Zeilen mit ganzen
+        Zahlen. Die Energie eines Pixels ist `difference` zu seinem rechten
+        Nachbarn plus `difference` zu dem darunter. In der letzten Spalte nimm
+        statt des rechten den linken Nachbarn, in der letzten Zeile statt dem
+        darunter den darüber. Hat das Bild nur eine Spalte, fällt der erste Teil
+        weg, hat es nur eine Zeile, der zweite. Danach: Führ `dart run run.dart energy` aus und öffne `result.png`.
+      hint: |
+        Zwei Schleifen, `y` außen, `x` innen. Der rechte Nachbar ist `picture[y][x + 1]`,
+        wenn `x + 1` kleiner ist als die Breite, sonst `picture[y][x - 1]`.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'energy([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]])'
+            expect: '[[69, 60, 0], [18, 120, 60]]'
+            say: 'In der letzten Spalte zählt der linke Nachbar, in der letzten Zeile der darüber.'
+          - call: 'energy([[[0, 0, 0], [9, 0, 0], [9, 0, 0]]])'
+            expect: '[[9, 0, 0]]'
+            say: 'Ein Bild mit nur einer Zeile hat keinen Nachbarn darunter oder darüber: Dieser Teil fällt weg.'
+          - call: 'energy([[[0, 0, 0]], [[40, 20, 0]], [[9, 0, 0]]])'
+            expect: '[[60], [51], [51]]'
+          - call: 'energy([[[40, 20, 0]]])'
+            expect: '[[0]]'
+            say: 'Ein einzelnes Pixel hat keine Nachbarn und die Energie 0.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = energy(s); r[0]'
+            expect: '[281, 358, 397, 308, 501, 490, 817, 384, 231, 362, 763, 600]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = energy(s); r[9]'
+            expect: '[480, 509, 474, 745, 812, 309, 286, 543, 446, 443, 732, 631]'
+
+  - id: pixel-vorhersage
+    title: Das billigste Pixel jeder Zeile
+    prediction: true
+    prompt: |
+      Was passiert mit dem Leuchtturm, wenn in jeder Zeile die 112 Pixel mit
+      der kleinsten Energie wegfallen?
+    check:
+      type: choice
+      options:
+        - Er zerfällt in gegeneinander verschobene Streifen
+        - Er bleibt, wie er ist, weil nur Himmel und Gras wegfallen
+        - Er wird gleichmäßig dünner
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: In den Zeilen mit dem Turm gibt es links und rechts nicht überall 112 Pixel Himmel mit wenig Energie. Und jede Zeile verliert ihre Pixel in anderen Spalten.
+      - when: { picked: 2 }
+        say: Jede Zeile entscheidet für sich, ohne auf die Zeile darüber zu achten.
+
+  - id: einfach
+    title: Spalten und Pixel
+    file: seam/seam.js
+    prompt: |
+      Schreib zwei Strategien aus Figure 2. `removeColumns(picture, k)`,
+      Figure 2 (c): Rechne die Energie einmal aus, zähl sie für jede Spalte
+      zusammen und lass die `k` Spalten mit der kleinsten Summe weg, bei
+      gleicher Summe zuerst die linke. `removePixels(picture, k)`, Figure 2
+      (e): Lass in jeder Zeile die `k` Pixel mit der kleinsten Energie weg, bei
+      gleicher Energie zuerst das linke. Was übrig bleibt, behält seine
+      Reihenfolge. Danach: Wähl in `index.html` »columns«. Und dann `pixels`.
+    hint:
+      - |
+        Für die Spalten: eine Array `sums` mit einer Summe je Spalte. Sortier die
+        Spaltennummern nach ihrer Summe, bei gleicher Summe nach der Nummer, und nimm
+        die ersten `k`. Dann bau jede Zeile neu, ohne diese Spalten.
+      - |
+        Für die Pixel gilt dasselbe in jeder Zeile für sich, mit `e[y][x]` statt der
+        Summe.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'removeColumns([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 1)'
+          expect: '[[[0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [9, 0, 0], [9, 0, 0]]]'
+          say: 'Bei gleicher Summe fällt zuerst die linke Spalte weg.'
+        - call: 'removeColumns([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 3)'
+          expect: '[[[0, 0, 0]], [[0, 0, 0]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removeColumns(s, 4); [r.length, r[0].length]'
+          expect: '[10, 8]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removeColumns(s, 4); r[3]'
+          expect: '[[145, 22, 55], [185, 244, 195], [9, 108, 219], [89, 52, 243], [129, 246, 127], [169, 76, 11], [209, 54, 151], [249, 180, 35]]'
+        - call: 'removePixels([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 1)'
+          expect: '[[[0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [9, 0, 0], [9, 0, 0]]]'
+          say: 'Bei gleicher Energie fällt in jeder Zeile zuerst das linke Pixel weg.'
+        - call: 'removePixels([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], 1)'
+          expect: '[[[0, 0, 0], [40, 20, 0]], [[0, 0, 0], [40, 20, 0]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removePixels(s, 4); r[3]'
+          expect: '[[105, 204, 171], [145, 22, 55], [185, 244, 195], [225, 102, 79], [89, 52, 243], [129, 246, 127], [249, 180, 35], [33, 198, 175]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removePixels(s, 4); r[8]'
+          expect: '[[24, 32, 192], [238, 106, 231], [196, 72, 14], [112, 192, 92], [28, 136, 170], [200, 160, 248], [158, 138, 31], [116, 8, 70]]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib zwei Strategien aus Figure 2. `remove_columns(picture, k)`,
+        Figure 2 (c): Rechne die Energie einmal aus, zähl sie für jede Spalte
+        zusammen und lass die `k` Spalten mit der kleinsten Summe weg, bei
+        gleicher Summe zuerst die linke. `remove_pixels(picture, k)`, Figure 2
+        (e): Lass in jeder Zeile die `k` Pixel mit der kleinsten Energie weg, bei
+        gleicher Energie zuerst das linke. Was übrig bleibt, behält seine
+        Reihenfolge. Danach: Führ `ruby run.rb columns` aus und öffne `result.png`. Und dann `pixels`.
+      hint:
+        - |
+          Für die Spalten: eine Array `sums` mit einer Summe je Spalte. Sortier die
+          Spaltennummern nach ihrer Summe, bei gleicher Summe nach der Nummer, und nimm
+          die ersten `k`. Dann bau jede Zeile neu, ohne diese Spalten.
+        - |
+          Für die Pixel gilt dasselbe in jeder Zeile für sich, mit `e[y][x]` statt der
+          Summe.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 'remove_columns([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 1)'
+            expect: '[[[0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [9, 0, 0], [9, 0, 0]]]'
+            say: 'Bei gleicher Summe fällt zuerst die linke Spalte weg.'
+          - call: 'remove_columns([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 3)'
+            expect: '[[[0, 0, 0]], [[0, 0, 0]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_columns(s, 4); [r.size, r[0].size]'
+            expect: '[10, 8]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_columns(s, 4); r[3]'
+            expect: '[[145, 22, 55], [185, 244, 195], [9, 108, 219], [89, 52, 243], [129, 246, 127], [169, 76, 11], [209, 54, 151], [249, 180, 35]]'
+          - call: 'remove_pixels([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 1)'
+            expect: '[[[0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [9, 0, 0], [9, 0, 0]]]'
+            say: 'Bei gleicher Energie fällt in jeder Zeile zuerst das linke Pixel weg.'
+          - call: 'remove_pixels([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], 1)'
+            expect: '[[[0, 0, 0], [40, 20, 0]], [[0, 0, 0], [40, 20, 0]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_pixels(s, 4); r[3]'
+            expect: '[[105, 204, 171], [145, 22, 55], [185, 244, 195], [225, 102, 79], [89, 52, 243], [129, 246, 127], [249, 180, 35], [33, 198, 175]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_pixels(s, 4); r[8]'
+            expect: '[[24, 32, 192], [238, 106, 231], [196, 72, 14], [112, 192, 92], [28, 136, 170], [200, 160, 248], [158, 138, 31], [116, 8, 70]]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib zwei Strategien aus Figure 2. `remove_columns(picture, k)`,
+        Figure 2 (c): Rechne die Energie einmal aus, zähl sie für jede Spalte
+        zusammen und lass die `k` Spalten mit der kleinsten Summe weg, bei
+        gleicher Summe zuerst die linke. `remove_pixels(picture, k)`, Figure 2
+        (e): Lass in jeder Zeile die `k` Pixel mit der kleinsten Energie weg, bei
+        gleicher Energie zuerst das linke. Was übrig bleibt, behält seine
+        Reihenfolge. Danach: Führ `python3 run.py columns` aus und öffne `result.png`. Und dann `pixels`.
+      hint:
+        - |
+          Für die Spalten: eine Liste `sums` mit einer Summe je Spalte. Sortier die
+          Spaltennummern nach ihrer Summe, bei gleicher Summe nach der Nummer, und nimm
+          die ersten `k`. Dann bau jede Zeile neu, ohne diese Spalten.
+        - |
+          Für die Pixel gilt dasselbe in jeder Zeile für sich, mit `e[y][x]` statt der
+          Summe.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 'remove_columns([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 1)'
+            expect: '[[[0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [9, 0, 0], [9, 0, 0]]]'
+            say: 'Bei gleicher Summe fällt zuerst die linke Spalte weg.'
+          - call: 'remove_columns([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 3)'
+            expect: '[[[0, 0, 0]], [[0, 0, 0]]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_columns(s, 4); [len(r), len(r[0])]'
+            expect: '[10, 8]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_columns(s, 4); r[3]'
+            expect: '[[145, 22, 55], [185, 244, 195], [9, 108, 219], [89, 52, 243], [129, 246, 127], [169, 76, 11], [209, 54, 151], [249, 180, 35]]'
+          - call: 'remove_pixels([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 1)'
+            expect: '[[[0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [9, 0, 0], [9, 0, 0]]]'
+            say: 'Bei gleicher Energie fällt in jeder Zeile zuerst das linke Pixel weg.'
+          - call: 'remove_pixels([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], 1)'
+            expect: '[[[0, 0, 0], [40, 20, 0]], [[0, 0, 0], [40, 20, 0]]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_pixels(s, 4); r[3]'
+            expect: '[[105, 204, 171], [145, 22, 55], [185, 244, 195], [225, 102, 79], [89, 52, 243], [129, 246, 127], [249, 180, 35], [33, 198, 175]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_pixels(s, 4); r[8]'
+            expect: '[[24, 32, 192], [238, 106, 231], [196, 72, 14], [112, 192, 92], [28, 136, 170], [200, 160, 248], [158, 138, 31], [116, 8, 70]]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib zwei Strategien aus Figure 2. `removeColumns(picture, k)`,
+        Figure 2 (c): Rechne die Energie einmal aus, zähl sie für jede Spalte
+        zusammen und lass die `k` Spalten mit der kleinsten Summe weg, bei
+        gleicher Summe zuerst die linke. `removePixels(picture, k)`, Figure 2
+        (e): Lass in jeder Zeile die `k` Pixel mit der kleinsten Energie weg, bei
+        gleicher Energie zuerst das linke. Was übrig bleibt, behält seine
+        Reihenfolge. Danach: Führ `dart run run.dart columns` aus und öffne `result.png`. Und dann `pixels`.
+      hint:
+        - |
+          Für die Spalten: eine Liste `sums` mit einer Summe je Spalte. Sortier die
+          Spaltennummern nach ihrer Summe, bei gleicher Summe nach der Nummer, und nimm
+          die ersten `k`. Dann bau jede Zeile neu, ohne diese Spalten.
+        - |
+          Für die Pixel gilt dasselbe in jeder Zeile für sich, mit `e[y][x]` statt der
+          Summe.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'removeColumns([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 1)'
+            expect: '[[[0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [9, 0, 0], [9, 0, 0]]]'
+            say: 'Bei gleicher Summe fällt zuerst die linke Spalte weg.'
+          - call: 'removeColumns([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 3)'
+            expect: '[[[0, 0, 0]], [[0, 0, 0]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removeColumns(s, 4); [r.length, r[0].length]'
+            expect: '[10, 8]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removeColumns(s, 4); r[3]'
+            expect: '[[145, 22, 55], [185, 244, 195], [9, 108, 219], [89, 52, 243], [129, 246, 127], [169, 76, 11], [209, 54, 151], [249, 180, 35]]'
+          - call: 'removePixels([[[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [0, 0, 0], [9, 0, 0], [9, 0, 0]]], 1)'
+            expect: '[[[0, 0, 0], [9, 0, 0], [9, 0, 0]], [[0, 0, 0], [9, 0, 0], [9, 0, 0]]]'
+            say: 'Bei gleicher Energie fällt in jeder Zeile zuerst das linke Pixel weg.'
+          - call: 'removePixels([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], 1)'
+            expect: '[[[0, 0, 0], [40, 20, 0]], [[0, 0, 0], [40, 20, 0]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removePixels(s, 4); r[3]'
+            expect: '[[105, 204, 171], [145, 22, 55], [185, 244, 195], [225, 102, 79], [89, 52, 243], [129, 246, 127], [249, 180, 35], [33, 198, 175]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removePixels(s, 4); r[8]'
+            expect: '[[24, 32, 192], [238, 106, 231], [196, 72, 14], [112, 192, 92], [28, 136, 170], [200, 160, 248], [158, 138, 31], [116, 8, 70]]'
+
+  - id: kumuliert
+    title: Die billigsten Wege
+    file: seam/seam.js
+    prompt: |
+      Schreib `cumulative(e)` nach der Gleichung für \\(M\\) in Abschnitt 3: Die
+      erste Zeile ist die erste Zeile von `e`. Danach ist `M[y][x]` der Wert
+      `e[y][x]` plus der kleinste der drei Werte darüber, `M[y - 1][x - 1]`,
+      `M[y - 1][x]` und `M[y - 1][x + 1]`, soweit sie im Bild liegen.
+    hint: |
+      Das ist dieselbe Rechnung wie `cumulative` in Image Quilting, nur über das
+      ganze Bild. Am Rand gibt es über einem Wert nur zwei: links von Spalte 0 und
+      rechts von der letzten Spalte liegt nichts.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'cumulative([[3, 5, 2, 6, 4, 7], [6, 1, 8, 3, 5, 2], [4, 7, 2, 9, 1, 6], [8, 3, 6, 2, 7, 5], [5, 9, 1, 4, 8, 3]])'
+          expect: '[[3, 5, 2, 6, 4, 7], [9, 3, 10, 5, 9, 6], [7, 10, 5, 14, 6, 12], [15, 8, 11, 7, 13, 11], [13, 17, 8, 11, 15, 14]]'
+        - call: 'cumulative([[3, 1, 2]])'
+          expect: '[[3, 1, 2]]'
+          say: 'Hat `e` nur eine Zeile, ist M diese Zeile.'
+        - call: 'cumulative([[2], [5], [1]])'
+          expect: '[[2], [7], [8]]'
+          say: 'In einer einzigen Spalte gibt es über jedem Wert nur einen.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = cumulative(energy(s)); r[9]'
+          expect: '[4407, 4111, 3987, 4258, 4325, 3907, 3884, 4266, 4169, 4182, 4471, 4583]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `cumulative(e)` nach der Gleichung für \\(M\\) in Abschnitt 3: Die
+        erste Zeile ist die erste Zeile von `e`. Danach ist `m[y][x]` der Wert
+        `e[y][x]` plus der kleinste der drei Werte darüber, `m[y - 1][x - 1]`,
+        `m[y - 1][x]` und `m[y - 1][x + 1]`, soweit sie im Bild liegen.
+      hint: |
+        Das ist dieselbe Rechnung wie `cumulative` in Image Quilting, nur über das
+        ganze Bild. Am Rand gibt es über einem Wert nur zwei: links von Spalte 0 und
+        rechts von der letzten Spalte liegt nichts.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 'cumulative([[3, 5, 2, 6, 4, 7], [6, 1, 8, 3, 5, 2], [4, 7, 2, 9, 1, 6], [8, 3, 6, 2, 7, 5], [5, 9, 1, 4, 8, 3]])'
+            expect: '[[3, 5, 2, 6, 4, 7], [9, 3, 10, 5, 9, 6], [7, 10, 5, 14, 6, 12], [15, 8, 11, 7, 13, 11], [13, 17, 8, 11, 15, 14]]'
+          - call: 'cumulative([[3, 1, 2]])'
+            expect: '[[3, 1, 2]]'
+            say: 'Hat `e` nur eine Zeile, ist M diese Zeile.'
+          - call: 'cumulative([[2], [5], [1]])'
+            expect: '[[2], [7], [8]]'
+            say: 'In einer einzigen Spalte gibt es über jedem Wert nur einen.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = cumulative(energy(s)); r[9]'
+            expect: '[4407, 4111, 3987, 4258, 4325, 3907, 3884, 4266, 4169, 4182, 4471, 4583]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `cumulative(e)` nach der Gleichung für \\(M\\) in Abschnitt 3: Die
+        erste Zeile ist die erste Zeile von `e`. Danach ist `M[y][x]` der Wert
+        `e[y][x]` plus der kleinste der drei Werte darüber, `M[y - 1][x - 1]`,
+        `M[y - 1][x]` und `M[y - 1][x + 1]`, soweit sie im Bild liegen.
+      hint: |
+        Das ist dieselbe Rechnung wie `cumulative` in Image Quilting, nur über das
+        ganze Bild. Am Rand gibt es über einem Wert nur zwei: links von Spalte 0 und
+        rechts von der letzten Spalte liegt nichts.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 'cumulative([[3, 5, 2, 6, 4, 7], [6, 1, 8, 3, 5, 2], [4, 7, 2, 9, 1, 6], [8, 3, 6, 2, 7, 5], [5, 9, 1, 4, 8, 3]])'
+            expect: '[[3, 5, 2, 6, 4, 7], [9, 3, 10, 5, 9, 6], [7, 10, 5, 14, 6, 12], [15, 8, 11, 7, 13, 11], [13, 17, 8, 11, 15, 14]]'
+          - call: 'cumulative([[3, 1, 2]])'
+            expect: '[[3, 1, 2]]'
+            say: 'Hat `e` nur eine Zeile, ist M diese Zeile.'
+          - call: 'cumulative([[2], [5], [1]])'
+            expect: '[[2], [7], [8]]'
+            say: 'In einer einzigen Spalte gibt es über jedem Wert nur einen.'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = cumulative(energy(s)); r[9]'
+            expect: '[4407, 4111, 3987, 4258, 4325, 3907, 3884, 4266, 4169, 4182, 4471, 4583]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `cumulative(e)` nach der Gleichung für \\(M\\) in Abschnitt 3: Die
+        erste Zeile ist die erste Zeile von `e`. Danach ist `m[y][x]` der Wert
+        `e[y][x]` plus der kleinste der drei Werte darüber, `m[y - 1][x - 1]`,
+        `m[y - 1][x]` und `m[y - 1][x + 1]`, soweit sie im Bild liegen.
+      hint: |
+        Das ist dieselbe Rechnung wie `cumulative` in Image Quilting, nur über das
+        ganze Bild. Am Rand gibt es über einem Wert nur zwei: links von Spalte 0 und
+        rechts von der letzten Spalte liegt nichts.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'cumulative([[3, 5, 2, 6, 4, 7], [6, 1, 8, 3, 5, 2], [4, 7, 2, 9, 1, 6], [8, 3, 6, 2, 7, 5], [5, 9, 1, 4, 8, 3]])'
+            expect: '[[3, 5, 2, 6, 4, 7], [9, 3, 10, 5, 9, 6], [7, 10, 5, 14, 6, 12], [15, 8, 11, 7, 13, 11], [13, 17, 8, 11, 15, 14]]'
+          - call: 'cumulative([[3, 1, 2]])'
+            expect: '[[3, 1, 2]]'
+            say: 'Hat `e` nur eine Zeile, ist M diese Zeile.'
+          - call: 'cumulative([[2], [5], [1]])'
+            expect: '[[2], [7], [8]]'
+            say: 'In einer einzigen Spalte gibt es über jedem Wert nur einen.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = cumulative(energy(s)); r[9]'
+            expect: '[4407, 4111, 3987, 4258, 4325, 3907, 3884, 4266, 4169, 4182, 4471, 4583]'
+
+  - id: naht
+    title: Die billigste Naht
+    file: seam/seam.js
+    prompt: |
+      Schreib `seam(M)`: die billigste Naht als Array der Spalten, von der
+      obersten bis zur untersten Zeile. Sie endet in der letzten Zeile beim
+      kleinsten Wert von \\(M\\). Von dort geht sie Zeile für Zeile nach oben, jedes
+      Mal zum kleinsten der höchstens drei Werte direkt darüber. Bei Gleichstand
+      nimm immer die linke Spalte. Danach: Wähl in `index.html` »seam«.
+    hint: |
+      Wie `cut` in Image Quilting. Beginn mit der Spalte des kleinsten Werts der
+      letzten Zeile, füg die Spalten von unten nach oben an und dreh die Array am
+      Ende um.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'seam(cumulative([[3, 5, 2, 6, 4, 7], [6, 1, 8, 3, 5, 2], [4, 7, 2, 9, 1, 6], [8, 3, 6, 2, 7, 5], [5, 9, 1, 4, 8, 3]]))'
+          expect: '[2, 1, 2, 3, 2]'
+        - call: 'seam([[1, 1, 2], [3, 2, 2]])'
+          expect: '[0, 1]'
+          say: 'Bei Gleichstand gewinnt die linke Spalte, unten wie auf dem Weg nach oben.'
+        - call: 'seam([[5, 0, 9, 9], [9, 9, 9, 1]])'
+          expect: '[2, 3]'
+          say: 'Der Weg darf nur eine Spalte weit nach links oder rechts gehen: Von Spalte 3 erreicht er Spalte 1 nicht.'
+        - call: 'seam([[4], [6]])'
+          expect: '[0, 0]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); seam(cumulative(energy(s)))'
+          expect: '[7, 6, 5, 4, 3, 2, 3, 4, 5, 6]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `seam(m)`: die billigste Naht als Array der Spalten, von der
+        obersten bis zur untersten Zeile. Sie endet in der letzten Zeile beim
+        kleinsten Wert von \\(M\\). Von dort geht sie Zeile für Zeile nach oben, jedes
+        Mal zum kleinsten der höchstens drei Werte direkt darüber. Bei Gleichstand
+        nimm immer die linke Spalte. Danach: Führ `ruby run.rb seam` aus und öffne `result.png`.
+      hint: |
+        Wie `cut` in Image Quilting. Beginn mit der Spalte des kleinsten Werts der
+        letzten Zeile, füg die Spalten von unten nach oben an und dreh die Array am
+        Ende um.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 'seam(cumulative([[3, 5, 2, 6, 4, 7], [6, 1, 8, 3, 5, 2], [4, 7, 2, 9, 1, 6], [8, 3, 6, 2, 7, 5], [5, 9, 1, 4, 8, 3]]))'
+            expect: '[2, 1, 2, 3, 2]'
+          - call: 'seam([[1, 1, 2], [3, 2, 2]])'
+            expect: '[0, 1]'
+            say: 'Bei Gleichstand gewinnt die linke Spalte, unten wie auf dem Weg nach oben.'
+          - call: 'seam([[5, 0, 9, 9], [9, 9, 9, 1]])'
+            expect: '[2, 3]'
+            say: 'Der Weg darf nur eine Spalte weit nach links oder rechts gehen: Von Spalte 3 erreicht er Spalte 1 nicht.'
+          - call: 'seam([[4], [6]])'
+            expect: '[0, 0]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; seam(cumulative(energy(s)))'
+            expect: '[7, 6, 5, 4, 3, 2, 3, 4, 5, 6]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `seam(M)`: die billigste Naht als Liste der Spalten, von der
+        obersten bis zur untersten Zeile. Sie endet in der letzten Zeile beim
+        kleinsten Wert von \\(M\\). Von dort geht sie Zeile für Zeile nach oben, jedes
+        Mal zum kleinsten der höchstens drei Werte direkt darüber. Bei Gleichstand
+        nimm immer die linke Spalte. Danach: Führ `python3 run.py seam` aus und öffne `result.png`.
+      hint: |
+        Wie `cut` in Image Quilting. Beginn mit der Spalte des kleinsten Werts der
+        letzten Zeile, füg die Spalten von unten nach oben an und dreh die Liste am
+        Ende um.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 'seam(cumulative([[3, 5, 2, 6, 4, 7], [6, 1, 8, 3, 5, 2], [4, 7, 2, 9, 1, 6], [8, 3, 6, 2, 7, 5], [5, 9, 1, 4, 8, 3]]))'
+            expect: '[2, 1, 2, 3, 2]'
+          - call: 'seam([[1, 1, 2], [3, 2, 2]])'
+            expect: '[0, 1]'
+            say: 'Bei Gleichstand gewinnt die linke Spalte, unten wie auf dem Weg nach oben.'
+          - call: 'seam([[5, 0, 9, 9], [9, 9, 9, 1]])'
+            expect: '[2, 3]'
+            say: 'Der Weg darf nur eine Spalte weit nach links oder rechts gehen: Von Spalte 3 erreicht er Spalte 1 nicht.'
+          - call: 'seam([[4], [6]])'
+            expect: '[0, 0]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; seam(cumulative(energy(s)))'
+            expect: '[7, 6, 5, 4, 3, 2, 3, 4, 5, 6]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `seam(m)`: die billigste Naht als Liste der Spalten, von der
+        obersten bis zur untersten Zeile. Sie endet in der letzten Zeile beim
+        kleinsten Wert von \\(M\\). Von dort geht sie Zeile für Zeile nach oben, jedes
+        Mal zum kleinsten der höchstens drei Werte direkt darüber. Bei Gleichstand
+        nimm immer die linke Spalte. Danach: Führ `dart run run.dart seam` aus und öffne `result.png`.
+      hint: |
+        Wie `cut` in Image Quilting. Beginn mit der Spalte des kleinsten Werts der
+        letzten Zeile, füg die Spalten von unten nach oben an und dreh die Liste am
+        Ende um.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'seam(cumulative([[3, 5, 2, 6, 4, 7], [6, 1, 8, 3, 5, 2], [4, 7, 2, 9, 1, 6], [8, 3, 6, 2, 7, 5], [5, 9, 1, 4, 8, 3]]))'
+            expect: '[2, 1, 2, 3, 2]'
+          - call: 'seam([[1, 1, 2], [3, 2, 2]])'
+            expect: '[0, 1]'
+            say: 'Bei Gleichstand gewinnt die linke Spalte, unten wie auf dem Weg nach oben.'
+          - call: 'seam([[5, 0, 9, 9], [9, 9, 9, 1]])'
+            expect: '[2, 3]'
+            say: 'Der Weg darf nur eine Spalte weit nach links oder rechts gehen: Von Spalte 3 erreicht er Spalte 1 nicht.'
+          - call: 'seam([[4], [6]])'
+            expect: '[0, 0]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); seam(cumulative(energy(s)))'
+            expect: '[7, 6, 5, 4, 3, 2, 3, 4, 5, 6]'
+
+  - id: entfernen
+    title: Eine Naht entfernen
+    file: seam/seam.js
+    prompt: |
+      Schreib `removeSeam(grid, path)`: ein neues Raster, in dem jede Zeile
+      `y` das Element in Spalte `path[y]` verloren hat. `grid` kann ein Bild
+      sein, aber auch eine Array von Zeilen mit Zahlen oder eine Maske; die
+      Funktion soll mit allem gehen und `grid` selbst nicht verändern.
+    hint: |
+      Jede neue Zeile besteht aus den Elementen vor `path[y]` und denen danach.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'removeSeam([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], [0, 2, 3])'
+          expect: '[[2, 3, 4], [5, 6, 8], [9, 10, 11]]'
+        - call: 'removeSeam([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], [1, 0])'
+          expect: '[[[0, 0, 0], [40, 20, 0]], [[0, 0, 0], [40, 20, 0]]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removeSeam(s, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); r[9]'
+          expect: '[[59, 100, 3], [103, 174, 73], [147, 140, 143], [191, 254, 213], [235, 4, 27], [23, 158, 97], [67, 204, 167], [111, 142, 237], [155, 228, 51], [243, 76, 191], [31, 94, 5]]'
+        - call: 'const m = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]; removeSeam(m, [1, 1, 1]); m'
+          expect: '[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]'
+          say: 'Gib ein neues Raster zurück und lass `grid` selbst, wie es ist.'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `remove_seam(grid, path)`: ein neues Raster, in dem jede Zeile
+        `y` das Element in Spalte `path[y]` verloren hat. `grid` kann ein Bild
+        sein, aber auch eine Array von Zeilen mit Zahlen oder eine Maske; die
+        Funktion soll mit allem gehen und `grid` selbst nicht verändern.
+      hint: |
+        Jede neue Zeile besteht aus den Elementen vor `path[y]` und denen danach.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 'remove_seam([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], [0, 2, 3])'
+            expect: '[[2, 3, 4], [5, 6, 8], [9, 10, 11]]'
+          - call: 'remove_seam([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], [1, 0])'
+            expect: '[[[0, 0, 0], [40, 20, 0]], [[0, 0, 0], [40, 20, 0]]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_seam(s, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); r[9]'
+            expect: '[[59, 100, 3], [103, 174, 73], [147, 140, 143], [191, 254, 213], [235, 4, 27], [23, 158, 97], [67, 204, 167], [111, 142, 237], [155, 228, 51], [243, 76, 191], [31, 94, 5]]'
+          - call: 'm = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]; remove_seam(m, [1, 1, 1]); m'
+            expect: '[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]'
+            say: 'Gib ein neues Raster zurück und lass `grid` selbst, wie es ist.'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `remove_seam(grid, path)`: ein neues Raster, in dem jede Zeile
+        `y` das Element in Spalte `path[y]` verloren hat. `grid` kann ein Bild
+        sein, aber auch eine Liste von Zeilen mit Zahlen oder eine Maske; die
+        Funktion soll mit allem gehen und `grid` selbst nicht verändern.
+      hint: |
+        Jede neue Zeile besteht aus den Elementen vor `path[y]` und denen danach.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 'remove_seam([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], [0, 2, 3])'
+            expect: '[[2, 3, 4], [5, 6, 8], [9, 10, 11]]'
+          - call: 'remove_seam([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], [1, 0])'
+            expect: '[[[0, 0, 0], [40, 20, 0]], [[0, 0, 0], [40, 20, 0]]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_seam(s, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); r[9]'
+            expect: '[[59, 100, 3], [103, 174, 73], [147, 140, 143], [191, 254, 213], [235, 4, 27], [23, 158, 97], [67, 204, 167], [111, 142, 237], [155, 228, 51], [243, 76, 191], [31, 94, 5]]'
+          - call: 'm = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]; remove_seam(m, [1, 1, 1]); m'
+            expect: '[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]'
+            say: 'Gib ein neues Raster zurück und lass `grid` selbst, wie es ist.'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `removeSeam(grid, path)`: ein neues Raster, in dem jede Zeile
+        `y` das Element in Spalte `path[y]` verloren hat. `grid` kann ein Bild
+        sein, aber auch eine Liste von Zeilen mit Zahlen oder eine Maske; die
+        Funktion soll mit allem gehen und `grid` selbst nicht verändern.
+      hint: |
+        Jede neue Zeile besteht aus den Elementen vor `path[y]` und denen danach.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'removeSeam([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], [0, 2, 3])'
+            expect: '[[2, 3, 4], [5, 6, 8], [9, 10, 11]]'
+          - call: 'removeSeam([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], [1, 0])'
+            expect: '[[[0, 0, 0], [40, 20, 0]], [[0, 0, 0], [40, 20, 0]]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removeSeam(s, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); r[9]'
+            expect: '[[59, 100, 3], [103, 174, 73], [147, 140, 143], [191, 254, 213], [235, 4, 27], [23, 158, 97], [67, 204, 167], [111, 142, 237], [155, 228, 51], [243, 76, 191], [31, 94, 5]]'
+          - call: 'final m = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]; removeSeam(m, [1, 1, 1]); m'
+            expect: '[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]'
+            say: 'Gib ein neues Raster zurück und lass `grid` selbst, wie es ist.'
+
+  - id: schmaler
+    title: Schmaler
+    file: seam/seam.js
+    prompt: |
+      Schreib `carve(picture, k)` nach Abschnitt 4.1: `k`-mal die Energie
+      berechnen, die billigste Naht suchen und sie entfernen. Gib das schmalere
+      Bild zurück. Danach: Wähl in `index.html` »narrow«.
+    hint: |
+      Eine Schleife: `removeSeam(picture, seam(cumulative(energy(picture))))`.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = carve(s, 3); [r.length, r[0].length]'
+          expect: '[10, 9]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = carve(s, 3); r[0]'
+          expect: '[[38, 74, 47], [76, 40, 94], [114, 154, 141], [152, 160, 188], [190, 58, 235], [228, 104, 26], [86, 106, 167], [124, 232, 214], [162, 250, 5]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = carve(s, 3); r[7]'
+          expect: '[[245, 220, 163], [245, 4, 179], [117, 118, 187], [117, 22, 203], [245, 68, 211], [117, 6, 219], [117, 70, 235], [245, 196, 243], [117, 214, 251]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = carve(s, 0); r[5]'
+          expect: '[[175, 84, 219], [131, 158, 165], [87, 124, 111], [43, 238, 57], [255, 244, 3], [211, 142, 205], [167, 188, 151], [123, 126, 97], [79, 212, 43], [35, 190, 245], [247, 60, 191], [203, 78, 137]]'
+          say: 'Mit `k` 0 bleibt das Bild, wie es ist.'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `carve(picture, k)` nach Abschnitt 4.1: `k`-mal die Energie
+        berechnen, die billigste Naht suchen und sie entfernen. Gib das schmalere
+        Bild zurück. Danach: Führ `ruby run.rb narrow` aus und öffne `result.png`.
+      hint: |
+        Eine Schleife: `remove_seam(picture, seam(cumulative(energy(picture))))`.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = carve(s, 3); [r.size, r[0].size]'
+            expect: '[10, 9]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = carve(s, 3); r[0]'
+            expect: '[[38, 74, 47], [76, 40, 94], [114, 154, 141], [152, 160, 188], [190, 58, 235], [228, 104, 26], [86, 106, 167], [124, 232, 214], [162, 250, 5]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = carve(s, 3); r[7]'
+            expect: '[[245, 220, 163], [245, 4, 179], [117, 118, 187], [117, 22, 203], [245, 68, 211], [117, 6, 219], [117, 70, 235], [245, 196, 243], [117, 214, 251]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = carve(s, 0); r[5]'
+            expect: '[[175, 84, 219], [131, 158, 165], [87, 124, 111], [43, 238, 57], [255, 244, 3], [211, 142, 205], [167, 188, 151], [123, 126, 97], [79, 212, 43], [35, 190, 245], [247, 60, 191], [203, 78, 137]]'
+            say: 'Mit `k` 0 bleibt das Bild, wie es ist.'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `carve(picture, k)` nach Abschnitt 4.1: `k`-mal die Energie
+        berechnen, die billigste Naht suchen und sie entfernen. Gib das schmalere
+        Bild zurück. Danach: Führ `python3 run.py narrow` aus und öffne `result.png`.
+      hint: |
+        Eine Schleife: `remove_seam(picture, seam(cumulative(energy(picture))))`.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = carve(s, 3); [len(r), len(r[0])]'
+            expect: '[10, 9]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = carve(s, 3); r[0]'
+            expect: '[[38, 74, 47], [76, 40, 94], [114, 154, 141], [152, 160, 188], [190, 58, 235], [228, 104, 26], [86, 106, 167], [124, 232, 214], [162, 250, 5]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = carve(s, 3); r[7]'
+            expect: '[[245, 220, 163], [245, 4, 179], [117, 118, 187], [117, 22, 203], [245, 68, 211], [117, 6, 219], [117, 70, 235], [245, 196, 243], [117, 214, 251]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = carve(s, 0); r[5]'
+            expect: '[[175, 84, 219], [131, 158, 165], [87, 124, 111], [43, 238, 57], [255, 244, 3], [211, 142, 205], [167, 188, 151], [123, 126, 97], [79, 212, 43], [35, 190, 245], [247, 60, 191], [203, 78, 137]]'
+            say: 'Mit `k` 0 bleibt das Bild, wie es ist.'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `carve(picture, k)` nach Abschnitt 4.1: `k`-mal die Energie
+        berechnen, die billigste Naht suchen und sie entfernen. Gib das schmalere
+        Bild zurück. Danach: Führ `dart run run.dart narrow` aus und öffne `result.png`.
+      hint: |
+        Eine Schleife: `removeSeam(picture, seam(cumulative(energy(picture))))`.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = carve(s, 3); [r.length, r[0].length]'
+            expect: '[10, 9]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = carve(s, 3); r[0]'
+            expect: '[[38, 74, 47], [76, 40, 94], [114, 154, 141], [152, 160, 188], [190, 58, 235], [228, 104, 26], [86, 106, 167], [124, 232, 214], [162, 250, 5]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = carve(s, 3); r[7]'
+            expect: '[[245, 220, 163], [245, 4, 179], [117, 118, 187], [117, 22, 203], [245, 68, 211], [117, 6, 219], [117, 70, 235], [245, 196, 243], [117, 214, 251]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = carve(s, 0); r[5]'
+            expect: '[[175, 84, 219], [131, 158, 165], [87, 124, 111], [43, 238, 57], [255, 244, 3], [211, 142, 205], [167, 188, 151], [123, 126, 97], [79, 212, 43], [35, 190, 245], [247, 60, 191], [203, 78, 137]]'
+            say: 'Mit `k` 0 bleibt das Bild, wie es ist.'
+
+  - id: quer
+    title: Niedriger
+    file: seam/seam.js
+    prompt: |
+      Schreib `transpose(grid)`, das Zeilen und Spalten vertauscht:
+      `transpose(grid)[x][y]` ist `grid[y][x]`. Dann `carveHeight(picture, k)`:
+      das Bild um `k` waagerechte Nähte niedriger, mit `carve` auf dem gedrehten
+      Bild. Danach: Wähl in `index.html` »lower«.
+    hint: |
+      `transpose` hat so viele Zeilen, wie `grid` Spalten hat. Für `carveHeight`
+      drehst du das Bild, rufst `carve` auf und drehst das Ergebnis zurück.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'transpose([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]])'
+          expect: '[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]'
+        - call: 'transpose([[7, 8]])'
+          expect: '[[7], [8]]'
+          say: 'Aus einer Zeile mit zwei Zahlen werden zwei Zeilen mit einer.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = carveHeight(s, 2); [r.length, r[0].length]'
+          expect: '[8, 12]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = carveHeight(s, 2); r[4]'
+          expect: '[[175, 84, 219], [252, 226, 149], [38, 192, 126], [43, 238, 57], [255, 244, 3], [211, 142, 205], [167, 188, 151], [123, 126, 97], [79, 212, 43], [35, 190, 245], [118, 128, 198], [160, 146, 175]]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `transpose(grid)`, das Zeilen und Spalten vertauscht:
+        `transpose(grid)[x][y]` ist `grid[y][x]`. Dann `carve_height(picture, k)`:
+        das Bild um `k` waagerechte Nähte niedriger, mit `carve` auf dem gedrehten
+        Bild. Danach: Führ `ruby run.rb lower` aus und öffne `result.png`.
+      hint: |
+        `transpose` hat so viele Zeilen, wie `grid` Spalten hat. Für `carve_height`
+        drehst du das Bild, rufst `carve` auf und drehst das Ergebnis zurück.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 'transpose([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]])'
+            expect: '[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]'
+          - call: 'transpose([[7, 8]])'
+            expect: '[[7], [8]]'
+            say: 'Aus einer Zeile mit zwei Zahlen werden zwei Zeilen mit einer.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = carve_height(s, 2); [r.size, r[0].size]'
+            expect: '[8, 12]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = carve_height(s, 2); r[4]'
+            expect: '[[175, 84, 219], [252, 226, 149], [38, 192, 126], [43, 238, 57], [255, 244, 3], [211, 142, 205], [167, 188, 151], [123, 126, 97], [79, 212, 43], [35, 190, 245], [118, 128, 198], [160, 146, 175]]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `transpose(grid)`, das Zeilen und Spalten vertauscht:
+        `transpose(grid)[x][y]` ist `grid[y][x]`. Dann `carve_height(picture, k)`:
+        das Bild um `k` waagerechte Nähte niedriger, mit `carve` auf dem gedrehten
+        Bild. Danach: Führ `python3 run.py lower` aus und öffne `result.png`.
+      hint: |
+        `transpose` hat so viele Zeilen, wie `grid` Spalten hat. Für `carve_height`
+        drehst du das Bild, rufst `carve` auf und drehst das Ergebnis zurück.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 'transpose([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]])'
+            expect: '[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]'
+          - call: 'transpose([[7, 8]])'
+            expect: '[[7], [8]]'
+            say: 'Aus einer Zeile mit zwei Zahlen werden zwei Zeilen mit einer.'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = carve_height(s, 2); [len(r), len(r[0])]'
+            expect: '[8, 12]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = carve_height(s, 2); r[4]'
+            expect: '[[175, 84, 219], [252, 226, 149], [38, 192, 126], [43, 238, 57], [255, 244, 3], [211, 142, 205], [167, 188, 151], [123, 126, 97], [79, 212, 43], [35, 190, 245], [118, 128, 198], [160, 146, 175]]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `transpose(grid)`, das Zeilen und Spalten vertauscht:
+        `transpose(grid)[x][y]` ist `grid[y][x]`. Dann `carveHeight(picture, k)`:
+        das Bild um `k` waagerechte Nähte niedriger, mit `carve` auf dem gedrehten
+        Bild. Danach: Führ `dart run run.dart lower` aus und öffne `result.png`.
+      hint: |
+        `transpose` hat so viele Zeilen, wie `grid` Spalten hat. Für `carveHeight`
+        drehst du das Bild, rufst `carve` auf und drehst das Ergebnis zurück.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'transpose([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]])'
+            expect: '[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]'
+          - call: 'transpose([[7, 8]])'
+            expect: '[[7], [8]]'
+            say: 'Aus einer Zeile mit zwei Zahlen werden zwei Zeilen mit einer.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = carveHeight(s, 2); [r.length, r[0].length]'
+            expect: '[8, 12]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = carveHeight(s, 2); r[4]'
+            expect: '[[175, 84, 219], [252, 226, 149], [38, 192, 126], [43, 238, 57], [255, 244, 3], [211, 142, 205], [167, 188, 151], [123, 126, 97], [79, 212, 43], [35, 190, 245], [118, 128, 198], [160, 146, 175]]'
+
+  - id: objekt
+    title: Wo ist der Mast?
+    file: seam/seam.js
+    prompt: |
+      Schreib `removeObject(picture, mask)` nach Abschnitt 4.6: Solange in
+      `mask` noch ein Pixel `true` ist, setz die Energie dieser Pixel auf `REMOVE`,
+      such die billigste Naht und entferne sie aus dem Bild und aus der Maske.
+      Gib das schmalere Bild zurück. Danach: Wähl in `index.html` »mast«.
+    hint: |
+      Prüf in einer Schleife, ob irgendein Pixel der Maske noch `true` ist. Nach
+      jeder Naht ist auch die Maske eine Spalte schmaler: `removeSeam` geht mit
+      ihr genauso.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removeObject(s, box(12, 10, 4, 2, 5, 6)); [r.length, r[0].length]'
+          expect: '[10, 10]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removeObject(s, box(12, 10, 4, 2, 5, 6)); r[4]'
+          expect: '[[140, 16, 48], [10, 90, 219], [136, 56, 134], [6, 170, 49], [128, 120, 50], [254, 58, 221], [124, 144, 136], [250, 122, 51], [120, 248, 222], [246, 10, 137]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removeObject(s, box(12, 10, 3, 0, 3, 9)); r[1]'
+          expect: '[[35, 68, 19], [159, 142, 97], [27, 108, 175], [19, 228, 75], [143, 126, 153], [11, 172, 231], [135, 110, 53], [3, 196, 131], [127, 174, 209], [251, 44, 31], [119, 62, 109]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = removeObject(s, box(12, 10, 0, 0, -1, -1)); r[2]'
+          expect: '[[70, 136, 76], [24, 210, 185], [234, 176, 38], [188, 34, 147], [142, 40, 0], [96, 194, 109], [50, 240, 218], [4, 178, 71], [214, 8, 180], [168, 242, 33], [122, 112, 142], [76, 130, 251]]'
+          say: 'Ist kein Pixel markiert, bleibt das Bild, wie es ist.'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `remove_object(picture, mask)` nach Abschnitt 4.6: Solange in
+        `mask` noch ein Pixel `true` ist, setz die Energie dieser Pixel auf `REMOVE`,
+        such die billigste Naht und entferne sie aus dem Bild und aus der Maske.
+        Gib das schmalere Bild zurück. Danach: Führ `ruby run.rb mast` aus und öffne `result.png`.
+      hint: |
+        Prüf in einer Schleife, ob irgendein Pixel der Maske noch `true` ist. Nach
+        jeder Naht ist auch die Maske eine Spalte schmaler: `remove_seam` geht mit
+        ihr genauso.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_object(s, box(12, 10, 4, 2, 5, 6)); [r.size, r[0].size]'
+            expect: '[10, 10]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_object(s, box(12, 10, 4, 2, 5, 6)); r[4]'
+            expect: '[[140, 16, 48], [10, 90, 219], [136, 56, 134], [6, 170, 49], [128, 120, 50], [254, 58, 221], [124, 144, 136], [250, 122, 51], [120, 248, 222], [246, 10, 137]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_object(s, box(12, 10, 3, 0, 3, 9)); r[1]'
+            expect: '[[35, 68, 19], [159, 142, 97], [27, 108, 175], [19, 228, 75], [143, 126, 153], [11, 172, 231], [135, 110, 53], [3, 196, 131], [127, 174, 209], [251, 44, 31], [119, 62, 109]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = remove_object(s, box(12, 10, 0, 0, -1, -1)); r[2]'
+            expect: '[[70, 136, 76], [24, 210, 185], [234, 176, 38], [188, 34, 147], [142, 40, 0], [96, 194, 109], [50, 240, 218], [4, 178, 71], [214, 8, 180], [168, 242, 33], [122, 112, 142], [76, 130, 251]]'
+            say: 'Ist kein Pixel markiert, bleibt das Bild, wie es ist.'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `remove_object(picture, mask)` nach Abschnitt 4.6: Solange in
+        `mask` noch ein Pixel `True` ist, setz die Energie dieser Pixel auf `REMOVE`,
+        such die billigste Naht und entferne sie aus dem Bild und aus der Maske.
+        Gib das schmalere Bild zurück. Danach: Führ `python3 run.py mast` aus und öffne `result.png`.
+      hint: |
+        Prüf in einer Schleife, ob irgendein Pixel der Maske noch `True` ist. Nach
+        jeder Naht ist auch die Maske eine Spalte schmaler: `remove_seam` geht mit
+        ihr genauso.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_object(s, box(12, 10, 4, 2, 5, 6)); [len(r), len(r[0])]'
+            expect: '[10, 10]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_object(s, box(12, 10, 4, 2, 5, 6)); r[4]'
+            expect: '[[140, 16, 48], [10, 90, 219], [136, 56, 134], [6, 170, 49], [128, 120, 50], [254, 58, 221], [124, 144, 136], [250, 122, 51], [120, 248, 222], [246, 10, 137]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_object(s, box(12, 10, 3, 0, 3, 9)); r[1]'
+            expect: '[[35, 68, 19], [159, 142, 97], [27, 108, 175], [19, 228, 75], [143, 126, 153], [11, 172, 231], [135, 110, 53], [3, 196, 131], [127, 174, 209], [251, 44, 31], [119, 62, 109]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = remove_object(s, box(12, 10, 0, 0, -1, -1)); r[2]'
+            expect: '[[70, 136, 76], [24, 210, 185], [234, 176, 38], [188, 34, 147], [142, 40, 0], [96, 194, 109], [50, 240, 218], [4, 178, 71], [214, 8, 180], [168, 242, 33], [122, 112, 142], [76, 130, 251]]'
+            say: 'Ist kein Pixel markiert, bleibt das Bild, wie es ist.'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `removeObject(picture, mask)` nach Abschnitt 4.6: Solange in
+        `mask` noch ein Pixel `true` ist, setz die Energie dieser Pixel auf `remove`,
+        such die billigste Naht und entferne sie aus dem Bild und aus der Maske.
+        Gib das schmalere Bild zurück. Danach: Führ `dart run run.dart mast` aus und öffne `result.png`.
+      hint: |
+        Prüf in einer Schleife, ob irgendein Pixel der Maske noch `true` ist. Nach
+        jeder Naht ist auch die Maske eine Spalte schmaler: `removeSeam` geht mit
+        ihr genauso.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removeObject(s, box(12, 10, 4, 2, 5, 6)); [r.length, r[0].length]'
+            expect: '[10, 10]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removeObject(s, box(12, 10, 4, 2, 5, 6)); r[4]'
+            expect: '[[140, 16, 48], [10, 90, 219], [136, 56, 134], [6, 170, 49], [128, 120, 50], [254, 58, 221], [124, 144, 136], [250, 122, 51], [120, 248, 222], [246, 10, 137]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removeObject(s, box(12, 10, 3, 0, 3, 9)); r[1]'
+            expect: '[[35, 68, 19], [159, 142, 97], [27, 108, 175], [19, 228, 75], [143, 126, 153], [11, 172, 231], [135, 110, 53], [3, 196, 131], [127, 174, 209], [251, 44, 31], [119, 62, 109]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = removeObject(s, box(12, 10, 0, 0, -1, -1)); r[2]'
+            expect: '[[70, 136, 76], [24, 210, 185], [234, 176, 38], [188, 34, 147], [142, 40, 0], [96, 194, 109], [50, 240, 218], [4, 178, 71], [214, 8, 180], [168, 242, 33], [122, 112, 142], [76, 130, 251]]'
+            say: 'Ist kein Pixel markiert, bleibt das Bild, wie es ist.'
+
+  - id: erste-naehte
+    title: Die ersten Nähte
+    file: seam/seam.js
+    prompt: |
+      Schreib `firstSeams(picture, k)`: die ersten `k` Nähte, die `carve`
+      entfernen würde, als Array von Nähten, aber jede in den Spalten des
+      ursprünglichen Bildes. Nach der ersten Naht ist das Bild schmaler, und
+      Spalte 10 ist dort nicht mehr unbedingt Spalte 10 des Bildes vom Anfang.
+      Danach: Wähl in `index.html` »seams«.
+    hint:
+      - |
+        Leg ein Raster `places` an, so groß wie das Bild, in dem jedes Element seine
+        Spalte im ursprünglichen Bild ist: in jeder Zeile 0, 1, 2 und so weiter.
+        Entferne jede Naht aus dem Bild und aus `places`.
+      - |
+        Bevor du eine Naht entfernst, schlag in `places` nach, welche ursprüngliche
+        Spalte jedes ihrer Pixel hat.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); firstSeams(s, 1)'
+          expect: '[[7, 6, 5, 4, 3, 2, 3, 4, 5, 6]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); firstSeams(s, 3)'
+          expect: '[[7, 6, 5, 4, 3, 2, 3, 4, 5, 6], [8, 7, 6, 5, 6, 7, 8, 8, 7, 5], [0, 0, 0, 0, 1, 0, 0, 1, 2, 2]]'
+          say: 'Die zweite und dritte Naht stehen in den Spalten des ursprünglichen Bildes, nicht in denen des schmaleren.'
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); firstSeams(s, 4)'
+          expect: '[[4, 4, 5, 6, 5, 5], [0, 0, 1, 1, 1, 0], [2, 1, 2, 3, 4, 4], [7, 7, 7, 7, 7, 7]]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `first_seams(picture, k)`: die ersten `k` Nähte, die `carve`
+        entfernen würde, als Array von Nähten, aber jede in den Spalten des
+        ursprünglichen Bildes. Nach der ersten Naht ist das Bild schmaler, und
+        Spalte 10 ist dort nicht mehr unbedingt Spalte 10 des Bildes vom Anfang.
+        Danach: Führ `ruby run.rb seams` aus und öffne `result.png`.
+      hint:
+        - |
+          Leg ein Raster `places` an, so groß wie das Bild, in dem jedes Element seine
+          Spalte im ursprünglichen Bild ist: in jeder Zeile 0, 1, 2 und so weiter.
+          Entferne jede Naht aus dem Bild und aus `places`.
+        - |
+          Bevor du eine Naht entfernst, schlag in `places` nach, welche ursprüngliche
+          Spalte jedes ihrer Pixel hat.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; first_seams(s, 1)'
+            expect: '[[7, 6, 5, 4, 3, 2, 3, 4, 5, 6]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; first_seams(s, 3)'
+            expect: '[[7, 6, 5, 4, 3, 2, 3, 4, 5, 6], [8, 7, 6, 5, 6, 7, 8, 8, 7, 5], [0, 0, 0, 0, 1, 0, 0, 1, 2, 2]]'
+            say: 'Die zweite und dritte Naht stehen in den Spalten des ursprünglichen Bildes, nicht in denen des schmaleren.'
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; first_seams(s, 4)'
+            expect: '[[4, 4, 5, 6, 5, 5], [0, 0, 1, 1, 1, 0], [2, 1, 2, 3, 4, 4], [7, 7, 7, 7, 7, 7]]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `first_seams(picture, k)`: die ersten `k` Nähte, die `carve`
+        entfernen würde, als Liste von Nähten, aber jede in den Spalten des
+        ursprünglichen Bildes. Nach der ersten Naht ist das Bild schmaler, und
+        Spalte 10 ist dort nicht mehr unbedingt Spalte 10 des Bildes vom Anfang.
+        Danach: Führ `python3 run.py seams` aus und öffne `result.png`.
+      hint:
+        - |
+          Leg ein Raster `places` an, so groß wie das Bild, in dem jedes Element seine
+          Spalte im ursprünglichen Bild ist: in jeder Zeile 0, 1, 2 und so weiter.
+          Entferne jede Naht aus dem Bild und aus `places`.
+        - |
+          Bevor du eine Naht entfernst, schlag in `places` nach, welche ursprüngliche
+          Spalte jedes ihrer Pixel hat.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; first_seams(s, 1)'
+            expect: '[[7, 6, 5, 4, 3, 2, 3, 4, 5, 6]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; first_seams(s, 3)'
+            expect: '[[7, 6, 5, 4, 3, 2, 3, 4, 5, 6], [8, 7, 6, 5, 6, 7, 8, 8, 7, 5], [0, 0, 0, 0, 1, 0, 0, 1, 2, 2]]'
+            say: 'Die zweite und dritte Naht stehen in den Spalten des ursprünglichen Bildes, nicht in denen des schmaleren.'
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; first_seams(s, 4)'
+            expect: '[[4, 4, 5, 6, 5, 5], [0, 0, 1, 1, 1, 0], [2, 1, 2, 3, 4, 4], [7, 7, 7, 7, 7, 7]]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `firstSeams(picture, k)`: die ersten `k` Nähte, die `carve`
+        entfernen würde, als Liste von Nähten, aber jede in den Spalten des
+        ursprünglichen Bildes. Nach der ersten Naht ist das Bild schmaler, und
+        Spalte 10 ist dort nicht mehr unbedingt Spalte 10 des Bildes vom Anfang.
+        Danach: Führ `dart run run.dart seams` aus und öffne `result.png`.
+      hint:
+        - |
+          Leg ein Raster `places` an, so groß wie das Bild, in dem jedes Element seine
+          Spalte im ursprünglichen Bild ist: in jeder Zeile 0, 1, 2 und so weiter.
+          Entferne jede Naht aus dem Bild und aus `places`.
+        - |
+          Bevor du eine Naht entfernst, schlag in `places` nach, welche ursprüngliche
+          Spalte jedes ihrer Pixel hat.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); firstSeams(s, 1)'
+            expect: '[[7, 6, 5, 4, 3, 2, 3, 4, 5, 6]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); firstSeams(s, 3)'
+            expect: '[[7, 6, 5, 4, 3, 2, 3, 4, 5, 6], [8, 7, 6, 5, 6, 7, 8, 8, 7, 5], [0, 0, 0, 0, 1, 0, 0, 1, 2, 2]]'
+            say: 'Die zweite und dritte Naht stehen in den Spalten des ursprünglichen Bildes, nicht in denen des schmaleren.'
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); firstSeams(s, 4)'
+            expect: '[[4, 4, 5, 6, 5, 5], [0, 0, 1, 1, 1, 0], [2, 1, 2, 3, 4, 4], [7, 7, 7, 7, 7, 7]]'
+
+  - id: breiter-vorhersage
+    title: Immer die billigste Naht?
+    prediction: true
+    prompt: |
+      Um ein Bild eine Spalte breiter zu machen, kann man die billigste Naht
+      verdoppeln. Was passiert, wenn man das 64-mal hintereinander macht, mit
+      der billigsten Naht des jeweils breiteren Bildes?
+    check:
+      type: choice
+      options:
+        - Es wird fast immer dieselbe Naht verdoppelt, und dort zieht sich ein Streifen in die Breite
+        - Die Nähte verteilen sich gleichmäßig über das Bild
+        - Das Bild sieht aus wie gleichmäßig in die Breite gezogen
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Die neue Naht ist eine Kopie der alten, mit genauso wenig Energie. Die billigste Naht des breiteren Bildes liegt wieder dort.
+      - when: { picked: 2 }
+        say: Gleichmäßig wäre es nur, wenn jede Spalte einmal verdoppelt würde. Die billigste Naht ist aber immer wieder die Kopie der letzten.
+
+  - id: breiter
+    title: Breiter
+    file: seam/seam.js
+    prompt: |
+      Schreib `widen(picture, k)` nach Abschnitt 4.3: Such mit `firstSeams`
+      die ersten `k` Nähte. Dann bekommt jedes Pixel, durch das eine dieser
+      Nähte läuft, rechts neben sich ein neues Pixel: in jedem Kanal der
+      Mittelwert aus ihm und seinem rechten Nachbarn im ursprünglichen Bild,
+      abgerundet. In der letzten Spalte ist das neue Pixel eine Kopie. Danach:
+      Wähl in `index.html` »widen«. Und dann `back`.
+    hint: |
+      Merk dir für jede Zeile, welche Spalten verdoppelt werden. Dann bau jede Zeile
+      neu: jedes Pixel, und dahinter das neue, wenn seine Spalte dabei ist.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = widen(s, 3); [r.length, r[0].length]'
+          expect: '[10, 15]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = widen(s, 3); r[0]'
+          expect: '[[0, 0, 0], [19, 37, 23], [38, 74, 47], [76, 40, 94], [114, 154, 141], [152, 160, 188], [190, 58, 235], [228, 104, 26], [10, 42, 73], [29, 85, 96], [48, 128, 120], [67, 117, 143], [86, 106, 167], [124, 232, 214], [162, 250, 5]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = widen(s, 3); r[6]'
+          expect: '[[210, 152, 172], [231, 189, 160], [252, 226, 149], [38, 192, 126], [80, 50, 103], [101, 53, 91], [122, 56, 80], [164, 210, 57], [206, 0, 34], [248, 194, 11], [34, 24, 244], [55, 13, 232], [76, 2, 221], [118, 128, 198], [160, 146, 175]]'
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); const r = widen(s, 8); r[2]'
+          expect: '[[176, 52, 64], [108, 65, 144], [40, 79, 225], [100, 119, 177], [160, 160, 130], [92, 99, 82], [24, 39, 35], [84, 133, 115], [144, 228, 196], [76, 221, 148], [8, 215, 101], [68, 107, 53], [128, 0, 6], [188, 47, 86], [248, 95, 167], [248, 95, 167]]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = widen(s, 0); r[4]'
+          expect: '[[140, 16, 48], [10, 90, 219], [136, 56, 134], [6, 170, 49], [132, 176, 220], [2, 74, 135], [128, 120, 50], [254, 58, 221], [124, 144, 136], [250, 122, 51], [120, 248, 222], [246, 10, 137]]'
+          say: 'Mit `k` 0 bleibt das Bild, wie es ist.'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `widen(picture, k)` nach Abschnitt 4.3: Such mit `first_seams`
+        die ersten `k` Nähte. Dann bekommt jedes Pixel, durch das eine dieser
+        Nähte läuft, rechts neben sich ein neues Pixel: in jedem Kanal der
+        Mittelwert aus ihm und seinem rechten Nachbarn im ursprünglichen Bild,
+        abgerundet. In der letzten Spalte ist das neue Pixel eine Kopie. Danach:
+        Führ `ruby run.rb widen` aus und öffne `result.png`. Und dann `back`.
+      hint: |
+        Merk dir für jede Zeile, welche Spalten verdoppelt werden. Dann bau jede Zeile
+        neu: jedes Pixel, und dahinter das neue, wenn seine Spalte dabei ist.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = widen(s, 3); [r.size, r[0].size]'
+            expect: '[10, 15]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = widen(s, 3); r[0]'
+            expect: '[[0, 0, 0], [19, 37, 23], [38, 74, 47], [76, 40, 94], [114, 154, 141], [152, 160, 188], [190, 58, 235], [228, 104, 26], [10, 42, 73], [29, 85, 96], [48, 128, 120], [67, 117, 143], [86, 106, 167], [124, 232, 214], [162, 250, 5]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = widen(s, 3); r[6]'
+            expect: '[[210, 152, 172], [231, 189, 160], [252, 226, 149], [38, 192, 126], [80, 50, 103], [101, 53, 91], [122, 56, 80], [164, 210, 57], [206, 0, 34], [248, 194, 11], [34, 24, 244], [55, 13, 232], [76, 2, 221], [118, 128, 198], [160, 146, 175]]'
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; r = widen(s, 8); r[2]'
+            expect: '[[176, 52, 64], [108, 65, 144], [40, 79, 225], [100, 119, 177], [160, 160, 130], [92, 99, 82], [24, 39, 35], [84, 133, 115], [144, 228, 196], [76, 221, 148], [8, 215, 101], [68, 107, 53], [128, 0, 6], [188, 47, 86], [248, 95, 167], [248, 95, 167]]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = widen(s, 0); r[4]'
+            expect: '[[140, 16, 48], [10, 90, 219], [136, 56, 134], [6, 170, 49], [132, 176, 220], [2, 74, 135], [128, 120, 50], [254, 58, 221], [124, 144, 136], [250, 122, 51], [120, 248, 222], [246, 10, 137]]'
+            say: 'Mit `k` 0 bleibt das Bild, wie es ist.'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `widen(picture, k)` nach Abschnitt 4.3: Such mit `first_seams`
+        die ersten `k` Nähte. Dann bekommt jedes Pixel, durch das eine dieser
+        Nähte läuft, rechts neben sich ein neues Pixel: in jedem Kanal der
+        Mittelwert aus ihm und seinem rechten Nachbarn im ursprünglichen Bild,
+        abgerundet. In der letzten Spalte ist das neue Pixel eine Kopie. Danach:
+        Führ `python3 run.py widen` aus und öffne `result.png`. Und dann `back`.
+      hint: |
+        Merk dir für jede Zeile, welche Spalten verdoppelt werden. Dann bau jede Zeile
+        neu: jedes Pixel, und dahinter das neue, wenn seine Spalte dabei ist.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = widen(s, 3); [len(r), len(r[0])]'
+            expect: '[10, 15]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = widen(s, 3); r[0]'
+            expect: '[[0, 0, 0], [19, 37, 23], [38, 74, 47], [76, 40, 94], [114, 154, 141], [152, 160, 188], [190, 58, 235], [228, 104, 26], [10, 42, 73], [29, 85, 96], [48, 128, 120], [67, 117, 143], [86, 106, 167], [124, 232, 214], [162, 250, 5]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = widen(s, 3); r[6]'
+            expect: '[[210, 152, 172], [231, 189, 160], [252, 226, 149], [38, 192, 126], [80, 50, 103], [101, 53, 91], [122, 56, 80], [164, 210, 57], [206, 0, 34], [248, 194, 11], [34, 24, 244], [55, 13, 232], [76, 2, 221], [118, 128, 198], [160, 146, 175]]'
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; r = widen(s, 8); r[2]'
+            expect: '[[176, 52, 64], [108, 65, 144], [40, 79, 225], [100, 119, 177], [160, 160, 130], [92, 99, 82], [24, 39, 35], [84, 133, 115], [144, 228, 196], [76, 221, 148], [8, 215, 101], [68, 107, 53], [128, 0, 6], [188, 47, 86], [248, 95, 167], [248, 95, 167]]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = widen(s, 0); r[4]'
+            expect: '[[140, 16, 48], [10, 90, 219], [136, 56, 134], [6, 170, 49], [132, 176, 220], [2, 74, 135], [128, 120, 50], [254, 58, 221], [124, 144, 136], [250, 122, 51], [120, 248, 222], [246, 10, 137]]'
+            say: 'Mit `k` 0 bleibt das Bild, wie es ist.'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `widen(picture, k)` nach Abschnitt 4.3: Such mit `firstSeams`
+        die ersten `k` Nähte. Dann bekommt jedes Pixel, durch das eine dieser
+        Nähte läuft, rechts neben sich ein neues Pixel: in jedem Kanal der
+        Mittelwert aus ihm und seinem rechten Nachbarn im ursprünglichen Bild,
+        abgerundet. In der letzten Spalte ist das neue Pixel eine Kopie. Danach:
+        Führ `dart run run.dart widen` aus und öffne `result.png`. Und dann `back`.
+      hint: |
+        Merk dir für jede Zeile, welche Spalten verdoppelt werden. Dann bau jede Zeile
+        neu: jedes Pixel, und dahinter das neue, wenn seine Spalte dabei ist.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = widen(s, 3); [r.length, r[0].length]'
+            expect: '[10, 15]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = widen(s, 3); r[0]'
+            expect: '[[0, 0, 0], [19, 37, 23], [38, 74, 47], [76, 40, 94], [114, 154, 141], [152, 160, 188], [190, 58, 235], [228, 104, 26], [10, 42, 73], [29, 85, 96], [48, 128, 120], [67, 117, 143], [86, 106, 167], [124, 232, 214], [162, 250, 5]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = widen(s, 3); r[6]'
+            expect: '[[210, 152, 172], [231, 189, 160], [252, 226, 149], [38, 192, 126], [80, 50, 103], [101, 53, 91], [122, 56, 80], [164, 210, 57], [206, 0, 34], [248, 194, 11], [34, 24, 244], [55, 13, 232], [76, 2, 221], [118, 128, 198], [160, 146, 175]]'
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); final r = widen(s, 8); r[2]'
+            expect: '[[176, 52, 64], [108, 65, 144], [40, 79, 225], [100, 119, 177], [160, 160, 130], [92, 99, 82], [24, 39, 35], [84, 133, 115], [144, 228, 196], [76, 221, 148], [8, 215, 101], [68, 107, 53], [128, 0, 6], [188, 47, 86], [248, 95, 167], [248, 95, 167]]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = widen(s, 0); r[4]'
+            expect: '[[140, 16, 48], [10, 90, 219], [136, 56, 134], [6, 170, 49], [132, 176, 220], [2, 74, 135], [128, 120, 50], [254, 58, 221], [124, 144, 136], [250, 122, 51], [120, 248, 222], [246, 10, 137]]'
+            say: 'Mit `k` 0 bleibt das Bild, wie es ist.'
+
+  - id: index
+    title: Ein Bild für jede Breite
+    file: seam/seam.js
+    prompt: |
+      Schreib `indexMap(picture, k)` nach Abschnitt 5: eine Array von Zeilen
+      so groß wie das Bild. Jedes Pixel, das die Naht mit der Nummer `t` der
+      ersten `k` Nähte entfernt, bekommt `t`, wobei die erste Naht die Nummer 0
+      hat; alle anderen Pixel bekommen `k`. Dann `resize(picture, V, width)`:
+      in jeder Zeile die Pixel, deren Index mindestens so groß ist wie die
+      Breite des Bildes minus `width`, in ihrer Reihenfolge. Danach: Wähl in `index.html` »index« und zieh den Schieberegler.
+    hint: |
+      Beginn mit einem Raster voller `k`. Für jede Naht aus `firstSeams` mit ihrer
+      Nummer `t` bekommt in jeder Zeile `y` das Pixel in ihrer Spalte den Wert `t`.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); indexMap(s, 3)'
+          expect: '[[1, 3, 2, 3, 0, 3, 3, 3], [1, 2, 3, 3, 0, 3, 3, 3], [3, 1, 2, 3, 3, 0, 3, 3], [3, 1, 3, 2, 3, 3, 0, 3], [3, 1, 3, 3, 2, 0, 3, 3], [1, 3, 3, 3, 2, 0, 3, 3]]'
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); indexMap(s, 0)'
+          expect: '[[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]'
+          say: 'Mit `k` 0 bekommt jedes Pixel den Index 0.'
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); const r = resize(s, indexMap(s, 3), 6); r[2]'
+          expect: '[[176, 52, 64], [160, 160, 130], [24, 39, 35], [144, 228, 196], [128, 0, 6], [248, 95, 167]]'
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); const r = resize(s, indexMap(s, 3), 8); r[5]'
+          expect: '[[184, 130, 208], [156, 157, 248], [128, 238, 32], [100, 117, 72], [72, 50, 112], [44, 37, 152], [16, 78, 192], [244, 173, 232]]'
+          say: 'Mit der vollen Breite bleibt jede Zeile ganz.'
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); const r = resize(s, indexMap(s, 3), 5); [r.length, r[0].length]'
+          expect: '[6, 5]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `index_map(picture, k)` nach Abschnitt 5: eine Array von Zeilen
+        so groß wie das Bild. Jedes Pixel, das die Naht mit der Nummer `t` der
+        ersten `k` Nähte entfernt, bekommt `t`, wobei die erste Naht die Nummer 0
+        hat; alle anderen Pixel bekommen `k`. Dann `resize(picture, v, width)`:
+        in jeder Zeile die Pixel, deren Index mindestens so groß ist wie die
+        Breite des Bildes minus `width`, in ihrer Reihenfolge. Danach: Führ `ruby run.rb index` aus und öffne `multisize.html` mit »Go Live«.
+      hint: |
+        Beginn mit einem Raster voller `k`. Für jede Naht aus `first_seams` mit ihrer
+        Nummer `t` bekommt in jeder Zeile `y` das Pixel in ihrer Spalte den Wert `t`.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; index_map(s, 3)'
+            expect: '[[1, 3, 2, 3, 0, 3, 3, 3], [1, 2, 3, 3, 0, 3, 3, 3], [3, 1, 2, 3, 3, 0, 3, 3], [3, 1, 3, 2, 3, 3, 0, 3], [3, 1, 3, 3, 2, 0, 3, 3], [1, 3, 3, 3, 2, 0, 3, 3]]'
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; index_map(s, 0)'
+            expect: '[[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]'
+            say: 'Mit `k` 0 bekommt jedes Pixel den Index 0.'
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; r = resize(s, index_map(s, 3), 6); r[2]'
+            expect: '[[176, 52, 64], [160, 160, 130], [24, 39, 35], [144, 228, 196], [128, 0, 6], [248, 95, 167]]'
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; r = resize(s, index_map(s, 3), 8); r[5]'
+            expect: '[[184, 130, 208], [156, 157, 248], [128, 238, 32], [100, 117, 72], [72, 50, 112], [44, 37, 152], [16, 78, 192], [244, 173, 232]]'
+            say: 'Mit der vollen Breite bleibt jede Zeile ganz.'
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; r = resize(s, index_map(s, 3), 5); [r.size, r[0].size]'
+            expect: '[6, 5]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `index_map(picture, k)` nach Abschnitt 5: eine Liste von Zeilen
+        so groß wie das Bild. Jedes Pixel, das die Naht mit der Nummer `t` der
+        ersten `k` Nähte entfernt, bekommt `t`, wobei die erste Naht die Nummer 0
+        hat; alle anderen Pixel bekommen `k`. Dann `resize(picture, V, width)`:
+        in jeder Zeile die Pixel, deren Index mindestens so groß ist wie die
+        Breite des Bildes minus `width`, in ihrer Reihenfolge. Danach: Führ `python3 run.py index` aus und öffne `multisize.html` mit »Go Live«.
+      hint: |
+        Beginn mit einem Raster voller `k`. Für jede Naht aus `first_seams` mit ihrer
+        Nummer `t` bekommt in jeder Zeile `y` das Pixel in ihrer Spalte den Wert `t`.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; index_map(s, 3)'
+            expect: '[[1, 3, 2, 3, 0, 3, 3, 3], [1, 2, 3, 3, 0, 3, 3, 3], [3, 1, 2, 3, 3, 0, 3, 3], [3, 1, 3, 2, 3, 3, 0, 3], [3, 1, 3, 3, 2, 0, 3, 3], [1, 3, 3, 3, 2, 0, 3, 3]]'
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; index_map(s, 0)'
+            expect: '[[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]'
+            say: 'Mit `k` 0 bekommt jedes Pixel den Index 0.'
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; r = resize(s, index_map(s, 3), 6); r[2]'
+            expect: '[[176, 52, 64], [160, 160, 130], [24, 39, 35], [144, 228, 196], [128, 0, 6], [248, 95, 167]]'
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; r = resize(s, index_map(s, 3), 8); r[5]'
+            expect: '[[184, 130, 208], [156, 157, 248], [128, 238, 32], [100, 117, 72], [72, 50, 112], [44, 37, 152], [16, 78, 192], [244, 173, 232]]'
+            say: 'Mit der vollen Breite bleibt jede Zeile ganz.'
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; r = resize(s, index_map(s, 3), 5); [len(r), len(r[0])]'
+            expect: '[6, 5]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `indexMap(picture, k)` nach Abschnitt 5: eine Liste von Zeilen
+        so groß wie das Bild. Jedes Pixel, das die Naht mit der Nummer `t` der
+        ersten `k` Nähte entfernt, bekommt `t`, wobei die erste Naht die Nummer 0
+        hat; alle anderen Pixel bekommen `k`. Dann `resize(picture, v, width)`:
+        in jeder Zeile die Pixel, deren Index mindestens so groß ist wie die
+        Breite des Bildes minus `width`, in ihrer Reihenfolge. Danach: Führ `dart run run.dart index` aus und öffne `multisize.html` mit »Go Live«.
+      hint: |
+        Beginn mit einem Raster voller `k`. Für jede Naht aus `firstSeams` mit ihrer
+        Nummer `t` bekommt in jeder Zeile `y` das Pixel in ihrer Spalte den Wert `t`.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); indexMap(s, 3)'
+            expect: '[[1, 3, 2, 3, 0, 3, 3, 3], [1, 2, 3, 3, 0, 3, 3, 3], [3, 1, 2, 3, 3, 0, 3, 3], [3, 1, 3, 2, 3, 3, 0, 3], [3, 1, 3, 3, 2, 0, 3, 3], [1, 3, 3, 3, 2, 0, 3, 3]]'
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); indexMap(s, 0)'
+            expect: '[[0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]'
+            say: 'Mit `k` 0 bekommt jedes Pixel den Index 0.'
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); final r = resize(s, indexMap(s, 3), 6); r[2]'
+            expect: '[[176, 52, 64], [160, 160, 130], [24, 39, 35], [144, 228, 196], [128, 0, 6], [248, 95, 167]]'
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); final r = resize(s, indexMap(s, 3), 8); r[5]'
+            expect: '[[184, 130, 208], [156, 157, 248], [128, 238, 32], [100, 117, 72], [72, 50, 112], [44, 37, 152], [16, 78, 192], [244, 173, 232]]'
+            say: 'Mit der vollen Breite bleibt jede Zeile ganz.'
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); final r = resize(s, indexMap(s, 3), 5); [r.length, r[0].length]'
+            expect: '[6, 5]'
+
+  - id: knick
+    title: Der Knick im Turm
+    prompt: |
+      Sieh dir in `narrow` den Fuß des Leuchtturms an, links unten. Dort springt
+      die Kante des Turms ein Stück nach außen, obwohl `carve` nur Pixel mit
+      wenig Energie entfernt hat. Wie kommt das?
+    check:
+      type: choice
+      options:
+        - Fehlt ein Pixel, werden seine Nachbarn links und rechts zu Nachbarn. Sind sie verschieden, entsteht eine neue Kante, und die zählt die Energie nicht mit
+        - Die Energie ist am Rand des Turms falsch berechnet
+        - Eine Naht ist mitten durch den Turm gelaufen, weil der Turm innen fast einfarbig ist
+      correct: 0
+    feedback:
+      - when: { picked: 1 }
+        say: Die Energie ist dort hoch, wie Gleichung (1) es sagt. Es geht darum, was nach dem Entfernen neben wem liegt.
+      - when: { picked: 2 }
+        say: Dann wäre der Turm schmaler geworden. Sieh dir die Kante an, nicht die Breite.
+
+  - id: kosten
+    title: Was eine Naht anrichtet
+    file: seam/seam.js
+    prompt: |
+      Schreib `costs(picture, y, x)`: die drei Kosten `[CL, CU, CR]` für das
+      Pixel in Zeile `y` und Spalte `x`, mit `difference` statt des Betrags.
+      CU ist der Unterschied zwischen dem linken und dem rechten Nachbarn. CL
+      ist CU plus der Unterschied zwischen dem Pixel darüber und dem linken
+      Nachbarn, CR ist CU plus der Unterschied zwischen dem Pixel darüber und
+      dem rechten Nachbarn. Liegt eines dieser Pixel außerhalb des Bildes, nimm
+      statt seiner das Pixel in Zeile `y` und Spalte `x` selbst.
+    hint: |
+      Eine kleine Funktion für ein Pixel: ist es im Bild, gib es zurück, sonst das
+      Pixel in Zeile `y` und Spalte `x`. Damit holst du den linken und den rechten
+      Nachbarn und das Pixel darüber.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); costs(s, 2, 3)'
+          expect: '[610, 266, 710]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); costs(s, 7, 0)'
+          expect: '[430, 318, 526]'
+          say: 'Links fehlt der Nachbar: Nimm statt seiner das Pixel selbst.'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); costs(s, 4, 11)'
+          expect: '[633, 449, 888]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); costs(s, 0, 5)'
+          expect: '[481, 294, 587]'
+          say: 'In der obersten Zeile fehlt das Pixel darüber: Nimm statt seiner das Pixel selbst.'
+        - call: 'costs([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], 1, 1)'
+          expect: '[102, 51, 51]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib `costs(picture, y, x)`: die drei Kosten `[CL, CU, CR]` für das
+        Pixel in Zeile `y` und Spalte `x`, mit `difference` statt des Betrags.
+        CU ist der Unterschied zwischen dem linken und dem rechten Nachbarn. CL
+        ist CU plus der Unterschied zwischen dem Pixel darüber und dem linken
+        Nachbarn, CR ist CU plus der Unterschied zwischen dem Pixel darüber und
+        dem rechten Nachbarn. Liegt eines dieser Pixel außerhalb des Bildes, nimm
+        statt seiner das Pixel in Zeile `y` und Spalte `x` selbst.
+      hint: |
+        Eine kleine Funktion für ein Pixel: ist es im Bild, gib es zurück, sonst das
+        Pixel in Zeile `y` und Spalte `x`. Damit holst du den linken und den rechten
+        Nachbarn und das Pixel darüber.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; costs(s, 2, 3)'
+            expect: '[610, 266, 710]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; costs(s, 7, 0)'
+            expect: '[430, 318, 526]'
+            say: 'Links fehlt der Nachbar: Nimm statt seiner das Pixel selbst.'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; costs(s, 4, 11)'
+            expect: '[633, 449, 888]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; costs(s, 0, 5)'
+            expect: '[481, 294, 587]'
+            say: 'In der obersten Zeile fehlt das Pixel darüber: Nimm statt seiner das Pixel selbst.'
+          - call: 'costs([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], 1, 1)'
+            expect: '[102, 51, 51]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib `costs(picture, y, x)`: die drei Kosten `[CL, CU, CR]` für das
+        Pixel in Zeile `y` und Spalte `x`, mit `difference` statt des Betrags.
+        CU ist der Unterschied zwischen dem linken und dem rechten Nachbarn. CL
+        ist CU plus der Unterschied zwischen dem Pixel darüber und dem linken
+        Nachbarn, CR ist CU plus der Unterschied zwischen dem Pixel darüber und
+        dem rechten Nachbarn. Liegt eines dieser Pixel außerhalb des Bildes, nimm
+        statt seiner das Pixel in Zeile `y` und Spalte `x` selbst.
+      hint: |
+        Eine kleine Funktion für ein Pixel: ist es im Bild, gib es zurück, sonst das
+        Pixel in Zeile `y` und Spalte `x`. Damit holst du den linken und den rechten
+        Nachbarn und das Pixel darüber.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; costs(s, 2, 3)'
+            expect: '[610, 266, 710]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; costs(s, 7, 0)'
+            expect: '[430, 318, 526]'
+            say: 'Links fehlt der Nachbar: Nimm statt seiner das Pixel selbst.'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; costs(s, 4, 11)'
+            expect: '[633, 449, 888]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; costs(s, 0, 5)'
+            expect: '[481, 294, 587]'
+            say: 'In der obersten Zeile fehlt das Pixel darüber: Nimm statt seiner das Pixel selbst.'
+          - call: 'costs([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], 1, 1)'
+            expect: '[102, 51, 51]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib `costs(picture, y, x)`: die drei Kosten `[CL, CU, CR]` für das
+        Pixel in Zeile `y` und Spalte `x`, mit `difference` statt des Betrags.
+        CU ist der Unterschied zwischen dem linken und dem rechten Nachbarn. CL
+        ist CU plus der Unterschied zwischen dem Pixel darüber und dem linken
+        Nachbarn, CR ist CU plus der Unterschied zwischen dem Pixel darüber und
+        dem rechten Nachbarn. Liegt eines dieser Pixel außerhalb des Bildes, nimm
+        statt seiner das Pixel in Zeile `y` und Spalte `x` selbst.
+      hint: |
+        Eine kleine Funktion für ein Pixel: ist es im Bild, gib es zurück, sonst das
+        Pixel in Zeile `y` und Spalte `x`. Damit holst du den linken und den rechten
+        Nachbarn und das Pixel darüber.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); costs(s, 2, 3)'
+            expect: '[610, 266, 710]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); costs(s, 7, 0)'
+            expect: '[430, 318, 526]'
+            say: 'Links fehlt der Nachbar: Nimm statt seiner das Pixel selbst.'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); costs(s, 4, 11)'
+            expect: '[633, 449, 888]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); costs(s, 0, 5)'
+            expect: '[481, 294, 587]'
+            say: 'In der obersten Zeile fehlt das Pixel darüber: Nimm statt seiner das Pixel selbst.'
+          - call: 'costs([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]], 1, 1)'
+            expect: '[102, 51, 51]'
+
+  - id: vorwaerts
+    title: Vorwärts
+    file: seam/seam.js
+    prompt: |
+      Schreib drei Funktionen mit Vorwärts-Energie. `cumulativeForward(picture)`:
+      Die erste Zeile von \\(M\\) ist CU jedes Pixels. Danach ist `M[y][x]` der
+      kleinste Wert von `M[y - 1][x - 1] + CL`, `M[y - 1][x] + CU` und
+      `M[y - 1][x + 1] + CR`, soweit die Pixel darüber im Bild liegen, mit den
+      Kosten des Pixels in Zeile `y` und Spalte `x`. `seamForward(picture, M)`:
+      der Rückweg wie bei `seam`, aber von Spalte `x` in Zeile `y` geht es zu
+      der Spalte darüber, bei der der Wert von \\(M\\) plus die Kosten dieses Schritts
+      am kleinsten ist; bei Gleichstand links. `carveForward(picture, k)` wie
+      `carve`, mit diesen beiden. Danach: Wähl in `index.html` »forward«.
+    hint:
+      - |
+        Ruf für jedes Pixel einmal `costs` auf und vergleich die höchstens drei
+        Möglichkeiten.
+      - |
+        Im Rückweg brauchst du die Kosten des Pixels, von dem du kommst: In Zeile `y`
+        und Spalte `x` gehört `CL` zum Schritt nach `x - 1` darüber, `CU` zu `x`, `CR` zu
+        `x + 1`.
+    check:
+      type: javascript
+      file: seam/seam.js
+      cases:
+        - call: 'cumulativeForward([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]])'
+          expect: '[[60, 60, 0], [69, 51, 60]]'
+          say: 'Die erste Zeile von M ist CU jedes Pixels.'
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); cumulativeForward(s)'
+          expect: '[[146, 346, 454, 278, 290, 330, 422, 280], [373, 416, 567, 538, 658, 470, 654, 641], [697, 606, 813, 688, 916, 904, 1076, 1017], [930, 870, 889, 912, 1448, 1344, 1352, 1262], [1272, 1352, 1067, 1238, 1566, 1510, 1626, 1426], [1367, 1692, 1339, 1562, 1715, 1674, 1989, 1789]]'
+        - call: 'const s = Array.from({ length: 6 }, (_, y) => Array.from({ length: 8 }, (_, x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); seamForward(s, cumulativeForward(s))'
+          expect: '[0, 1, 1, 2, 2, 2]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); seamForward(s, cumulativeForward(s))'
+          expect: '[8, 8, 8, 8, 7, 6, 6, 6, 6, 6]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = carveForward(s, 3); [r.length, r[0].length]'
+          expect: '[10, 9]'
+        - call: 'const s = Array.from({ length: 10 }, (_, y) => Array.from({ length: 12 }, (_, x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); const r = carveForward(s, 3); r[5]'
+          expect: '[[87, 124, 111], [43, 238, 57], [255, 244, 3], [211, 142, 205], [123, 126, 97], [79, 212, 43], [35, 190, 245], [247, 60, 191], [203, 78, 137]]'
+    ruby:
+      file: seam/seam.rb
+      prompt: |
+        Schreib drei Funktionen mit Vorwärts-Energie. `cumulative_forward(picture)`:
+        Die erste Zeile von \\(M\\) ist CU jedes Pixels. Danach ist `m[y][x]` der
+        kleinste Wert von `m[y - 1][x - 1] + CL`, `m[y - 1][x] + CU` und
+        `m[y - 1][x + 1] + CR`, soweit die Pixel darüber im Bild liegen, mit den
+        Kosten des Pixels in Zeile `y` und Spalte `x`. `seam_forward(picture, m)`:
+        der Rückweg wie bei `seam`, aber von Spalte `x` in Zeile `y` geht es zu
+        der Spalte darüber, bei der der Wert von \\(M\\) plus die Kosten dieses Schritts
+        am kleinsten ist; bei Gleichstand links. `carve_forward(picture, k)` wie
+        `carve`, mit diesen beiden. Danach: Führ `ruby run.rb forward` aus und öffne `result.png`.
+      hint:
+        - |
+          Ruf für jedes Pixel einmal `costs` auf und vergleich die höchstens drei
+          Möglichkeiten.
+        - |
+          Im Rückweg brauchst du die Kosten des Pixels, von dem du kommst: In Zeile `y`
+          und Spalte `x` gehört `CL` zum Schritt nach `x - 1` darüber, `CU` zu `x`, `CR` zu
+          `x + 1`.
+      check:
+        type: ruby
+        file: seam/seam.rb
+        cases:
+          - call: 'cumulative_forward([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]])'
+            expect: '[[60, 60, 0], [69, 51, 60]]'
+            say: 'Die erste Zeile von M ist CU jedes Pixels.'
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; cumulative_forward(s)'
+            expect: '[[146, 346, 454, 278, 290, 330, 422, 280], [373, 416, 567, 538, 658, 470, 654, 641], [697, 606, 813, 688, 916, 904, 1076, 1017], [930, 870, 889, 912, 1448, 1344, 1352, 1262], [1272, 1352, 1067, 1238, 1566, 1510, 1626, 1426], [1367, 1692, 1339, 1562, 1715, 1674, 1989, 1789]]'
+          - call: 's = Array.new(6) { |y| Array.new(8) { |x| [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] } }; seam_forward(s, cumulative_forward(s))'
+            expect: '[0, 1, 1, 2, 2, 2]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; seam_forward(s, cumulative_forward(s))'
+            expect: '[8, 8, 8, 8, 7, 6, 6, 6, 6, 6]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = carve_forward(s, 3); [r.size, r[0].size]'
+            expect: '[10, 9]'
+          - call: 's = Array.new(10) { |y| Array.new(12) { |x| [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] } }; r = carve_forward(s, 3); r[5]'
+            expect: '[[87, 124, 111], [43, 238, 57], [255, 244, 3], [211, 142, 205], [123, 126, 97], [79, 212, 43], [35, 190, 245], [247, 60, 191], [203, 78, 137]]'
+    python:
+      file: seam/seam.py
+      prompt: |
+        Schreib drei Funktionen mit Vorwärts-Energie. `cumulative_forward(picture)`:
+        Die erste Zeile von \\(M\\) ist CU jedes Pixels. Danach ist `M[y][x]` der
+        kleinste Wert von `M[y - 1][x - 1] + CL`, `M[y - 1][x] + CU` und
+        `M[y - 1][x + 1] + CR`, soweit die Pixel darüber im Bild liegen, mit den
+        Kosten des Pixels in Zeile `y` und Spalte `x`. `seam_forward(picture, M)`:
+        der Rückweg wie bei `seam`, aber von Spalte `x` in Zeile `y` geht es zu
+        der Spalte darüber, bei der der Wert von \\(M\\) plus die Kosten dieses Schritts
+        am kleinsten ist; bei Gleichstand links. `carve_forward(picture, k)` wie
+        `carve`, mit diesen beiden. Danach: Führ `python3 run.py forward` aus und öffne `result.png`.
+      hint:
+        - |
+          Ruf für jedes Pixel einmal `costs` auf und vergleich die höchstens drei
+          Möglichkeiten.
+        - |
+          Im Rückweg brauchst du die Kosten des Pixels, von dem du kommst: In Zeile `y`
+          und Spalte `x` gehört `CL` zum Schritt nach `x - 1` darüber, `CU` zu `x`, `CR` zu
+          `x + 1`.
+      check:
+        type: python
+        file: seam/seam.py
+        cases:
+          - call: 'cumulative_forward([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]])'
+            expect: '[[60, 60, 0], [69, 51, 60]]'
+            say: 'Die erste Zeile von M ist CU jedes Pixels.'
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; cumulative_forward(s)'
+            expect: '[[146, 346, 454, 278, 290, 330, 422, 280], [373, 416, 567, 538, 658, 470, 654, 641], [697, 606, 813, 688, 916, 904, 1076, 1017], [930, 870, 889, 912, 1448, 1344, 1352, 1262], [1272, 1352, 1067, 1238, 1566, 1510, 1626, 1426], [1367, 1692, 1339, 1562, 1715, 1674, 1989, 1789]]'
+          - call: 's = [[[(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256] for x in range(8)] for y in range(6)]; seam_forward(s, cumulative_forward(s))'
+            expect: '[0, 1, 1, 2, 2, 2]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; seam_forward(s, cumulative_forward(s))'
+            expect: '[8, 8, 8, 8, 7, 6, 6, 6, 6, 6]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = carve_forward(s, 3); [len(r), len(r[0])]'
+            expect: '[10, 9]'
+          - call: 's = [[[(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256] for x in range(12)] for y in range(10)]; r = carve_forward(s, 3); r[5]'
+            expect: '[[87, 124, 111], [43, 238, 57], [255, 244, 3], [211, 142, 205], [123, 126, 97], [79, 212, 43], [35, 190, 245], [247, 60, 191], [203, 78, 137]]'
+    dart:
+      file: seam/seam.dart
+      prompt: |
+        Schreib drei Funktionen mit Vorwärts-Energie. `cumulativeForward(picture)`:
+        Die erste Zeile von \\(M\\) ist CU jedes Pixels. Danach ist `m[y][x]` der
+        kleinste Wert von `m[y - 1][x - 1] + CL`, `m[y - 1][x] + CU` und
+        `m[y - 1][x + 1] + CR`, soweit die Pixel darüber im Bild liegen, mit den
+        Kosten des Pixels in Zeile `y` und Spalte `x`. `seamForward(picture, m)`:
+        der Rückweg wie bei `seam`, aber von Spalte `x` in Zeile `y` geht es zu
+        der Spalte darüber, bei der der Wert von \\(M\\) plus die Kosten dieses Schritts
+        am kleinsten ist; bei Gleichstand links. `carveForward(picture, k)` wie
+        `carve`, mit diesen beiden. Danach: Führ `dart run run.dart forward` aus und öffne `result.png`.
+      hint:
+        - |
+          Ruf für jedes Pixel einmal `costs` auf und vergleich die höchstens drei
+          Möglichkeiten.
+        - |
+          Im Rückweg brauchst du die Kosten des Pixels, von dem du kommst: In Zeile `y`
+          und Spalte `x` gehört `CL` zum Schritt nach `x - 1` darüber, `CU` zu `x`, `CR` zu
+          `x + 1`.
+      check:
+        type: dart
+        file: seam/seam.dart
+        cases:
+          - call: 'cumulativeForward([[[0, 0, 0], [40, 20, 0], [40, 20, 0]], [[9, 0, 0], [0, 0, 0], [40, 20, 0]]])'
+            expect: '[[60, 60, 0], [69, 51, 60]]'
+            say: 'Die erste Zeile von M ist CU jedes Pixels.'
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); cumulativeForward(s)'
+            expect: '[[146, 346, 454, 278, 290, 330, 422, 280], [373, 416, 567, 538, 658, 470, 654, 641], [697, 606, 813, 688, 916, 904, 1076, 1017], [930, 870, 889, 912, 1448, 1344, 1352, 1262], [1272, 1352, 1067, 1238, 1566, 1510, 1626, 1426], [1367, 1692, 1339, 1562, 1715, 1674, 1989, 1789]]'
+          - call: 'final s = List.generate(6, (y) => List.generate(8, (x) => [(x * 48 + y * 88 + x * y * 36) % 256, (x * x * 27 + y * 26) % 256, (y * y * 80 + x * 71 + x * y * 45) % 256])); seamForward(s, cumulativeForward(s))'
+            expect: '[0, 1, 1, 2, 2, 2]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); seamForward(s, cumulativeForward(s))'
+            expect: '[8, 8, 8, 8, 7, 6, 6, 6, 6, 6]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = carveForward(s, 3); [r.length, r[0].length]'
+            expect: '[10, 9]'
+          - call: 'final s = List.generate(10, (y) => List.generate(12, (x) => [(x * 38 + y * 35 + x * y * 86) % 256, (x * x * 74 + y * 68) % 256, (y * y * 19 + x * 47 + x * y * 31) % 256])); final r = carveForward(s, 3); r[5]'
+            expect: '[[87, 124, 111], [43, 238, 57], [255, 244, 3], [211, 142, 205], [123, 126, 97], [79, 212, 43], [35, 190, 245], [247, 60, 191], [203, 78, 137]]'
+
+  - id: schweigt
+    title: Am Rand
+    prompt: |
+      Wo ein Nachbar außerhalb des Bildes liegt, nimmt `costs` das Pixel selbst.
+      Ändere `costs` so, dass ein Unterschied mit einem Pixel außerhalb einfach
+      0 zählt, und schau dir `forward` an. Was passiert, und warum? Stell
+      `costs` danach zurück.
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Mit 0 am Rand", "Eine Naht", "Deshalb"]
+    examples:
+      - |
+        Mit 0 am Rand kostet eine Naht, die ganz am linken Rand nach unten
+        läuft, gar nichts, weil links nichts ist und keine Kante entsteht.
+        Deshalb entfernt `carve_forward` immer wieder die linke Spalte, wie beim
+        Abschneiden, und am Ende fehlt sogar ein Stück vom Leuchtturm.
+      - |
+        Eine Naht am Rand hat dann keine Kosten, egal was dort im Bild ist.
+        Deshalb frisst das Programm das Bild von der Seite her ab. Das Paper
+        von 2008 sagt nicht, was am Rand gilt, und man muss es selbst
+        entscheiden.
+
+  - id: steckbrief
+    title: Steckbrief
+    prompt: |
+      Fass das Paper in vier Sätzen zusammen: das Problem, die Idee, das
+      Ergebnis und eine Grenze, die du beim Nachbauen gefunden hast.
+    check:
+      type: reflection
+      min_words: 40
+    sentence_starters: ["Das Problem war, dass", "Die Idee des Papers ist,", "Dabei kommt heraus, dass", "Eine Grenze ist,"]
+    examples:
+      - |
+        Das Problem war, dass ein Bild beim Skalieren verzerrt wird und beim
+        Abschneiden seinen Rand verliert, wenn es eine andere Größe braucht.
+        Die Idee des Papers ist, immer wieder eine Naht aus Pixeln mit wenig
+        Energie zu entfernen, die von oben nach unten durch das Bild läuft und
+        mit dynamischer Programmierung gefunden wird. Dabei kommt heraus, dass
+        der Leuchtturm so breit bleibt, wie er war, während Himmel und Gras
+        schmaler werden. Eine Grenze ist, dass am Fuß des Turms ein Knick
+        entsteht, weil die Energie nicht an die neuen Kanten denkt.
+      - |
+        Das Problem war, Bilder an jede Breite anzupassen, etwa auf einer
+        Webseite. Die Idee des Papers ist, Pixel zu entfernen oder zu
+        verdoppeln, die niemand vermisst, entlang zusammenhängender Nähte.
+        Dabei kommt heraus, dass man sogar einen Mast verschwinden lassen und
+        das Bild danach wieder verbreitern kann. Eine Grenze ist, dass ein
+        Bild ohne unwichtige Gebiete keine billigen Nähte hat.
+
+  - id: reihenfolge
+    title: Erst schmaler oder erst niedriger?
+    prompt: |
+      Ergänze `run` um zwei Szenen: Der Leuchtturm wird 40 Nähte schmaler und 40
+      niedriger, einmal erst schmaler und dann niedriger, einmal umgekehrt.
+      Vergleich die beiden Bilder. Was schlägt Abschnitt 4.2 vor, um die beste
+      Reihenfolge zu finden?
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Die beiden Bilder", "Abschnitt 4.2", "Die Tabelle"]
+    examples:
+      - |
+        Die beiden Bilder sind gleich groß und sehen fast gleich aus, aber
+        Pixel für Pixel sind die meisten verschieden, weil die Nähte anders
+        liefen. Abschnitt 4.2 rechnet mit einer
+        Tabelle T aus, was jede Größe mindestens kostet, und nimmt in jedem
+        Schritt die billigere Richtung. Die Tabelle wird wieder mit
+        dynamischer Programmierung gefüllt.
+      - |
+        Die beiden Bilder unterscheiden sich, weil nach den ersten Nähten
+        andere Pixel nebeneinander liegen. Abschnitt 4.2 schlägt eine Tabelle
+        T vor, in der für jede Zahl von waagerechten und senkrechten Nähten
+        steht, was der billigste Weg dorthin kostet.
+
+  - id: eigene
+    title: Ein eigenes Foto
+    extra: true
+    prompt: |
+      Mach ein Foto, das schmaler werden soll, zum Beispiel vom Schulhof oder
+      von einer Landschaft, verkleinere es auf etwa 250 Pixel Breite, speichere
+      es als PNG und mach es mit `carve` und mit `carve_forward` (in JS und Dart `carveForward`) ein Drittel
+      schmaler; dafür ergänzt du `run` um eine Szene. Wo geht es gut, wo
+      nicht? Schau dir Figure 16 an: Liegt es an zu viel Inhalt oder an der
+      Anordnung?
+    check:
+      type: reflection
+      min_words: 25
+    sentence_starters: ["Mein Foto zeigt", "Gut geht es", "Nicht gut", "Wie in Figure 16"]
+    examples:
+      - |
+        Mein Foto zeigt den Schulhof mit zwei Bäumen und viel Himmel. Gut geht
+        es oben, der Himmel wird einfach schmaler. Nicht gut sieht der Zaun
+        aus, er hat Knicke. Wie in Figure 16 liegt es an der Anordnung: Der
+        Zaun geht durch das ganze Bild, und jede Naht muss ihn kreuzen.
+      - |
+        Mein Foto zeigt ein Regal voller Bücher. Gut geht es fast nirgends.
+        Nicht gut sind die Buchrücken, die schief und schmaler werden. Wie in
+        Figure 16 links ist zu viel Inhalt im Bild, es gibt keine Pixel, die
+        niemand vermisst.

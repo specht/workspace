@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seam Carving</title>
+<style>
+    body { font-family: system-ui, sans-serif; margin: 1.5em; background: #f4f5f7; color: #1f2937; }
+    h1 { font-size: 1.3em; margin: 0 0 0.8em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.8em 1.6em; align-items: center; margin-bottom: 1em; }
+    .controls label { display: flex; gap: 0.5em; align-items: center; }
+    .pictures { display: flex; flex-wrap: wrap; gap: 1.5em; align-items: flex-start; }
+    figure { margin: 0; }
+    figcaption { font-size: 0.9em; color: #4b5563; margin-top: 0.3em; max-width: 512px; }
+    figcaption a { color: inherit; }
+    canvas { display: block; image-rendering: pixelated; background: #fff; max-width: 100%; }
+    #status { font-size: 0.95em; min-height: 1.4em; }
+    #status.problem { color: #b91c1c; }
+</style>
+</head>
+<body>
+<h1>Seam Carving</h1>
+
+<div class="controls">
+    <label for="scene">Bild
+        <select id="scene">
+            <option value="energy">energy: die Energie</option>
+            <option value="columns">columns: removeColumns, 112 Spalten weniger</option>
+            <option value="pixels">pixels: removePixels, 112 Pixel je Zeile weniger</option>
+            <option value="seam">seam: die erste Naht in Rot</option>
+            <option value="narrow">narrow: carve, 112 Nähte weniger</option>
+            <option value="lower">lower: carveHeight, 50 Nähte weniger</option>
+            <option value="mast">mast: removeObject, der Mast</option>
+            <option value="back">back: der Mast entfernt, wieder verbreitert</option>
+            <option value="seams">seams: die ersten 50 Nähte in Rot</option>
+            <option value="widen">widen: 64 Nähte mehr</option>
+            <option value="index">index: indexMap und resize, mit Schieberegler</option>
+            <option value="forward">forward: carveForward, 112 Nähte weniger</option>
+        </select>
+    </label>
+    <label for="width" id="width-label" hidden>Breite
+        <input type="range" id="width" min="128" max="256" value="160">
+        <span id="width-value">160</span>
+    </label>
+</div>
+
+<div class="pictures">
+    <figure><canvas id="original"></canvas><figcaption id="credit">Das Bild</figcaption></figure>
+    <figure><canvas id="result"></canvas><figcaption id="result-caption">Das Ergebnis</figcaption></figure>
+</div>
+
+<p id="status"></p>
+
+<script src="seam.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
