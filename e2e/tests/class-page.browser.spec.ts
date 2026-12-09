@@ -1,5 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import type { APIRequestContext } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { loginAsE2eUser } from './workspace';
+import { E2E_LOGIN_CODE, loginAsE2eUser } from './workspace';
 
 // The class page has tabs with one job each; the chosen tab stays in
 // the address. »Lernende« shows the server's cards and each Workspace live.
@@ -116,6 +119,59 @@ test('each teacher has its own test group and resets its test account', async ({
   await expect(own.getByRole('button', { name: 'Testkonto zurücksetzen' })).toBeVisible();
   // the class's count does not include it
   await expect(teacher.locator('#class-panel-lernende tbody:not(.class-test-account) tr[data-email="e2e-teacher+test@example.com"]')).toHaveCount(0);
+});
+
+// The first address in ADMIN_USERS (src/ruby/credentials.rb), or
+// E2E_ADMIN_EMAIL: no E2E account is an administrator.
+function adminEmail(): string {
+  if (process.env.E2E_ADMIN_EMAIL)
+    return process.env.E2E_ADMIN_EMAIL;
+  const credentials = fs.readFileSync(
+    path.resolve(process.cwd(), '..', 'src', 'ruby', 'credentials.rb'), 'utf8');
+  const email = credentials.match(/^ADMIN_USERS\s*=\s*\[\s*['"]([^'"]+)['"]/m)?.[1];
+  if (!email)
+    throw new Error('No ADMIN_USERS in credentials.rb; set E2E_ADMIN_EMAIL');
+  return email;
+}
+
+async function postOk(request: APIRequestContext, url: string, data: object = {}): Promise<Record<string, unknown>> {
+  const response = await request.post(url, { data });
+  expect(response.status(), `${url} ${await response.text()}`).toBe(200);
+  return await response.json() as Record<string, unknown>;
+}
+
+// A group managed on the page (not from the invitation files) shows its
+// card under »Lernende«, which takes the place of the server's table; the
+// teacher's own test account stays below it, with its CPU and RAM. The
+// administrator creates the group and so teaches it (the E2E teachers come
+// from the invitation files, which a group made here cannot name).
+test('the test account stays below the card of a managed group', async ({ browser }, testInfo) => {
+  test.setTimeout(90_000);
+  const run = Date.now().toString(36);
+  const student = `e2e-testrow-${run}@example.com`;
+  const admin = await browser.newContext({ baseURL: testInfo.project.use.baseURL as string });
+  const requested = await postOk(admin.request, '/api/request_login', { email: adminEmail() });
+  await postOk(admin.request, '/api/complete_login', { tag: requested.tag, code: E2E_LOGIN_CODE });
+  const school = (await postOk(admin.request, '/api/people/save_school', { name: `E2E Testkonto ${run}` })).key as string;
+  const group = (await postOk(admin.request, '/api/groups/create', { name: `E2E Testkonto ${run}`, school })).created as string;
+  try {
+    await postOk(admin.request, '/api/groups/add_members', { name: group, lines: student });
+    const page = await admin.newPage();
+    await page.goto('/klasse?group=' + encodeURIComponent(group) + '&tab=lernende');
+    // the card is there, with the student, and the server's table is gone
+    await expect(page.locator(`.class-group-manage .group-card[data-group="${group}"]`)).toContainText(student);
+    await expect(page.locator('.class-people-table tbody:not(.class-test-account)')).toHaveCount(0);
+    const own = page.locator('.class-test-account');
+    await expect(own).toContainText('Dein Testkonto');
+    await expect(own.getByRole('button', { name: 'Testkonto zurücksetzen' })).toBeVisible();
+    await expect(own.getByRole('button', { name: 'Nachahmen' })).toBeVisible();
+    await expect(own.locator('td.class-ws-cpu')).toHaveCount(1);
+  } finally {
+    await admin.request.post('/api/groups/delete', { data: { name: group, confirmation: group } });
+    await admin.request.post('/api/admin/delete_account', { data: { email: student, confirmation: student } });
+    await admin.request.post('/api/people/delete_school', { data: { key: school } });
+    await admin.close();
+  }
 });
 
 // Activities are found by typing: the board's activity and the one to pin

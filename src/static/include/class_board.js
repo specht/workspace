@@ -587,7 +587,8 @@ document.addEventListener('click', function (e) {
     // keeps its table as it is, with CPU and RAM in their own columns.
     const adopt = () => {
         if (live.size) return;
-        document.querySelectorAll('.class-people-table tbody tr[data-email]').forEach((tr) => {
+        // The test account is in no group: its rows stay in the table (below).
+        document.querySelectorAll('.class-people-table tbody:not(.class-test-account) tr[data-email]').forEach((tr) => {
             const status = tr.querySelector('.class-ws-status');
             // the table's own columns go with it, so the live updates find the new ones
             tr.querySelectorAll('td.class-ws-cpu, td.class-ws-ram').forEach((td) => td.remove());
@@ -640,8 +641,14 @@ document.addEventListener('click', function (e) {
             adopt();
             open_groups.add(group.name);
             $(here).empty().append(render_group(group, data.admin));
+            // The table goes, except for the teacher's own test account
+            // (class_test_account_rows), which stays below the card.
             const old = document.querySelector('.class-people-scroll');
-            if (old) old.remove();
+            if (old && old.querySelector('.class-test-account')) {
+                old.querySelectorAll('.class-people-table > :not(.class-test-account)').forEach((part) => part.remove());
+            } else if (old) {
+                old.remove();
+            }
         }, { no_please_wait: true });
     };
     window.load_groups();
