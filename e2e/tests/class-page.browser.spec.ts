@@ -174,6 +174,52 @@ test('the test account stays below the card of a managed group', async ({ browse
   }
 });
 
+// The waiting login codes of a group kept as a card: names, never addresses,
+// on the class page (which may be on the projector too) and on the projector,
+// also for someone added after the page was loaded.
+test('the login codes of a managed group show names, not addresses', async ({ browser }, testInfo) => {
+  test.setTimeout(90_000);
+  const run = Date.now().toString(36);
+  const fischer = `e2e-codes-a-${run}@example.com`;
+  const brandt = `e2e-codes-b-${run}@example.com`;
+  const later = `e2e-codes-c-${run}@example.com`;
+  const admin = await browser.newContext({ baseURL: testInfo.project.use.baseURL as string });
+  const students = await browser.newContext({ baseURL: testInfo.project.use.baseURL as string });
+  const requested = await postOk(admin.request, '/api/request_login', { email: adminEmail() });
+  await postOk(admin.request, '/api/complete_login', { tag: requested.tag, code: E2E_LOGIN_CODE });
+  const school = (await postOk(admin.request, '/api/people/save_school', { name: `E2E Codes ${run}` })).key as string;
+  const group = (await postOk(admin.request, '/api/groups/create', { name: `E2E Codes ${run}`, school })).created as string;
+  try {
+    await postOk(admin.request, '/api/groups/add_members', { name: group, lines: `Lea Fischer <${fischer}>\nLea Brandt <${brandt}>` });
+    const page = await admin.newPage();
+    await page.goto('/klasse?group=' + encodeURIComponent(group) + '&tab=lernende');
+    await expect(page.locator(`.class-group-manage .group-card[data-group="${group}"]`)).toContainText(fischer);
+    await postOk(admin.request, '/api/groups/add_members', { name: group, lines: later });
+    await postOk(students.request, '/api/request_login', { email: fischer });
+    await postOk(students.request, '/api/request_login', { email: later });
+
+    const box = page.locator('.class-login-codes');
+    await expect(box.locator('tbody tr')).toHaveCount(2);
+    await expect(box).toContainText('Lea Fischer');
+    await expect(box).toContainText('E2e Codes C');
+    await expect(box).not.toContainText('@');
+
+    await page.getByRole('button', { name: 'Anmelde-Codes zeigen' }).click();
+    const projector = page.getByRole('dialog', { name: /Anmelde-Codes/ });
+    // the short name: »Lea« is in the group twice, so the initial comes with it
+    await expect(projector.locator('.class-codes-row').filter({ hasText: 'Lea F.' })).toHaveCount(1);
+    await expect(projector.locator('.class-codes-row')).toHaveCount(2);
+    await expect(projector).not.toContainText('@');
+  } finally {
+    await admin.request.post('/api/groups/delete', { data: { name: group, confirmation: group } });
+    for (const email of [fischer, brandt, later])
+      await admin.request.post('/api/admin/delete_account', { data: { email, confirmation: email } });
+    await admin.request.post('/api/people/delete_school', { data: { key: school } });
+    await students.close();
+    await admin.close();
+  }
+});
+
 // Activities are found by typing: the board's activity and the one to pin
 // are search fields (searchable_select), and a choice in either works.
 test('the class page finds activities by typing', async ({ page }, testInfo) => {

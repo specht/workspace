@@ -106,11 +106,13 @@ test('login codes are bounded, one-time and visible to the teacher', async ({
 
   const codeSection = teacherPage.locator('.class-login-codes');
   const studentCodeRow = () =>
-    codeSection.locator('tbody tr').filter({hasText: authEmail});
+    codeSection.locator(`tbody tr[data-email="${authEmail}"]`);
 
   try {
     await expect(codeSection).toBeVisible();
     await expect(studentCodeRow()).toContainText(E2E_LOGIN_CODE);
+    // a name, not the address: the class page may be on the projector too
+    await expect(codeSection).not.toContainText('@');
 
     // For the projector: names and codes, big, without e-mail addresses.
     await teacherPage.getByRole('button', {name: 'Anmelde-Codes zeigen'}).click();

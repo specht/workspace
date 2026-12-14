@@ -210,16 +210,16 @@
     const group = people.dataset.group;
     const REASON_KEY = 'hackschule-look-in-reason';
 
-    function nameFor(email) {
-        const row = people.querySelector('tr[data-email="' + CSS.escape(email) + '"] .class-person');
-        return row ? row.textContent : email;
-    }
-
     // On the projector: the short name (first name, the last name's initial
-    // where two are alike; ClassBoard.short_names), not the long address
-    function shortFor(email) {
-        const row = people.querySelector('tr[data-email="' + CSS.escape(email) + '"]');
-        return (row && row.dataset.short) || nameFor(email);
+    // where two are alike; ClassBoard.short_names, from the page), never the
+    // address. Someone added after the page was loaded gets the name the
+    // server sends with the code (ClassBoard.full_name).
+    let shortNames = {};
+    try {
+        shortNames = JSON.parse((document.querySelector('.class-login-codes') || {}).dataset?.short || '{}');
+    } catch (e) { shortNames = {}; }
+    function shortFor(line) {
+        return shortNames[line.email] || line.name || '';
     }
 
     // The codes on a projector: names and codes only, big, live; the
@@ -258,12 +258,12 @@
             list.appendChild(p);
             return;
         }
-        codesNow.slice().sort((a, b) => shortFor(a.email).localeCompare(shortFor(b.email))).forEach((l) => {
+        codesNow.slice().sort((a, b) => shortFor(a).localeCompare(shortFor(b))).forEach((l) => {
             const row = document.createElement('div');
             row.className = 'class-codes-row';
             const name = document.createElement('span');
             name.className = 'class-codes-name';
-            name.textContent = shortFor(l.email);
+            name.textContent = shortFor(l);
             const code = document.createElement('span');
             code.className = 'class-codes-code';
             code.textContent = l.code;
@@ -328,10 +328,12 @@
         tbody.innerHTML = '';
         mine.forEach((l) => {
             const tr = document.createElement('tr');
-            [nameFor(l.email), l.email, l.code].forEach((text, i) => {
+            tr.dataset.email = l.email;
+            // the name and the code, no address: the class page may be on the projector too
+            [l.name || shortFor(l), l.code].forEach((text, i) => {
                 const td = document.createElement('td');
                 td.textContent = text;
-                if (i === 2) td.className = 'class-login-code';
+                if (i === 1) td.className = 'class-login-code';
                 tr.appendChild(td);
             });
             tbody.appendChild(tr);

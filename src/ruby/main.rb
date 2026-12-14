@@ -2697,14 +2697,10 @@ class Main < Sinatra::Base
         running = (workspace_runtime.running_workspaces(:timeout => shell_timeout(:docker_network_inspect)).keys rescue [])
         io << "<div class='class-people-scroll'><table class='table align-middle class-people-table'>"
         io << "<thead><tr><th>Name</th><th>Workspace</th><th class='text-end'>CPU</th><th class='text-end'>RAM</th><th></th></tr></thead><tbody>"
-        # the short names for the codes on a projector (class_board.js):
-        # first names, the last name's initial or the whole name where two
-        # are alike
-        short = ClassBoard.short_names(members)
         members.each do |m|
             email = m[:email]
             test = @@test_accounts.key?(email)
-            io << "<tr data-email='#{h.(email)}' data-short='#{h.(short[email])}'><td class='class-person'>#{h.(m[:name])}</td>"
+            io << "<tr data-email='#{h.(email)}'><td class='class-person'>#{h.(m[:name])}</td>"
             # Right from the start, not »aus« until the websocket says otherwise.
             on = running.include?(fs_tag_for_email(email))
             io << "<td class='class-ws-status#{on ? ' class-ws-running' : ''}' data-fs-tag='#{h.(fs_tag_for_email(email))}'><span class='class-ws-dot' aria-hidden='true'></span><span class='class-ws-text'>#{on ? 'läuft' : 'aus'}</span></td>"
@@ -2863,7 +2859,10 @@ class Main < Sinatra::Base
         io << "<span class='class-board-actions'>#{new_group_button_html}" \
             "<button type='button' class='btn btn-outline-primary class-codes-show'><i class='bi bi-projector' aria-hidden='true'></i>Anmelde-Codes zeigen</button></span></form>"
         io << new_group_note_html
-        io << "<div class='class-login-codes' data-group='#{h.(group)}' data-school='#{h.(school_names_of_groups[group])}' hidden><h2><i class='bi bi-key' aria-hidden='true'></i>Anmelde-Codes</h2>" \
+        # the short names for the codes on a projector (class_board.js), here
+        # because the card of a group replaces the table and its rows
+        short = ClassBoard.short_names(class_members(group))
+        io << "<div class='class-login-codes' data-group='#{h.(group)}' data-school='#{h.(school_names_of_groups[group])}' data-short='#{h.(short.to_json)}' hidden><h2><i class='bi bi-key' aria-hidden='true'></i>Anmelde-Codes</h2>" \
             "<p>Diese Personen aus #{h.(group)} warten gerade auf ihren Code:</p>" \
             "<table class='table table-sm'><tbody></tbody></table></div>"
         io << "<div class='class-tabs' role='tablist' aria-label='Ansicht'>"
@@ -3638,8 +3637,11 @@ class Main < Sinatra::Base
         END_OF_STRING
             email = row['u.email']
             next if @@teachers.include?(email)
+            # a name for the class page and the projector, never the address
+            # (ClassBoard.full_name makes one from it where none is stored)
             lines << {
                 :email => email,
+                :name => ClassBoard.full_name(:email => email, :name => (@@invitations[email] || {})[:name]),
                 :code => row['l.code'],
                 :expires_at => row['l.expires_at'].to_i,
             }
