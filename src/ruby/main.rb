@@ -4708,6 +4708,11 @@ class Main < Sinatra::Base
             END_OF_QUERY
         else
             halt 403 unless teacher_account_logged_in?
+            # A link without a school (the Lehrmaterial page »Datenschutz«)
+            # leads a teacher of another school to its own school's documents.
+            if key.empty? && roster && mine && mine != Main::HOME_SCHOOL
+                redirect "#{request.path}?#{URI.encode_www_form(request.GET.merge('schule' => mine))}"
+            end
             return if key.empty? ? (!roster || mine.nil? || mine == Main::HOME_SCHOOL) : mine == key
         end
         halt 403

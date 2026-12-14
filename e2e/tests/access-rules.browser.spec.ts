@@ -329,6 +329,27 @@ async function newTeacher(role: string): Promise<string> {
   return teacher;
 }
 
+test('a teacher of another school following a link to /datenschutz gets its own school\'s documents', async ({ browser }, testInfo) => {
+  const teacher = await newTeacher('documents-teacher');
+  const context = await signIn(browser, testInfo, teacher);
+  try {
+    const plain = await context.request.get('/datenschutz', { maxRedirects: 0 });
+    expect(plain.status()).toBe(302);
+    expect(plain.headers().location).toContain(`/datenschutz?schule=${encodeURIComponent(schoolA)}`);
+    const followed = await context.request.get('/datenschutz');
+    expect(followed.status()).toBe(200);
+    // the other parameters stay: the Elternbrief with the consent form
+    const letter = await context.request.get('/datenschutz/elternbrief?einverstaendnis=1', { maxRedirects: 0 });
+    expect(letter.status()).toBe(302);
+    expect(letter.headers().location).toContain('einverstaendnis=1');
+    expect(letter.headers().location).toContain(`schule=${encodeURIComponent(schoolA)}`);
+    // another school's documents stay closed
+    expect((await context.request.get('/datenschutz?schule=home', { maxRedirects: 0 })).status()).toBe(403);
+  } finally {
+    await context.close();
+  }
+});
+
 test('a teacher taken off the group while imitating a student is logged out at once', async ({ browser }, testInfo) => {
   const teacher = await newTeacher('imitating-teacher');
   const student = address('imitated');
